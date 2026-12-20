@@ -2,312 +2,311 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Attendance Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Attendance Manager</title>
+<link rel="manifest" id="manifestLink" href="#">
 <style>
-  /* ============ THEME ============ */
-  :root{
-    --bg:#f6f8fb; --panel:#ffffff; --border:#e2e8f0; --border-strong:#cbd5e1;
-    --text:#0f172a; --muted:#64748b; --primary:#2563eb; --primary-dark:#1d4ed8;
-    --green:#15803d; --green-bg:#dcfce7;
-    --red:#b91c1c; --red-bg:#fee2e2;
-    --orange:#c2410c; --orange-bg:#ffedd5;
-    --blue:#1d4ed8; --blue-bg:#dbeafe;
-    --purple:#6d28d9; --purple-bg:#ede9fe;
-    --gray:#475569; --gray-bg:#f1f5f9;
-    --header:#f1f5f9;
-    --radius:8px;
-    --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);
-  }
-  *{box-sizing:border-box;}
-  html,body{height:100%;}
-  body{
-    margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;
-  }
-  button{font-family:inherit;cursor:pointer;}
-  input,select,textarea{font-family:inherit;font-size:13px;}
+/* ============ THEME ============ */
+:root{
+  --bg:#f6f8fb; --panel:#ffffff; --border:#e2e8f0; --border-strong:#cbd5e1;
+  --text:#0f172a; --muted:#64748b; --primary:#2563eb; --primary-dark:#1d4ed8;
+  --green:#16a34a; --green-bg:#dcfce7; --green-border:#86efac;
+  --red:#dc2626; --red-bg:#fee2e2;
+  --orange:#ea580c; --orange-bg:#ffedd5;
+  --gray:#64748b; --gray-bg:#f1f5f9;
+  --header:#f1f5f9;
+  --radius:10px;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;font-size:14px;}
+button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 
-  /* ============ LAYOUT ============ */
-  .app{display:flex;height:100vh;overflow:hidden;}
-  .sidebar{
-    width:220px;flex:0 0 220px;background:#0f172a;color:#e2e8f0;
-    display:flex;flex-direction:column;z-index:50;
-  }
-  .brand{
-    padding:18px 16px;font-weight:700;font-size:15px;letter-spacing:.3px;
-    display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b;
-  }
-  .brand .dot{width:10px;height:10px;border-radius:3px;background:#22c55e;}
-  .nav{flex:1;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:2px;}
-  .nav-btn{
-    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-    background:transparent;border:0;color:#cbd5e1;padding:10px 12px;border-radius:7px;
-    font-size:13.5px;font-weight:500;transition:.15s;
-  }
-  .nav-btn:hover{background:#1e293b;color:#fff;}
-  .nav-btn.active{background:var(--primary);color:#fff;}
-  .nav-btn .ico{width:18px;text-align:center;}
-  .sidebar-foot{padding:12px 14px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8;}
-  .sidebar-foot select{
-    width:100%;margin-top:6px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;
-    border-radius:6px;padding:7px;font-size:12.5px;
-  }
+/* ============ LAYOUT ============ */
+.app{display:flex;height:100vh;height:100dvh;overflow:hidden;}
+.sidebar{
+  width:220px;flex:0 0 220px;background:#0f172a;color:#e2e8f0;
+  display:flex;flex-direction:column;z-index:60;
+}
+.brand{
+  padding:18px 16px;font-weight:700;font-size:15px;letter-spacing:.3px;
+  display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b;
+}
+.brand .dot{width:10px;height:10px;border-radius:3px;background:#22c55e;}
+.nav{flex:1;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:2px;}
+.nav-btn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:transparent;border:0;color:#cbd5e1;padding:11px 12px;border-radius:8px;
+  font-size:13.5px;font-weight:500;transition:.15s;
+}
+.nav-btn:hover{background:#1e293b;color:#fff;}
+.nav-btn.active{background:var(--primary);color:#fff;}
+.nav-btn .ico{width:18px;text-align:center;font-size:15px;}
+.sidebar-foot{padding:12px 14px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8;}
+.sidebar-foot select{
+  width:100%;margin-top:6px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;
+  border-radius:6px;padding:8px;font-size:12.5px;
+}
+.sidebar-overlay{
+  display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:55;
+}
+.sidebar-overlay.open{display:block;}
 
-  .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
-  .topbar{
-    height:58px;flex:0 0 58px;background:var(--panel);border-bottom:1px solid var(--border);
-    display:flex;align-items:center;gap:12px;padding:0 18px;
-  }
-  .menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:16px;}
-  .topbar h1{font-size:16px;margin:0;font-weight:600;}
-  .topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
-  .role-badge{
-    background:var(--blue-bg);color:var(--blue);padding:4px 10px;border-radius:20px;
-    font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;
-  }
-  .role-badge.viewer{background:var(--gray-bg);color:var(--gray);}
-  .role-badge.staff{background:var(--orange-bg);color:var(--orange);}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
+.topbar{
+  height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;padding:0 14px;padding-top:env(safe-area-inset-top,0);
+}
+.menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:17px;line-height:1;}
+.topbar h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.save-status{
+  font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;
+  background:var(--gray-bg);color:var(--muted);transition:.2s;white-space:nowrap;
+}
+.save-status.saving{background:#fef3c7;color:#92400e;}
+.save-status.saved{background:var(--green-bg);color:var(--green);}
+.save-status.failed{background:var(--red-bg);color:var(--red);}
+.role-badge{
+  background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:20px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;
+}
+.role-badge.viewer{background:var(--gray-bg);color:var(--gray);}
+.role-badge.staff{background:var(--orange-bg);color:var(--orange);}
 
-  .content{flex:1;overflow-y:auto;padding:16px 18px 40px;}
+.content{flex:1;overflow-y:auto;padding:14px;padding-bottom:60px;}
 
-  /* ============ SUMMARY BAR ============ */
-  .summary-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;align-items:stretch;}
-  .sum-card{
-    flex:1 1 150px;min-width:140px;background:var(--panel);border:1px solid var(--border);
-    border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);
-  }
-  .sum-card .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
-  .sum-card .val{font-size:26px;font-weight:700;margin-top:4px;line-height:1;}
-  .sum-card.green .val{color:var(--green);}
-  .sum-card.red .val{color:var(--red);}
-  .sum-card.orange .val{color:var(--orange);}
-  .sum-card.blue .val{color:var(--blue);}
-  .sum-card.primary .val{color:var(--primary);}
-  .sum-date{
-    flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
-    background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-    padding:12px 14px;box-shadow:var(--shadow);
-  }
-  .sum-date label{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
-  .sum-date input{margin-top:5px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:6px;}
+/* ============ GENERIC UI ============ */
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;}
+.view-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
+.view-head h2{margin:0;font-size:16px;font-weight:600;}
+.spacer{flex:1;}
+.btn{
+  background:var(--panel);border:1px solid var(--border-strong);border-radius:8px;
+  padding:9px 14px;font-size:13.5px;font-weight:500;color:var(--text);transition:.12s;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.btn:hover:not(:disabled){background:#f8fafc;border-color:#94a3b8;}
+.btn:active:not(:disabled){transform:scale(.98);}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.btn.primary:hover:not(:disabled){background:var(--primary-dark);}
+.btn.danger{background:#fff;border-color:#fca5a5;color:var(--red);}
+.btn.danger:hover:not(:disabled){background:var(--red-bg);}
+.btn.sm{padding:6px 10px;font-size:12.5px;}
+.btn.ghost{background:transparent;border-color:transparent;}
+.btn.ghost:hover:not(:disabled){background:#f1f5f9;}
 
-  /* ============ GENERIC UI ============ */
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;}
-  .view-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;}
-  .view-head h2{margin:0;font-size:16px;font-weight:600;}
-  .spacer{flex:1;}
-  .btn{
-    background:var(--panel);border:1px solid var(--border-strong);border-radius:7px;
-    padding:7px 12px;font-size:13px;font-weight:500;color:var(--text);transition:.12s;
-  }
-  .btn:hover{background:#f8fafc;border-color:#94a3b8;}
-  .btn:disabled{opacity:.5;cursor:not-allowed;}
-  .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
-  .btn.primary:hover{background:var(--primary-dark);}
-  .btn.danger{background:#fff;border-color:#fca5a5;color:var(--red);}
-  .btn.danger:hover{background:var(--red-bg);}
-  .btn.sm{padding:4px 9px;font-size:12px;}
-  .btn.ghost{background:transparent;border-color:transparent;}
-  .btn.ghost:hover{background:#f1f5f9;}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.field label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+.field input,.field select,.field textarea{
+  padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text);
+  min-width:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);
+}
 
-  .field{display:flex;flex-direction:column;gap:4px;}
-  .field label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
-  .field input,.field select,.field textarea{
-    padding:7px 9px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;color:var(--text);
-  }
-  .field input:focus,.field select:focus{outline:2px solid var(--primary);outline-offset:0;border-color:var(--primary);}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:flex-end;}
+.filters .field{flex:0 1 auto;}
+.filters input[type=search]{min-width:180px;}
 
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:flex-end;}
-  .filters .field{flex:0 1 auto;}
-  .filters input[type=search]{min-width:200px;}
+/* ============ STATS ============ */
+.stats-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+.stat-card{
+  flex:1 1 120px;min-width:110px;background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);
+}
+.stat-card .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
+.stat-card .val{font-size:24px;font-weight:700;margin-top:4px;line-height:1;}
+.stat-card.green .val{color:var(--green);}
+.stat-card.gray .val{color:var(--gray);}
+.stat-card.primary .val{color:var(--primary);}
+.stat-card.pct .val{color:var(--primary);}
 
-  /* ============ SHEET ============ */
-  .month-nav{display:flex;align-items:center;gap:6px;}
-  .month-nav .m-label{font-weight:600;min-width:130px;text-align:center;font-size:14px;}
-  .month-nav button{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--border-strong);background:#fff;border-radius:6px;font-size:15px;}
+/* ============ SESSION BAR ============ */
+.session-bar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px;
+}
+.session-bar .field{flex:1 1 240px;min-width:180px;}
+.session-meta{
+  font-size:12px;color:var(--muted);margin:-6px 0 12px;display:flex;flex-wrap:wrap;gap:14px;
+}
+.session-meta span{display:inline-flex;align-items:center;gap:5px;}
 
-  .sheet-wrap{
-    overflow:auto;max-height:calc(100vh - 360px);min-height:280px;
-    border:1px solid var(--border);border-radius:var(--radius);background:#fff;
-    box-shadow:var(--shadow);
-  }
-  table.sheet{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%;}
-  table.sheet th, table.sheet td{
-    border-right:1px solid var(--border);border-bottom:1px solid var(--border);
-    padding:0;height:30px;vertical-align:middle;
-  }
-  table.sheet thead th{
-    position:sticky;top:0;z-index:5;background:var(--header);
-    font-weight:600;font-size:11px;color:#334155;white-space:nowrap;padding:4px 6px;
-  }
-  .c-no{width:58px;min-width:58px;max-width:58px;left:0;}
-  .c-id{width:110px;min-width:110px;max-width:110px;left:58px;}
-  .c-name{width:170px;min-width:170px;max-width:170px;left:168px;}
-  .c-date{width:48px;min-width:48px;text-align:center;}
-  .c-total{width:58px;min-width:58px;text-align:center;}
-  .c-pct{width:70px;min-width:70px;text-align:center;}
+/* ============ CHECKBOX ============ */
+.chk-wrap{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:44px;min-height:44px;cursor:pointer;position:relative;flex:0 0 auto;
+}
+.chk-wrap input{position:absolute;opacity:0;width:0;height:0;margin:0;}
+.chk-box{
+  width:28px;height:28px;border:2px solid var(--border-strong);border-radius:7px;
+  background:#fff;display:grid;place-items:center;transition:.15s;
+}
+.chk-wrap input:checked + .chk-box{background:var(--green);border-color:var(--green);}
+.chk-wrap input:checked + .chk-box::after{
+  content:"✓";color:#fff;font-weight:800;font-size:18px;line-height:1;
+}
+.chk-wrap input:focus-visible + .chk-box{outline:2px solid var(--primary);outline-offset:2px;}
+.chk-wrap input:disabled + .chk-box{opacity:.55;}
 
-  table.sheet tbody td.c-no,
-  table.sheet tbody td.c-id,
-  table.sheet tbody td.c-name,
-  table.sheet thead th.c-no,
-  table.sheet thead th.c-id,
-  table.sheet thead th.c-name{
-    position:sticky;z-index:4;background:#fff;
-  }
-  table.sheet thead th.c-no,
-  table.sheet thead th.c-id,
-  table.sheet thead th.c-name{z-index:6;background:var(--header);}
-  table.sheet tbody tr:hover td{background:#f8fafc;}
-  table.sheet tbody tr:hover td.c-no,
-  table.sheet tbody tr:hover td.c-id,
-  table.sheet tbody tr:hover td.c-name{background:#f8fafc;}
+/* ============ MOBILE CARDS ============ */
+.att-card{
+  display:flex;gap:10px;align-items:flex-start;background:var(--panel);
+  border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;
+  margin-bottom:8px;box-shadow:var(--shadow);
+}
+.att-card.present{border-color:var(--green-border);background:linear-gradient(90deg,#f0fdf4,#ffffff 40%);}
+.card-main{flex:1;min-width:0;}
+.card-name{font-weight:600;font-size:14.5px;line-height:1.25;}
+.card-name.present{color:var(--green);}
+.card-meta{font-size:12px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;}
+.card-meta .badge{background:var(--gray-bg);padding:1px 7px;border-radius:10px;font-size:11px;}
+.card-sub{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;}
+.att-time{font-size:11.5px;color:var(--gray);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.att-time.active{color:var(--green);font-weight:600;}
+.remark-input{
+  flex:1 1 120px;min-width:0;border:1px solid var(--border);border-radius:7px;
+  padding:6px 9px;font-size:12.5px;background:#fff;
+}
+.remark-input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);}
 
-  td.c-no, th.c-no{padding-left:6px !important;padding-right:6px !important;}
-  td.c-id, th.c-id, td.c-name, th.c-name{padding:0 8px !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-  td.c-name{font-weight:500;}
-  td.c-total{font-weight:600;color:#334155;font-size:12px;}
-  td.c-pct{font-weight:700;}
+/* ============ DESKTOP TABLE ============ */
+.sheet-wrap{
+  overflow:auto;max-height:calc(100vh - 340px);min-height:240px;
+  border:1px solid var(--border);border-radius:var(--radius);background:#fff;
+  box-shadow:var(--shadow);
+}
+table.sheet{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;width:100%;}
+table.sheet th,table.sheet td{
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:6px 8px;vertical-align:middle;height:38px;
+}
+table.sheet thead th{
+  position:sticky;top:0;z-index:5;background:var(--header);
+  font-weight:600;font-size:11.5px;color:#334155;white-space:nowrap;text-align:left;
+}
+table.sheet tbody tr:hover td{background:#f8fafc;}
+.c-no{width:50px;min-width:50px;left:0;position:sticky;z-index:4;background:#fff;text-align:center;color:var(--muted);font-size:12px;}
+.c-id{width:110px;min-width:110px;left:50px;position:sticky;z-index:4;background:#fff;}
+.c-name{width:180px;min-width:180px;left:160px;position:sticky;z-index:4;background:#fff;font-weight:500;}
+table.sheet thead th.c-no,table.sheet thead th.c-id,table.sheet thead th.c-name{z-index:6;background:var(--header);}
+table.sheet tbody tr:hover td.c-no,table.sheet tbody tr:hover td.c-id,table.sheet tbody tr:hover td.c-name{background:#f8fafc;}
+.c-chk{width:78px;min-width:78px;text-align:center;}
+.c-time{width:96px;min-width:96px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
+.c-remark{width:200px;min-width:160px;}
+.c-remark input{width:100%;border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:6px;font-size:12.5px;}
+.c-remark input:hover{border-color:var(--border);}
+.c-remark input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);background:#fff;}
+table.sheet td.present-row{background:linear-gradient(90deg,#f0fdf4,#fff 60%);}
+table.sheet tr.present td.c-no,table.sheet tr.present td.c-id,table.sheet tr.present td.c-name{background:linear-gradient(90deg,#f0fdf4,#fff 60%);}
 
-  .row-sel{margin:0 4px 0 0;vertical-align:middle;accent-color:var(--primary);}
-  .rownum{font-size:11px;color:var(--muted);vertical-align:middle;}
+/* ============ TABLES (generic) ============ */
+table.grid{width:100%;border-collapse:collapse;font-size:13px;}
+table.grid th{text-align:left;padding:10px;background:var(--header);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#475569;border-bottom:1px solid var(--border);white-space:nowrap;}
+table.grid td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
+table.grid tbody tr:hover{background:#f8fafc;}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
+.pill.P{background:var(--green-bg);color:var(--green);}
+.pill.N{background:var(--gray-bg);color:var(--gray);}
+.pill.active{background:var(--green-bg);color:var(--green);}
+.pill.archived{background:var(--red-bg);color:var(--red);}
 
-  .cell-sel{
-    width:100%;height:29px;border:0;border-radius:0;background-color:var(--gray-bg);
-    color:var(--gray);font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;
-    appearance:none;-webkit-appearance:none;-moz-appearance:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'><path d='M1 2l3 3 3-3' fill='none' stroke='%2394a3b8' stroke-width='1.2' stroke-linecap='round'/></svg>");
-    background-repeat:no-repeat;background-position:right 3px center;background-size:7px;
-    padding:0 10px 0 2px;
-  }
-  .cell-sel:focus{outline:2px solid var(--primary);outline-offset:-2px;position:relative;z-index:2;}
-  .cell-sel:disabled{cursor:not-allowed;opacity:.65;}
-  .cell-sel option{color:#0f172a;background:#fff;font-weight:600;}
-  .cell-sel.status-P{background-color:var(--green-bg);color:var(--green);}
-  .cell-sel.status-A{background-color:var(--red-bg);color:var(--red);}
-  .cell-sel.status-L{background-color:var(--orange-bg);color:var(--orange);}
-  .cell-sel.status-E{background-color:var(--blue-bg);color:var(--blue);}
-  .cell-sel.status-H{background-color:var(--purple-bg);color:var(--purple);}
-  .cell-sel.status-none{background-color:var(--gray-bg);color:#94a3b8;}
+/* ============ EMPTY ============ */
+.empty{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty .big{font-size:38px;margin-bottom:10px;opacity:.7;}
+.empty h3{margin:0 0 6px;font-size:15px;color:var(--text);}
+.empty p{margin:0;font-size:13px;}
 
-  th.date-head{cursor:pointer;user-select:none;line-height:1.05;padding:3px 2px !important;}
-  th.date-head .dnum{display:block;font-size:11px;font-weight:700;}
-  th.date-head .wd{display:block;font-size:8px;font-weight:600;color:#94a3b8;text-transform:uppercase;}
-  th.date-head.weekend{background:#e2e8f0;}
-  th.date-head.nonwork{background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 4px,#e2e8f0 4px,#e2e8f0 8px);color:#94a3b8;}
-  th.date-head.nonwork .dnum{text-decoration:line-through;}
+/* ============ TOASTS ============ */
+#toasts{position:fixed;bottom:16px;right:16px;left:16px;display:flex;flex-direction:column;gap:8px;z-index:1000;align-items:flex-end;pointer-events:none;}
+.toast{
+  background:#0f172a;color:#fff;padding:11px 16px;border-radius:9px;font-size:13px;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);animation:slideIn .2s ease;max-width:340px;
+  pointer-events:auto;display:flex;align-items:center;gap:8px;
+}
+.toast.success{background:#15803d;}
+.toast.error{background:#b91c1c;}
+.toast.warn{background:#c2410c;}
+@keyframes slideIn{from{transform:translateY(10px);opacity:0;}to{transform:translateY(0);opacity:1;}}
 
-  .bulk-bar{
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;
-    background:#eff6ff;border:1px solid #bfdbfe;border-radius:var(--radius);padding:8px 12px;
-  }
-  .bulk-bar[hidden]{display:none;}
-  .bulk-bar strong{color:var(--primary);}
-  .status-area{
-    margin-top:8px;font-size:12px;color:var(--muted);padding:6px 10px;
-    background:var(--panel);border:1px solid var(--border);border-radius:6px;min-height:30px;
-    display:flex;align-items:center;gap:8px;
-  }
-  .status-area strong{color:var(--text);}
+/* ============ MODAL ============ */
+#modalRoot{position:fixed;inset:0;z-index:900;display:none;}
+#modalRoot.open{display:block;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:14px;}
+.modal{
+  background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:92vh;overflow:auto;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease;
+  display:flex;flex-direction:column;
+}
+@keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+.modal-head button{background:transparent;border:0;font-size:20px;color:var(--muted);line-height:1;padding:4px;}
+.modal-body{padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+.modal-foot{padding:14px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex:0 0 auto;}
+.form-row{display:flex;gap:10px;}
+.form-row .field{flex:1;}
 
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:12px;color:var(--muted);}
-  .legend span{display:inline-flex;align-items:center;gap:6px;}
-  .legend .chip{width:16px;height:16px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.08);}
-  .chip.P{background:var(--green-bg);} .chip.A{background:var(--red-bg);}
-  .chip.L{background:var(--orange-bg);} .chip.E{background:var(--blue-bg);}
-  .chip.H{background:var(--purple-bg);} .chip.N{background:var(--gray-bg);}
+/* ============ REPORT ============ */
+.report-section{margin-bottom:16px;}
+.report-title{font-size:15px;font-weight:600;margin:0 0 4px;}
+.report-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;}
 
-  /* ============ TABLES (generic) ============ */
-  table.grid{width:100%;border-collapse:collapse;font-size:13px;}
-  table.grid th{text-align:left;padding:9px 10px;background:var(--header);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:#475569;border-bottom:1px solid var(--border);white-space:nowrap;}
-  table.grid td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle;}
-  table.grid tbody tr:hover{background:#f8fafc;}
-  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);}
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.35);}
+  .sidebar.open{transform:translateX(0);}
+  .menu-btn{display:inline-block;}
+  .content{padding:12px;padding-bottom:70px;}
+  .topbar{padding:0 12px;}
+  .topbar h1{font-size:15px;}
+}
+@media (max-width:520px){
+  .stats-bar{gap:8px;}
+  .stat-card{flex:1 1 45%;min-width:0;}
+  .stat-card .val{font-size:21px;}
+  .filters .field{flex:1 1 140px;}
+  .filters input[type=search]{min-width:0;width:100%;}
+  .session-bar .field{flex:1 1 100%;}
+  .form-row{flex-direction:column;}
+}
 
-  .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;}
-  .pill.P{background:var(--green-bg);color:var(--green);}
-  .pill.A{background:var(--red-bg);color:var(--red);}
-  .pill.L{background:var(--orange-bg);color:var(--orange);}
-  .pill.E{background:var(--blue-bg);color:var(--blue);}
-  .pill.H{background:var(--purple-bg);color:var(--purple);}
-  .pill.N{background:var(--gray-bg);color:var(--gray);}
-  .pill.active{background:var(--green-bg);color:var(--green);}
-  .pill.inactive{background:var(--gray-bg);color:var(--gray);}
-  .pill.archived{background:#fee2e2;color:var(--red);}
-
-  /* ============ EMPTY / LOADING ============ */
-  .empty{text-align:center;padding:40px 20px;color:var(--muted);}
-  .empty .big{font-size:32px;margin-bottom:8px;}
-  .empty h3{margin:0 0 6px;font-size:15px;color:var(--text);}
-
-  /* ============ TOASTS ============ */
-  #toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:1000;}
-  .toast{
-    background:#0f172a;color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;
-    box-shadow:0 8px 24px rgba(0,0,0,.2);animation:slideIn .2s ease;max-width:320px;
-  }
-  .toast.success{background:#15803d;}
-  .toast.error{background:#b91c1c;}
-  .toast.warn{background:#c2410c;}
-  @keyframes slideIn{from{transform:translateX(20px);opacity:0;}to{transform:translateX(0);opacity:1;}}
-
-  /* ============ MODAL ============ */
-  #modalRoot{position:fixed;inset:0;z-index:900;display:none;}
-  #modalRoot.open{display:block;}
-  .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.5);display:grid;place-items:center;padding:16px;}
-  .modal{
-    background:#fff;border-radius:12px;width:100%;max-width:460px;max-height:90vh;overflow:auto;
-    box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease;
-  }
-  @keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .modal-head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;}
-  .modal-head button{background:transparent;border:0;font-size:18px;color:var(--muted);}
-  .modal-body{padding:18px;display:flex;flex-direction:column;gap:12px;}
-  .modal-foot{padding:14px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;}
-  .form-row{display:flex;gap:10px;}
-  .form-row .field{flex:1;}
-
-  /* ============ RESPONSIVE ============ */
-  @media (max-width:900px){
-    .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.3);}
-    .sidebar.open{transform:translateX(0);}
-    .menu-btn{display:inline-block;}
-    .content{padding:12px;}
-    .sheet-wrap{max-height:calc(100vh - 300px);}
-    .sum-card{flex:1 1 130px;min-width:120px;}
-  }
-  @media (max-width:520px){
-    .topbar h1{font-size:14px;}
-    .sum-card .val{font-size:21px;}
-    .filters .field{flex:1 1 140px;}
-    .filters input[type=search]{min-width:0;width:100%;}
-  }
-
-  /* ============ PRINT ============ */
-  @media print{
-    .sidebar,.topbar,.bulk-bar,.filters,.view-head .btn,.status-area,#toasts,.legend,.sum-date,.menu-btn{display:none !important;}
-    .app{display:block;height:auto;overflow:visible;}
-    .content{overflow:visible;padding:0;}
-    .sheet-wrap{overflow:visible;max-height:none;border:0;box-shadow:none;}
-    table.sheet{font-size:10px;}
-    table.sheet thead th{position:static;}
-    body{background:#fff;}
-    .sum-card{box-shadow:none;border:1px solid #ccc;}
-  }
+/* ============ PRINT ============ */
+@media print{
+  .sidebar,.topbar,.menu-btn,.filters,.view-head .btn,.session-bar,.save-status,
+  .role-badge,#toasts,.sidebar-overlay,.stats-bar{display:none !important;}
+  .app{display:block;height:auto;overflow:visible;}
+  .content{overflow:visible;padding:0;}
+  .sheet-wrap{overflow:visible;max-height:none;border:0;box-shadow:none;}
+  table.sheet{font-size:10.5px;}
+  table.sheet thead th{position:static;}
+  body{background:#fff;}
+  .att-card{break-inside:avoid;}
+}
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <aside class="sidebar" id="sidebar">
     <div class="brand"><span class="dot"></span> Attendance</div>
     <nav class="nav" id="nav">
-      <button class="nav-btn active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
-      <button class="nav-btn" data-view="sheet"><span class="ico">▤</span> Attendance Sheet</button>
-      <button class="nav-btn" data-view="people"><span class="ico">☺</span> People Management</button>
-      <button class="nav-btn" data-view="events"><span class="ico">◈</span> Events &amp; Sessions</button>
-      <button class="nav-btn" data-view="reports"><span class="ico">▥</span> Reports</button>
-      <button class="nav-btn" data-view="activity"><span class="ico">◷</span> Activity Log</button>
+      <button class="nav-btn active" data-view="attendance"><span class="ico">✓</span> Attendance</button>
+      <button class="nav-btn" data-view="attendees"><span class="ico">👥</span> Attendees</button>
+      <button class="nav-btn" data-view="sessions"><span class="ico">📅</span> Sessions</button>
+      <button class="nav-btn" data-view="reports"><span class="ico">📊</span> Reports</button>
+      <button class="nav-btn" data-view="activity"><span class="ico">🕐</span> Activity</button>
       <button class="nav-btn" data-view="settings"><span class="ico">⚙</span> Settings</button>
     </nav>
     <div class="sidebar-foot">
@@ -323,13 +322,13 @@
   <div class="main">
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-      <h1 id="viewTitle">Dashboard</h1>
+      <h1 id="viewTitle">Attendance</h1>
       <div class="topbar-right">
+        <span class="save-status" id="saveStatus">Saved</span>
         <span class="role-badge" id="roleBadge">Admin</span>
       </div>
     </header>
     <div class="content">
-      <div id="summaryBar" class="summary-bar"></div>
       <div id="viewRoot"></div>
     </div>
   </div>
@@ -343,28 +342,32 @@
 (function(){
 
 /* ============================================================
-   1. CONSTANTS & HELPERS
+   CONSTANTS & HELPERS
    ============================================================ */
-const DB_KEY = "ams_db_v1";
-const STATUSES = ["P","A","L","E","H"];
-const STATUS_LABEL = { P:"Present", A:"Absent", L:"Late", E:"Excused", H:"Half-day" };
+const DB_KEY = "ams_checkbox_v1";
 const SESSION_DEFAULT = "sess_general";
 
 function pad(n){ return String(n).padStart(2,"0"); }
 function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 function uid(prefix){ return (prefix||"id")+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7); }
-function attKey(personId,date,sessionId){ return `${personId}|${date}|${sessionId}`; }
-function monthLabel(y,m){ return new Date(y,m,1).toLocaleDateString("en-US",{month:"long",year:"numeric"}); }
 function dateLabel(dstr){
+  if(!dstr) return "—";
   const [y,m,d]=dstr.split("-").map(Number);
-  return new Date(y,m-1,d).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  return new Date(y,m-1,d).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});
 }
-function getMonthDates(y,m){
-  const last=new Date(y,m+1,0).getDate(); const out=[];
-  for(let d=1;d<=last;d++) out.push(`${y}-${pad(m+1)}-${pad(d)}`);
-  return out;
+function fmtTime(ts){
+  if(!ts) return "";
+  return new Date(ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
 }
+function fmtDateTime(ts){
+  if(!ts) return "";
+  return new Date(ts).toLocaleString([],{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function debounce(fn,ms){
+  let t; return function(){ clearTimeout(t); const a=arguments, c=this; t=setTimeout(()=>fn.apply(c,a),ms); };
+}
+function isMobile(){ return window.matchMedia("(max-width: 768px)").matches; }
 function escapeCSV(v){
   const s=String(v==null?"":v);
   return /[",\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
@@ -397,47 +400,45 @@ function parseCSV(text){
 }
 
 /* ============================================================
-   2. STATE
+   STATE
    ============================================================ */
 let state = {
   people: [],
-  attendance: {},
-  events: [],
+  sessions: [],
+  attendance: {},   // key: personId|sessionId -> {recordId, present, timestamp, remark, recordedBy}
   activity: [],
   settings: {
     role: "admin",
     userName: "Administrator",
-    year: new Date().getFullYear(),
-    month: new Date().getMonth(),
-    sessionId: SESSION_DEFAULT,
-    holidays: {},      // "YYYY-MM-DD" -> label
-    nonWorking: {}     // "YYYY-MM-DD" -> true
+    currentSessionId: null
   }
 };
 let ui = {
-  view: "dashboard",
-  search: "", dept: "", section: "", group: "", statusFilter: "",
-  sortKey: null, sortDir: 1,
-  selected: new Set(),
-  showArchived: false,
-  summaryDate: todayStr(),
-  reportMode: "daily",
-  reportDate: todayStr(),
-  reportStart: "", reportEnd: "",
-  reportPerson: "", reportDept: "", reportSection: "",
-  bulkDate: todayStr()
+  view: "attendance",
+  search: "", dept: "", section: "", group: "", sortKey: "name", sortDir: 1,
+  reportSessionId: "", reportStart: "", reportEnd: ""
 };
-let undoStack = [];
 
 /* ============================================================
-   3. PERSISTENCE
+   PERSISTENCE
    ============================================================ */
+function setSaveStatus(s){
+  const el = document.getElementById("saveStatus");
+  if(!el) return;
+  el.className = "save-status " + s;
+  el.textContent = s==="saving"?"Saving…":s==="saved"?"Saved ✓":s==="failed"?"Save failed":"Saved";
+}
 function save(){
+  setSaveStatus("saving");
   try{
     localStorage.setItem(DB_KEY, JSON.stringify(state));
+    setSaveStatus("saved");
+    return true;
   }catch(err){
     console.error("Save failed",err);
-    toast("Could not save — storage may be full.","error");
+    setSaveStatus("failed");
+    toast("Could not save — storage may be full or blocked.","error");
+    return false;
   }
 }
 function load(){
@@ -447,79 +448,90 @@ function load(){
     const data = JSON.parse(raw);
     if(!data || typeof data!=="object") return false;
     state.people = Array.isArray(data.people)?data.people:[];
+    state.sessions = Array.isArray(data.sessions)?data.sessions:[];
     state.attendance = data.attendance && typeof data.attendance==="object"?data.attendance:{};
-    state.events = Array.isArray(data.events)?data.events:[];
     state.activity = Array.isArray(data.activity)?data.activity:[];
     state.settings = Object.assign(state.settings, data.settings||{});
     return true;
   }catch(err){ console.error("Load failed",err); return false; }
 }
 function seed(){
-  const year=new Date().getFullYear(), month=new Date().getMonth();
-  state.events = [{ id: SESSION_DEFAULT, name:"General Attendance", type:"class", archived:false }];
-  state.settings.year=year; state.settings.month=month; state.settings.sessionId=SESSION_DEFAULT;
-  state.people = [
-    { id:uid("p"), personId:"2024-001", name:"Alice Johnson",  department:"Science",   section:"A", group:"Group 1", active:true, archived:false, createdAt:Date.now() },
-    { id:uid("p"), personId:"2024-002", name:"Brian Smith",   department:"Science",   section:"A", group:"Group 1", active:true, archived:false, createdAt:Date.now() },
-    { id:uid("p"), personId:"2024-003", name:"Carla Reyes",   department:"Arts",      section:"B", group:"Group 2", active:true, archived:false, createdAt:Date.now() },
-    { id:uid("p"), personId:"2024-004", name:"David Kim",     department:"Arts",      section:"B", group:"Group 2", active:true, archived:false, createdAt:Date.now() },
-    { id:uid("p"), personId:"2024-005", name:"Elena Petrova", department:"Commerce",  section:"A", group:"Group 3", active:true, archived:false, createdAt:Date.now() },
-    { id:uid("p"), personId:"2024-006", name:"Farid Hassan",  department:"Commerce",  section:"C", group:"Group 3", active:true, archived:false, createdAt:Date.now() }
+  const today = todayStr();
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  const tomorrowStr = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth()+1)}-${pad(tomorrow.getDate())}`;
+  state.sessions = [
+    { id: SESSION_DEFAULT, name:"General Attendance", date: today, startTime:"08:00", location:"Main Hall", archived:false, createdAt:Date.now() },
+    { id: uid("sess"), name:"Weekly Meeting", date: tomorrowStr, startTime:"10:00", location:"Room A", archived:false, createdAt:Date.now() }
   ];
-  // Seed a few sample attendance records for the first 3 days of the month
-  const dates = getMonthDates(year, month).slice(0,3);
-  const sample = ["P","P","A","L","P","E","P","H","P","P","A","P","P","P","L","E","P","A"];
-  let idx=0;
-  for(const d of dates){
-    for(const p of state.people){
-      const s = sample[idx % sample.length]; idx++;
-      if(s) state.attendance[attKey(p.id,d,SESSION_DEFAULT)] = s;
-    }
-  }
+  state.people = [
+    { id:uid("p"), personId:"1001", name:"Juan Dela Cruz", department:"Science", section:"A", group:"Group 1", archived:false, createdAt:Date.now() },
+    { id:uid("p"), personId:"1002", name:"Maria Santos",   department:"Science", section:"A", group:"Group 1", archived:false, createdAt:Date.now() },
+    { id:uid("p"), personId:"1003", name:"Pedro Reyes",    department:"Arts",    section:"B", group:"Group 2", archived:false, createdAt:Date.now() },
+    { id:uid("p"), personId:"1004", name:"Ana Garcia",     department:"Arts",    section:"B", group:"Group 2", archived:false, createdAt:Date.now() },
+    { id:uid("p"), personId:"1005", name:"Elena Petrova",  department:"Commerce",section:"A", group:"Group 3", archived:false, createdAt:Date.now() },
+    { id:uid("p"), personId:"1006", name:"Farid Hassan",   department:"Commerce",section:"C", group:"Group 3", archived:false, createdAt:Date.now() }
+  ];
+  state.settings.currentSessionId = SESSION_DEFAULT;
+  // Seed a couple of present records for today's session to demonstrate
+  const p2 = state.people[1], p4 = state.people[3];
+  state.attendance[`${p2.id}|${SESSION_DEFAULT}`] = {
+    recordId: uid("att"), present:true, timestamp: Date.now() - 3600000, remark:"", recordedBy:"Administrator"
+  };
+  state.attendance[`${p4.id}|${SESSION_DEFAULT}`] = {
+    recordId: uid("att"), present:true, timestamp: Date.now() - 1800000, remark:"On time", recordedBy:"Administrator"
+  };
   save();
 }
 
 /* ============================================================
-   4. PERMISSIONS
+   PERMISSIONS
    ============================================================ */
 function role(){ return state.settings.role; }
 function canEdit(){ return role()==="admin" || role()==="staff"; }
 function canAdmin(){ return role()==="admin"; }
-function requireAdmin(action){
-  if(!canAdmin()){ toast(`Admin permission required to ${action}.`,"warn"); return false; }
-  return true;
-}
 function requireEdit(action){
   if(!canEdit()){ toast(`Read-only mode — cannot ${action}.`,"warn"); return false; }
   return true;
 }
+function requireAdmin(action){
+  if(!canAdmin()){ toast(`Admin permission required to ${action}.`,"warn"); return false; }
+  return true;
+}
 
 /* ============================================================
-   5. DATA QUERIES
+   DATA QUERIES
    ============================================================ */
-function currentSession(){ return state.settings.sessionId || SESSION_DEFAULT; }
-function currentDates(){ return getMonthDates(state.settings.year, state.settings.month); }
-function workingDates(){
-  return currentDates().filter(d=>!state.settings.nonWorking[d]);
-}
-function getStatus(personId,date,sessionId){
-  return state.attendance[attKey(personId,date,sessionId||currentSession())] || "";
-}
-function computeStats(personId, dates, sessionId){
-  let P=0,A=0,L=0,E=0,H=0;
-  for(const d of dates){
-    const s = state.attendance[attKey(personId,d,sessionId)];
-    if(s==="P")P++; else if(s==="A")A++; else if(s==="L")L++;
-    else if(s==="E")E++; else if(s==="H")H++;
+function activePeople(){ return state.people.filter(p=>!p.archived); }
+function getSession(id){ return state.sessions.find(s=>s.id===id); }
+function currentSession(){
+  const id = state.settings.currentSessionId;
+  let s = getSession(id);
+  if(!s || s.archived){
+    s = state.sessions.find(x=>!x.archived);
+    if(s) state.settings.currentSessionId = s.id;
   }
-  const recorded = P+A+L+E+H;
-  const num = P + L + 0.5*H;
-  const den = P + A + L + 0.5*H; // excused excluded from denominator
-  const pct = den ? (num/den*100) : null;
-  return { P,A,L,E,H, recorded, num, den, pct };
+  return s || null;
 }
-function activePeople(){
-  return state.people.filter(p=>!p.archived);
+function getRecord(pid,sid){
+  return state.attendance[`${pid}|${sid}`] || null;
+}
+function isPresent(pid,sid){
+  const r = getRecord(pid,sid);
+  return !!(r && r.present);
+}
+function computeStats(sid){
+  const people = activePeople();
+  let present = 0;
+  for(const p of people){ if(isPresent(p.id,sid)) present++; }
+  const total = people.length;
+  const notMarked = total - present;
+  const pct = total ? (present/total*100) : 0;
+  return { total, present, notMarked, pct };
+}
+function distinct(field){
+  const set=new Set();
+  state.people.forEach(p=>{ if(p[field]) set.add(p[field]); });
+  return Array.from(set).sort();
 }
 function filteredPeople(){
   const q = ui.search.trim().toLowerCase();
@@ -530,97 +542,27 @@ function filteredPeople(){
   if(ui.dept) list = list.filter(p=>p.department===ui.dept);
   if(ui.section) list = list.filter(p=>p.section===ui.section);
   if(ui.group) list = list.filter(p=>p.group===ui.group);
-  if(ui.statusFilter){
-    const d = ui.summaryDate;
-    list = list.filter(p=>getStatus(p.id,d)===ui.statusFilter);
-  }
-  return list;
-}
-function sortedPeople(list){
-  if(!ui.sortKey) return list;
-  const key = ui.sortKey, dir = ui.sortDir;
   const arr = list.slice();
+  const key = ui.sortKey, dir = ui.sortDir;
   arr.sort((a,b)=>{
-    let va,vb;
-    if(["present","absent","late","pct"].includes(key)){
-      const dates = workingDates();
-      const sa = computeStats(a.id, dates, currentSession());
-      const sb = computeStats(b.id, dates, currentSession());
-      va = {present:sa.P,absent:sa.A,late:sa.L,pct:sa.pct==null?-1:sa.pct}[key];
-      vb = {present:sb.P,absent:sb.A,late:sb.L,pct:sb.pct==null?-1:sb.pct}[key];
-    } else if(key==="name"){ va=a.name.toLowerCase(); vb=b.name.toLowerCase(); }
+    let va, vb;
+    if(key==="name"){ va=a.name.toLowerCase(); vb=b.name.toLowerCase(); }
     else if(key==="personId"){ va=String(a.personId).toLowerCase(); vb=String(b.personId).toLowerCase(); }
     else { va=(a[key]||"").toLowerCase(); vb=(b[key]||"").toLowerCase(); }
-    if(va<vb) return -1*dir;
-    if(va>vb) return 1*dir;
-    return 0;
+    return va<vb?-1*dir:va>vb?1*dir:0;
   });
   return arr;
 }
-function distinct(field){
-  const set=new Set();
-  state.people.forEach(p=>{ if(p[field]) set.add(p[field]); });
-  return Array.from(set).sort();
-}
 
 /* ============================================================
-   6. MUTATIONS
-   ============================================================ */
-function setStatus(personId,date,status,sessionId){
-  if(!requireEdit("change attendance")) return;
-  if(status && !STATUSES.includes(status)){ toast("Invalid status.","error"); return; }
-  const sess = sessionId || currentSession();
-  const key = attKey(personId,date,sess);
-  const prev = state.attendance[key] || "";
-  if(prev === status) return;
-  if(status === "") delete state.attendance[key];
-  else state.attendance[key] = status;
-
-  undoStack.push({ key, prev, next:status, personId, date, sessionId:sess });
-  if(undoStack.length > 100) undoStack.shift();
-
-  logActivity(personId, date, prev, status, sess);
-  save();
-}
-function undoLast(){
-  if(!requireEdit("undo")) return;
-  const e = undoStack.pop();
-  if(!e){ toast("Nothing to undo.","info"); return; }
-  const prev = e.prev;
-  if(prev === "") delete state.attendance[e.key];
-  else state.attendance[e.key] = prev;
-  logActivity(e.personId, e.date, e.next, prev, e.sessionId);
-  save();
-  toast("Undid last attendance change.","success");
-  refreshAfterAttendanceChange(e.personId, e.date);
-}
-function logActivity(personId, date, prev, next, sessionId){
-  const p = state.people.find(x=>x.id===personId);
-  state.activity.unshift({
-    id: uid("a"),
-    timestamp: Date.now(),
-    user: state.settings.userName || "User",
-    role: role(),
-    personId,
-    personName: p ? p.name : "(unknown)",
-    personCode: p ? p.personId : "",
-    date,
-    sessionId: sessionId || currentSession(),
-    prev: prev || "",
-    next: next || ""
-  });
-  if(state.activity.length > 1000) state.activity.length = 1000;
-}
-
-/* ============================================================
-   7. TOASTS / MODALS
+   TOAST / MODAL
    ============================================================ */
 function toast(msg,type){
   const el=document.createElement("div");
   el.className="toast "+(type||"");
   el.textContent=msg;
   document.getElementById("toasts").appendChild(el);
-  setTimeout(()=>{ el.style.transition="opacity .3s"; el.style.opacity="0"; setTimeout(()=>el.remove(),320); }, 2600);
+  setTimeout(()=>{ el.style.transition="opacity .3s"; el.style.opacity="0"; setTimeout(()=>el.remove(),320); }, 2400);
 }
 function openModal(opts){
   const root=document.getElementById("modalRoot");
@@ -653,479 +595,319 @@ function closeModal(){
 function confirmDialog(title,msg,onYes,danger){
   openModal({
     title,
-    body:`<p style="margin:0;color:#334155">${esc(msg)}</p>`,
+    body:`<p style="margin:0;color:#334155;line-height:1.5">${esc(msg)}</p>`,
     actions:[
-      { label:"Cancel", class:"", close:true },
+      { label:"Cancel", close:true },
       { label:"Confirm", class:danger?"danger":"primary", close:true, onClick:onYes }
     ]
   });
 }
 
 /* ============================================================
-   8. ROUTING
+   MUTATIONS
+   ============================================================ */
+function togglePresent(pid, sid, checked){
+  if(!requireEdit("mark attendance")) return false;
+  const key = `${pid}|${sid}`;
+  const prevRec = state.attendance[key] || null;
+  const prevPresent = !!(prevRec && prevRec.present);
+  const rec = {
+    recordId: prevRec ? prevRec.recordId : uid("att"),
+    present: !!checked,
+    timestamp: checked ? Date.now() : null,
+    remark: prevRec ? (prevRec.remark || "") : "",
+    recordedBy: state.settings.userName || "User"
+  };
+  state.attendance[key] = rec;
+  if(!save()) return false;
+  logActivity({
+    personId: pid, sessionId: sid,
+    action: "checkbox",
+    prev: prevPresent ? "Present" : "Unmarked",
+    next: checked ? "Present" : "Unmarked"
+  });
+  return true;
+}
+function setRemark(pid, sid, remark){
+  if(!requireEdit("edit remarks")) return false;
+  const key = `${pid}|${sid}`;
+  const prevRec = state.attendance[key] || null;
+  const prevRemark = prevRec ? (prevRec.remark || "") : "";
+  const rec = prevRec ? Object.assign({}, prevRec) : {
+    recordId: uid("att"), present:false, timestamp:null, remark:"", recordedBy: state.settings.userName || "User"
+  };
+  rec.remark = remark;
+  state.attendance[key] = rec;
+  if(!save()) return false;
+  if(prevRemark !== remark){
+    logActivity({
+      personId: pid, sessionId: sid,
+      action: "remark",
+      prev: prevRemark || "(empty)",
+      next: remark || "(empty)"
+    });
+  }
+  return true;
+}
+function logActivity(entry){
+  const p = state.people.find(x=>x.id===entry.personId);
+  const s = state.sessions.find(x=>x.id===entry.sessionId);
+  state.activity.unshift({
+    id: uid("a"),
+    timestamp: Date.now(),
+    user: state.settings.userName || "User",
+    role: role(),
+    personId: entry.personId,
+    personName: p ? p.name : "(unknown)",
+    personCode: p ? p.personId : "",
+    sessionId: entry.sessionId,
+    sessionName: s ? s.name : "(unknown)",
+    sessionDate: s ? s.date : "",
+    action: entry.action,
+    prev: entry.prev,
+    next: entry.next
+  });
+  if(state.activity.length > 1000) state.activity.length = 1000;
+}
+
+/* ============================================================
+   VIEW ROUTING
    ============================================================ */
 const VIEW_TITLES = {
-  dashboard:"Dashboard", sheet:"Attendance Sheet", people:"People Management",
-  events:"Events & Sessions", reports:"Reports", activity:"Activity Log", settings:"Settings"
+  attendance:"Attendance", attendees:"Attendees", sessions:"Sessions",
+  reports:"Reports", activity:"Activity Log", settings:"Settings"
 };
 function setView(view){
   ui.view = view;
   document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active", b.dataset.view===view));
   document.getElementById("viewTitle").textContent = VIEW_TITLES[view]||view;
   document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarOverlay").classList.remove("open");
   renderView();
 }
 function renderView(){
   const root = document.getElementById("viewRoot");
   switch(ui.view){
-    case "dashboard": renderDashboard(root); break;
-    case "sheet": renderSheet(root); break;
-    case "people": renderPeople(root); break;
-    case "events": renderEvents(root); break;
+    case "attendance": renderAttendance(root); break;
+    case "attendees": renderAttendees(root); break;
+    case "sessions": renderSessions(root); break;
     case "reports": renderReports(root); break;
     case "activity": renderActivity(root); break;
     case "settings": renderSettings(root); break;
-    default: renderDashboard(root);
+    default: renderAttendance(root);
   }
-  renderSummary();
 }
 
 /* ============================================================
-   9. SUMMARY BAR
+   ATTENDANCE VIEW
    ============================================================ */
-function renderSummary(){
-  const bar = document.getElementById("summaryBar");
-  const date = ui.summaryDate;
-  const people = activePeople();
-  let P=0,A=0,L=0,E=0,H=0,U=0;
-  for(const p of people){
-    const s = getStatus(p.id,date);
-    if(s==="P")P++; else if(s==="A")A++; else if(s==="L")L++;
-    else if(s==="E")E++; else if(s==="H")H++; else U++;
+function renderAttendance(root){
+  const sessions = state.sessions.filter(s=>!s.archived);
+  if(sessions.length === 0){
+    root.innerHTML = `
+      <div class="empty">
+        <div class="big">📅</div>
+        <h3>No sessions yet</h3>
+        <p>Create an attendance session (event, meeting, class) to start marking attendance.</p>
+        <div style="margin-top:16px"><button class="btn primary" id="emptyNewSession">+ Create Session</button></div>
+      </div>`;
+    root.querySelector("#emptyNewSession").addEventListener("click", ()=>openSessionModal(null));
+    return;
   }
-  // overall rate for current month/session across all active people
-  const dates = workingDates();
-  let num=0,den=0;
-  for(const p of people){
-    const st = computeStats(p.id, dates, currentSession());
-    num+=st.num; den+=st.den;
-  }
-  const overall = den ? (num/den*100) : 0;
-
-  bar.innerHTML = `
-    <div class="sum-card primary"><div class="lbl">Total Registered</div><div class="val">${people.length}</div></div>
-    <div class="sum-card green"><div class="lbl">Present</div><div class="val">${P}</div></div>
-    <div class="sum-card red"><div class="lbl">Absent</div><div class="val">${A}</div></div>
-    <div class="sum-card orange"><div class="lbl">Late</div><div class="val">${L}</div></div>
-    <div class="sum-card blue"><div class="lbl">Excused</div><div class="val">${E}</div></div>
-    <div class="sum-card"><div class="lbl">Overall Rate</div><div class="val">${overall.toFixed(1)}%</div></div>
-    <div class="sum-date">
-      <label for="summaryDate">Summary date</label>
-      <input type="date" id="summaryDate" value="${esc(date)}">
-    </div>
-  `;
-  const inp = bar.querySelector("#summaryDate");
-  if(inp) inp.addEventListener("change", ()=>{
-    ui.summaryDate = inp.value || todayStr();
-    renderSummary();
-    if(ui.view==="dashboard") renderView();
-    else if(ui.view==="sheet") renderSheetRows();
-  });
-}
-
-/* ============================================================
-   10. DASHBOARD
-   ============================================================ */
-function renderDashboard(root){
-  const date = ui.summaryDate;
-  const people = filteredPeople();
-  const list = sortedPeople(people);
-
-  // distribution by department
-  const deptMap = {};
-  for(const p of activePeople()){
-    const d = p.department || "—";
-    deptMap[d] = deptMap[d] || { total:0, P:0, A:0, L:0, E:0, H:0, U:0 };
-    deptMap[d].total++;
-    const s = getStatus(p.id,date);
-    deptMap[d][s||"U"]++;
-  }
+  const cur = currentSession();
 
   root.innerHTML = `
-    <div class="view-head">
-      <h2>Overview — ${esc(dateLabel(date))}</h2>
-      <div class="spacer"></div>
-      <button class="btn" id="goSheet">Open Attendance Sheet →</button>
-    </div>
-
-    <div class="filters">
-      <div class="field"><label>Search name / ID</label>
-        <input type="search" id="dashSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
-      <div class="field"><label>Department</label>
-        <select id="dashDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <div class="field"><label>Section</label>
-        <select id="dashSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <div class="field"><label>Group</label>
-        <select id="dashGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <div class="field"><label>Status</label>
-        <select id="dashStatus"><option value="">All</option>
-          ${STATUSES.map(s=>`<option value="${s}" ${ui.statusFilter===s?"selected":""}>${s} — ${STATUS_LABEL[s]}</option>`).join("")}
-        </select></div>
-      <button class="btn sm" id="dashClear">Clear filters</button>
-    </div>
-
-    <div class="card" style="margin-bottom:16px">
-      <h3 style="margin:0 0 10px;font-size:14px">Department breakdown — ${esc(dateLabel(date))}</h3>
-      ${Object.keys(deptMap).length===0 ? `<div class="empty"><div class="big">📊</div><h3>No data</h3><p>Add people to see the breakdown.</p></div>` : `
-      <div class="table-wrap" style="box-shadow:none">
-        <table class="grid">
-          <thead><tr><th>Department</th><th>Total</th><th>P</th><th>A</th><th>L</th><th>E</th><th>H</th><th>Unrecorded</th></tr></thead>
-          <tbody>
-            ${Object.entries(deptMap).map(([d,v])=>`
-              <tr><td><strong>${esc(d)}</strong></td><td>${v.total}</td>
-              <td><span class="pill P">${v.P}</span></td>
-              <td><span class="pill A">${v.A}</span></td>
-              <td><span class="pill L">${v.L}</span></td>
-              <td><span class="pill E">${v.E}</span></td>
-              <td><span class="pill H">${v.H}</span></td>
-              <td><span class="pill N">${v.U}</span></td></tr>`).join("")}
-          </tbody>
-        </table>
-      </div>`}
-    </div>
-
-    <div class="card">
-      <h3 style="margin:0 0 10px;font-size:14px">People (${list.length})</h3>
-      ${list.length===0 ? `<div class="empty"><div class="big">🔍</div><h3>No people match</h3><p>Try clearing filters.</p></div>` : `
-      <div class="table-wrap" style="box-shadow:none">
-        <table class="grid">
-          <thead><tr><th>#</th><th>ID</th><th>Name</th><th>Department</th><th>Section</th><th>Group</th><th>Status on ${esc(dateLabel(date))}</th></tr></thead>
-          <tbody>
-            ${list.map((p,i)=>{
-              const s = getStatus(p.id,date);
-              return `<tr>
-                <td>${i+1}</td><td>${esc(p.personId)}</td><td><strong>${esc(p.name)}</strong></td>
-                <td>${esc(p.department||"—")}</td><td>${esc(p.section||"—")}</td><td>${esc(p.group||"—")}</td>
-                <td>${s?`<span class="pill ${s}">${s} — ${STATUS_LABEL[s]}</span>`:`<span class="pill N">— Unrecorded</span>`}</td>
-              </tr>`;
-            }).join("")}
-          </tbody>
-        </table>
-      </div>`}
-    </div>
-  `;
-
-  root.querySelector("#goSheet").addEventListener("click",()=>setView("sheet"));
-  bindFilterInputs(root, {
-    search:"#dashSearch", dept:"#dashDept", section:"#dashSection",
-    group:"#dashGroup", status:"#dashStatus", clear:"#dashClear"
-  });
-}
-
-function bindFilterInputs(root, map){
-  const set=(k,v)=>{ ui[k]=v; };
-  if(map.search){ const el=root.querySelector(map.search); if(el) el.addEventListener("input", ()=>{ set("search",el.value); renderView(); }); }
-  ["dept","section","group"].forEach(k=>{
-    if(map[k]){ const el=root.querySelector(map[k]); if(el) el.addEventListener("change", ()=>{ set(k,el.value); renderView(); }); }
-  });
-  if(map.status){ const el=root.querySelector(map.status); if(el) el.addEventListener("change", ()=>{ set("statusFilter",el.value); renderView(); }); }
-  if(map.clear){
-    const el=root.querySelector(map.clear);
-    if(el) el.addEventListener("click", ()=>{
-      ui.search=""; ui.dept=""; ui.section=""; ui.group=""; ui.statusFilter="";
-      renderView();
-    });
-  }
-}
-
-/* ============================================================
-   11. ATTENDANCE SHEET
-   ============================================================ */
-function renderSheet(root){
-  const dates = currentDates();
-  const working = workingDates();
-  const y=state.settings.year, m=state.settings.month;
-  const sessions = state.events.filter(e=>!e.archived);
-  const curSess = currentSession();
-
-  root.innerHTML = `
-    <div class="view-head">
-      <div class="month-nav">
-        <button id="prevMonth" title="Previous month">‹</button>
-        <span class="m-label">${esc(monthLabel(y,m))}</span>
-        <button id="nextMonth" title="Next month">›</button>
-      </div>
-      <div class="field" style="min-width:170px">
-        <select id="sessionSelect" title="Attendance session">
-          ${sessions.map(s=>`<option value="${s.id}" ${s.id===curSess?"selected":""}>${esc(s.name)}</option>`).join("")}
+    <div class="session-bar">
+      <div class="field">
+        <label>Session / Event</label>
+        <select id="sessionSelect">
+          ${sessions.map(s=>`<option value="${s.id}" ${s.id===cur.id?"selected":""}>${esc(s.name)} — ${esc(s.date?dateLabel(s.date):"no date")}</option>`).join("")}
         </select>
       </div>
-      <div class="spacer"></div>
-      <button class="btn" id="undoBtn" title="Undo last change">↶ Undo</button>
-      <button class="btn" id="exportSheetBtn">⭳ Export CSV</button>
-      <button class="btn" id="printSheetBtn">🖨 Print</button>
+      <button class="btn primary" id="newSessionBtn" ${canAdmin()?"":"disabled"}>+ New Session</button>
+    </div>
+    <div class="session-meta">
+      <span>📅 ${esc(cur.date?dateLabel(cur.date):"No date")}</span>
+      ${cur.startTime?`<span>🕐 ${esc(cur.startTime)}</span>`:""}
+      ${cur.location?`<span>📍 ${esc(cur.location)}</span>`:""}
     </div>
 
-    <div class="legend">
-      <span><i class="chip N"></i> — Not recorded</span>
-      <span><i class="chip P"></i> P — Present</span>
-      <span><i class="chip A"></i> A — Absent</span>
-      <span><i class="chip L"></i> L — Late</span>
-      <span><i class="chip E"></i> E — Excused</span>
-      <span><i class="chip H"></i> H — Half-day</span>
-      <span style="margin-left:auto;color:#94a3b8">Tip: click a date header to toggle a non-working day.</span>
-    </div>
+    <div class="stats-bar" id="statsBar"></div>
 
     <div class="filters">
       <div class="field"><label>Search name / ID</label>
-        <input type="search" id="sheetSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
+        <input type="search" id="attSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
       <div class="field"><label>Department</label>
-        <select id="sheetDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+        <select id="attDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
       <div class="field"><label>Section</label>
-        <select id="sheetSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+        <select id="attSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
       <div class="field"><label>Group</label>
-        <select id="sheetGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <div class="field"><label>Status (on summary date)</label>
-        <select id="sheetStatus"><option value="">All</option>
-          ${STATUSES.map(s=>`<option value="${s}" ${ui.statusFilter===s?"selected":""}>${s} — ${STATUS_LABEL[s]}</option>`).join("")}
+        <select id="attGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <div class="field"><label>Sort</label>
+        <select id="attSort">
+          <option value="name" ${ui.sortKey==="name"?"selected":""}>Name (A→Z)</option>
+          <option value="name-desc" ${ui.sortKey==="name"&&ui.sortDir===-1?"selected":""}>Name (Z→A)</option>
+          <option value="personId" ${ui.sortKey==="personId"?"selected":""}>ID (asc)</option>
+          <option value="personId-desc" ${ui.sortKey==="personId"&&ui.sortDir===-1?"selected":""}>ID (desc)</option>
         </select></div>
-      <button class="btn sm" id="sheetClear">Clear filters</button>
+      <button class="btn sm" id="attClear">Clear filters</button>
+      <button class="btn sm" id="attExport">⭳ CSV</button>
+      <button class="btn sm" id="attPrint">🖨 Print</button>
     </div>
 
-    <div class="bulk-bar" id="bulkBar" hidden>
-      <span><strong id="bulkCount">0</strong> selected</span>
-      <input type="date" id="bulkDate" value="${esc(ui.bulkDate)}">
-      ${STATUSES.map(s=>`<button class="btn sm" data-bulk="${s}" style="border-color:var(--border-strong)">${s} — ${STATUS_LABEL[s]}</button>`).join("")}
-      <button class="btn sm danger" data-bulk="clear">Clear entry</button>
-      <button class="btn sm ghost" id="bulkCancel">Cancel</button>
-    </div>
+    <div id="attList"></div>
+  `;
 
+  root.querySelector("#sessionSelect").addEventListener("change", e=>{
+    state.settings.currentSessionId = e.target.value;
+    save();
+    renderAttendance(root);
+  });
+  root.querySelector("#newSessionBtn").addEventListener("click", ()=>openSessionModal(null));
+  root.querySelector("#attSearch").addEventListener("input", debounce(e=>{ ui.search=e.target.value; renderList(); }, 150));
+  ["attDept","attSection","attGroup"].forEach(id=>{
+    const map = { attDept:"dept", attSection:"section", attGroup:"group" };
+    root.querySelector("#"+id).addEventListener("change", e=>{ ui[map[id]]=e.target.value; renderList(); });
+  });
+  root.querySelector("#attSort").addEventListener("change", e=>{
+    const v = e.target.value;
+    if(v.endsWith("-desc")){ ui.sortKey = v.replace("-desc",""); ui.sortDir = -1; }
+    else { ui.sortKey = v; ui.sortDir = 1; }
+    renderList();
+  });
+  root.querySelector("#attClear").addEventListener("click", ()=>{
+    ui.search=""; ui.dept=""; ui.section=""; ui.group="";
+    renderAttendance(root);
+  });
+  root.querySelector("#attExport").addEventListener("click", exportAttendanceCSV);
+  root.querySelector("#attPrint").addEventListener("click", ()=>window.print());
+
+  updateStats();
+  renderList();
+}
+
+function updateStats(){
+  const bar = document.getElementById("statsBar");
+  if(!bar) return;
+  const cur = currentSession();
+  if(!cur){ bar.innerHTML=""; return; }
+  const s = computeStats(cur.id);
+  bar.innerHTML = `
+    <div class="stat-card"><div class="lbl">Registered</div><div class="val">${s.total}</div></div>
+    <div class="stat-card green"><div class="lbl">Marked Present</div><div class="val">${s.present}</div></div>
+    <div class="stat-card gray"><div class="lbl">Not Yet Marked</div><div class="val">${s.notMarked}</div></div>
+    <div class="stat-card pct"><div class="lbl">Attendance %</div><div class="val">${s.pct.toFixed(1)}%</div></div>
+  `;
+}
+
+function renderList(){
+  const container = document.getElementById("attList");
+  if(!container) return;
+  const cur = currentSession();
+  if(!cur){ container.innerHTML=""; return; }
+  const list = filteredPeople();
+  if(list.length === 0){
+    container.innerHTML = `<div class="empty"><div class="big">🔍</div><h3>No attendees match</h3><p>Try clearing your filters or add attendees in Attendees.</p></div>`;
+    return;
+  }
+  if(isMobile()) renderMobileCards(container, list, cur);
+  else renderDesktopTable(container, list, cur);
+}
+
+function renderMobileCards(container, list, session){
+  const editable = canEdit();
+  container.innerHTML = list.map(p=>{
+    const rec = getRecord(p.id, session.id);
+    const present = !!(rec && rec.present);
+    const timeStr = present ? fmtTime(rec.timestamp) : "";
+    const meta = [];
+    if(p.department) meta.push(`<span class="badge">${esc(p.department)}</span>`);
+    if(p.section) meta.push(`<span class="badge">${esc(p.section)}</span>`);
+    if(p.group) meta.push(`<span class="badge">${esc(p.group)}</span>`);
+    return `
+      <div class="att-card ${present?"present":""}" data-att-row data-pid="${p.id}">
+        <label class="chk-wrap" title="Mark ${esc(p.name)} as present">
+          <input type="checkbox" class="att-checkbox" data-pid="${p.id}" data-sid="${session.id}" ${present?"checked":""} ${editable?"":"disabled"} aria-label="Mark ${esc(p.name)} present">
+          <span class="chk-box"></span>
+        </label>
+        <div class="card-main">
+          <div class="card-name ${present?"present":""}">${esc(p.name)}</div>
+          <div class="card-meta"><span class="badge">${esc(p.personId)}</span>${meta.join("")}</div>
+          <div class="card-sub">
+            <span class="att-time ${present?"active":""}">${present?"✓ "+timeStr:""}</span>
+            <input class="remark-input" type="text" placeholder="Remarks…" value="${esc(rec?rec.remark||"":"")}" data-pid="${p.id}" data-sid="${session.id}" ${editable?"":"disabled"} aria-label="Remarks for ${esc(p.name)}">
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function renderDesktopTable(container, list, session){
+  const editable = canEdit();
+  container.innerHTML = `
     <div class="sheet-wrap">
-      <table class="sheet" id="sheetTable">
+      <table class="sheet">
         <thead>
           <tr>
             <th class="c-no">No.</th>
             <th class="c-id">ID Number</th>
             <th class="c-name">Full Name</th>
-            ${dates.map(d=>{
-              const [yy,mm,dd]=d.split("-").map(Number);
-              const wd=new Date(yy,mm-1,dd).toLocaleDateString("en-US",{weekday:"short"});
-              const isWeekend=[0,6].includes(new Date(yy,mm-1,dd).getDay());
-              const nw=!!state.settings.nonWorking[d];
-              const hol=state.settings.holidays[d];
-              return `<th class="c-date date-head ${isWeekend?"weekend":""} ${nw?"nonwork":""}" data-date="${d}" title="${esc(dateLabel(d))}${hol?" — "+esc(hol):""}${nw?" (non-working)":""}">
-                <span class="dnum">${dd}</span><span class="wd">${wd}</span></th>`;
-            }).join("")}
-            <th class="c-total">Present</th>
-            <th class="c-total">Absent</th>
-            <th class="c-total">Late</th>
-            <th class="c-pct">Rate %</th>
+            <th class="c-chk">Present</th>
+            <th class="c-time">Time Recorded</th>
+            <th class="c-remark">Remarks</th>
           </tr>
         </thead>
-        <tbody id="sheetBody"></tbody>
+        <tbody>
+          ${list.map((p,i)=>{
+            const rec = getRecord(p.id, session.id);
+            const present = !!(rec && rec.present);
+            const timeStr = present ? fmtTime(rec.timestamp) : "";
+            return `
+              <tr class="${present?"present":""}" data-att-row data-pid="${p.id}">
+                <td class="c-no">${i+1}</td>
+                <td class="c-id">${esc(p.personId)}</td>
+                <td class="c-name">${esc(p.name)}${p.department?` <span style="color:#94a3b8;font-size:11px">· ${esc(p.department)}${p.section?" / "+esc(p.section):""}</span>`:""}</td>
+                <td class="c-chk">
+                  <label class="chk-wrap" title="Mark present">
+                    <input type="checkbox" class="att-checkbox" data-pid="${p.id}" data-sid="${session.id}" ${present?"checked":""} ${editable?"":"disabled"} aria-label="Mark ${esc(p.name)} present">
+                    <span class="chk-box"></span>
+                  </label>
+                </td>
+                <td class="c-time att-time ${present?"active":""}">${timeStr||""}</td>
+                <td class="c-remark"><input type="text" placeholder="—" value="${esc(rec?rec.remark||"":"")}" data-pid="${p.id}" data-sid="${session.id}" ${editable?"":"disabled"} aria-label="Remarks for ${esc(p.name)}"></td>
+              </tr>`;
+          }).join("")}
+        </tbody>
       </table>
-    </div>
-
-    <div class="status-area" id="sheetStatus">
-      <span style="color:#94a3b8">Select a cell to see details here.</span>
-    </div>
-  `;
-
-  // month nav
-  root.querySelector("#prevMonth").addEventListener("click", ()=>shiftMonth(-1));
-  root.querySelector("#nextMonth").addEventListener("click", ()=>shiftMonth(1));
-  root.querySelector("#sessionSelect").addEventListener("change", e=>{
-    state.settings.sessionId = e.target.value;
-    save(); renderSheetRows(); renderSummary();
-  });
-  root.querySelector("#undoBtn").addEventListener("click", undoLast);
-  root.querySelector("#exportSheetBtn").addEventListener("click", exportSheetCSV);
-  root.querySelector("#printSheetBtn").addEventListener("click", ()=>window.print());
-
-  bindFilterInputs(root, {
-    search:"#sheetSearch", dept:"#sheetDept", section:"#sheetSection",
-    group:"#sheetGroup", status:"#sheetStatus", clear:"#sheetClear"
-  });
-
-  // date header click -> toggle non-working
-  root.querySelectorAll(".date-head").forEach(th=>{
-    th.addEventListener("click", ()=>{
-      if(!requireAdmin("manage working days")) return;
-      const d = th.dataset.date;
-      if(state.settings.nonWorking[d]){
-        delete state.settings.nonWorking[d];
-        toast(`${dateLabel(d)} marked as working day.`,"success");
-      } else {
-        state.settings.nonWorking[d] = true;
-        toast(`${dateLabel(d)} marked as non-working.`,"success");
-      }
-      save();
-      renderSheet(root);
-    });
-  });
-
-  // bulk date
-  const bd = root.querySelector("#bulkDate");
-  if(bd) bd.addEventListener("change", ()=>{ ui.bulkDate = bd.value; });
-
-  // bulk buttons
-  root.querySelectorAll("[data-bulk]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
-      const val = btn.dataset.bulk;
-      if(!requireEdit("bulk mark")) return;
-      const ids = Array.from(ui.selected);
-      if(ids.length===0){ toast("No people selected.","warn"); return; }
-      if(!ui.bulkDate){ toast("Choose a date first.","warn"); return; }
-      const label = val==="clear" ? "clear entries" : `mark as ${val} (${STATUS_LABEL[val]})`;
-      confirmDialog("Bulk update", `Apply "${label}" to ${ids.length} selected people on ${dateLabel(ui.bulkDate)}?`, ()=>{
-        ids.forEach(pid=>{
-          const key = attKey(pid, ui.bulkDate, currentSession());
-          const prev = state.attendance[key] || "";
-          if(val==="clear"){ if(prev==="") return; delete state.attendance[key]; }
-          else { if(prev===val) return; state.attendance[key] = val; }
-          logActivity(pid, ui.bulkDate, prev, val==="clear"?"":val, currentSession());
-        });
-        save();
-        toast("Bulk update applied.","success");
-        renderSheetRows();
-        renderSummary();
-        updateBulkBar();
-      }, false);
-    });
-  });
-  const bc = root.querySelector("#bulkCancel");
-  if(bc) bc.addEventListener("click", ()=>{ ui.selected.clear(); renderSheetRows(); updateBulkBar(); });
-
-  renderSheetRows();
+    </div>`;
 }
 
-function shiftMonth(delta){
-  let m = state.settings.month + delta;
-  let y = state.settings.year;
-  if(m<0){ m=11; y--; }
-  if(m>11){ m=0; y++; }
-  state.settings.month=m; state.settings.year=y;
-  save();
-  renderView();
-}
-
-function renderSheetRows(){
-  const body = document.getElementById("sheetBody");
-  if(!body) return;
-  const dates = currentDates();
-  const working = workingDates();
-  const list = sortedPeople(filteredPeople());
-  const sess = currentSession();
-
-  if(list.length===0){
-    const colCount = 3 + dates.length + 4;
-    body.innerHTML = `<tr><td colspan="${colCount}">
-      <div class="empty"><div class="big">📋</div><h3>No people to show</h3>
-      <p>Add people in People Management or clear your filters.</p></div></td></tr>`;
-    updateBulkBar();
-    return;
-  }
-
-  body.innerHTML = list.map((p,idx)=>{
-    const stats = computeStats(p.id, working, sess);
-    const pctStr = stats.pct==null ? "—" : stats.pct.toFixed(1)+"%";
-    const pctClass = stats.pct==null ? "" : (stats.pct>=90?"color:var(--green)":stats.pct>=75?"color:var(--orange)":"color:var(--red)");
-    return `<tr data-pid="${p.id}">
-      <td class="c-no">
-        <input type="checkbox" class="row-sel" data-pid="${p.id}" ${ui.selected.has(p.id)?"checked":""} aria-label="Select ${esc(p.name)}">
-        <span class="rownum">${idx+1}</span>
-      </td>
-      <td class="c-id">${esc(p.personId)}</td>
-      <td class="c-name" title="${esc(p.name)}">${esc(p.name)}${p.active?"":' <span style="color:#94a3b8;font-size:10px">(inactive)</span>'}</td>
-      ${dates.map(d=>{
-        const nw = !!state.settings.nonWorking[d];
-        const s = state.attendance[attKey(p.id,d,sess)] || "";
-        const opts = `<option value="" ${s===""?"selected":""}>—</option>`+
-          STATUSES.map(st=>`<option value="${st}" ${s===st?"selected":""}>${st}</option>`).join("");
-        return `<td class="c-date">
-          <select class="cell-sel status-${s||"none"}" data-pid="${p.id}" data-date="${d}" ${nw?"disabled":""} aria-label="Status for ${esc(p.name)} on ${d}">
-            ${opts}
-          </select></td>`;
-      }).join("")}
-      <td class="c-total">${stats.P}</td>
-      <td class="c-total">${stats.A}</td>
-      <td class="c-total">${stats.L}</td>
-      <td class="c-pct" style="${pctClass}">${pctStr}</td>
-    </tr>`;
-  }).join("");
-
-  updateBulkBar();
-}
-
-function updateBulkBar(){
-  const bar = document.getElementById("bulkBar");
-  if(!bar) return;
-  const n = ui.selected.size;
-  bar.hidden = n===0;
-  const c = document.getElementById("bulkCount");
-  if(c) c.textContent = n;
-}
-
-function refreshAfterAttendanceChange(personId, date){
-  // Update select class + row totals in place
-  const sel = document.querySelector(`.cell-sel[data-pid="${personId}"][data-date="${date}"]`);
-  if(sel){
-    const v = sel.value;
-    sel.className = "cell-sel status-"+(v||"none");
-  }
-  updateRowTotals(personId);
-  renderSummary();
-}
-
-function updateRowTotals(personId){
-  const tr = document.querySelector(`#sheetBody tr[data-pid="${personId}"]`);
-  if(!tr) return;
-  const working = workingDates();
-  const stats = computeStats(personId, working, currentSession());
-  const cells = tr.querySelectorAll("td.c-total");
-  if(cells.length>=3){
-    cells[0].textContent = stats.P;
-    cells[1].textContent = stats.A;
-    cells[2].textContent = stats.L;
-  }
-  const pctCell = tr.querySelector("td.c-pct");
-  if(pctCell){
-    if(stats.pct==null){ pctCell.textContent="—"; pctCell.style.color=""; }
-    else {
-      pctCell.textContent = stats.pct.toFixed(1)+"%";
-      pctCell.style.color = stats.pct>=90?"var(--green)":stats.pct>=75?"var(--orange)":"var(--red)";
-    }
-  }
-}
-
-function exportSheetCSV(){
-  const dates = currentDates();
-  const working = workingDates();
-  const list = sortedPeople(filteredPeople());
-  const sess = currentSession();
-  const header = ["No.","ID Number","Full Name","Department","Section","Group",
-    ...dates.map(d=>d), "Present","Absent","Late","Excused","Half-day","Attendance %"];
+function exportAttendanceCSV(){
+  const cur = currentSession();
+  if(!cur){ toast("No session selected.","warn"); return; }
+  const list = filteredPeople();
+  const header = ["No.","ID Number","Full Name","Department","Section","Group","Present","Time Recorded","Remarks"];
   const rows = [header];
   list.forEach((p,i)=>{
-    const stats = computeStats(p.id, working, sess);
-    const dateVals = dates.map(d=>state.attendance[attKey(p.id,d,sess)] || "");
+    const rec = getRecord(p.id, cur.id);
+    const present = !!(rec && rec.present);
     rows.push([
       i+1, p.personId, p.name, p.department||"", p.section||"", p.group||"",
-      ...dateVals, stats.P, stats.A, stats.L, stats.E, stats.H,
-      stats.pct==null?"":stats.pct.toFixed(1)
+      present?"Yes":"No",
+      present?fmtDateTime(rec.timestamp):"",
+      rec?rec.remark||"":""
     ]);
   });
-  downloadCSV(`attendance_${state.settings.year}-${pad(state.settings.month+1)}_${sess}.csv`, rows);
-  toast("Attendance sheet exported.","success");
+  downloadCSV(`attendance_${cur.id}_${cur.date||"nodate"}.csv`, rows);
+  toast("Attendance exported.","success");
 }
 
 /* ============================================================
-   12. PEOPLE MANAGEMENT
+   ATTENDEES VIEW
    ============================================================ */
-function renderPeople(root){
+function renderAttendees(root){
   const q = ui.search.trim().toLowerCase();
   let list = state.people.slice();
-  if(!ui.showArchived) list = list.filter(p=>!p.archived);
   if(q) list = list.filter(p=>p.name.toLowerCase().includes(q)||String(p.personId).toLowerCase().includes(q));
   if(ui.dept) list = list.filter(p=>p.department===ui.dept);
   if(ui.section) list = list.filter(p=>p.section===ui.section);
@@ -1140,38 +922,35 @@ function renderPeople(root){
 
   root.innerHTML = `
     <div class="view-head">
-      <h2>People (${list.length})</h2>
+      <h2>Attendees (${list.length})</h2>
       <div class="spacer"></div>
-      <button class="btn primary" id="addPersonBtn" ${canAdmin()?"":"disabled"}>+ Add Person</button>
+      <button class="btn primary" id="addPersonBtn" ${canAdmin()?"":"disabled"}>+ Add Attendee</button>
       <button class="btn" id="importBtn" ${canAdmin()?"":"disabled"}>⭱ Import CSV</button>
       <button class="btn" id="exportPeopleBtn">⭳ Export CSV</button>
     </div>
 
     <div class="filters">
       <div class="field"><label>Search name / ID</label>
-        <input type="search" id="peopleSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
+        <input type="search" id="pSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
       <div class="field"><label>Department</label>
-        <select id="peopleDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+        <select id="pDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
       <div class="field"><label>Section</label>
-        <select id="peopleSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+        <select id="pSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
       <div class="field"><label>Group</label>
-        <select id="peopleGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;color:#475569">
-        <input type="checkbox" id="showArchived" ${ui.showArchived?"checked":""}> Show archived
-      </label>
-      <button class="btn sm" id="peopleClear">Clear filters</button>
+        <select id="pGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <button class="btn sm" id="pClear">Clear filters</button>
     </div>
 
-    ${list.length===0 ? `<div class="empty"><div class="big">👥</div><h3>No people found</h3><p>Add a person or adjust your filters.</p></div>` : `
+    ${list.length===0 ? `<div class="empty"><div class="big">👥</div><h3>No attendees found</h3><p>Add an attendee or adjust your filters.</p></div>` : `
     <div class="table-wrap">
       <table class="grid">
         <thead>
           <tr>
-            <th data-sort="personId">ID Number ${sortArrow("personId")}</th>
-            <th data-sort="name">Full Name ${sortArrow("name")}</th>
-            <th data-sort="department">Department ${sortArrow("department")}</th>
-            <th data-sort="section">Section ${sortArrow("section")}</th>
-            <th data-sort="group">Group ${sortArrow("group")}</th>
+            <th data-sort="personId" style="cursor:pointer">ID Number ${sortArrow("personId")}</th>
+            <th data-sort="name" style="cursor:pointer">Full Name ${sortArrow("name")}</th>
+            <th data-sort="department" style="cursor:pointer">Department ${sortArrow("department")}</th>
+            <th data-sort="section" style="cursor:pointer">Section ${sortArrow("section")}</th>
+            <th data-sort="group" style="cursor:pointer">Group ${sortArrow("group")}</th>
             <th>Status</th>
             <th style="text-align:right">Actions</th>
           </tr>
@@ -1184,10 +963,7 @@ function renderPeople(root){
               <td>${esc(p.department||"—")}</td>
               <td>${esc(p.section||"—")}</td>
               <td>${esc(p.group||"—")}</td>
-              <td>
-                ${p.archived?`<span class="pill archived">Archived</span>`:
-                  (p.active?`<span class="pill active">Active</span>`:`<span class="pill inactive">Inactive</span>`)}
-              </td>
+              <td>${p.archived?`<span class="pill archived">Archived</span>`:`<span class="pill active">Active</span>`}</td>
               <td style="text-align:right;white-space:nowrap">
                 <button class="btn sm" data-edit="${p.id}" ${canAdmin()?"":"disabled"}>Edit</button>
                 ${p.archived
@@ -1203,135 +979,100 @@ function renderPeople(root){
   root.querySelector("#addPersonBtn").addEventListener("click", ()=>openPersonModal(null));
   root.querySelector("#importBtn").addEventListener("click", openImportModal);
   root.querySelector("#exportPeopleBtn").addEventListener("click", exportPeopleCSV);
-
-  bindFilterInputs(root, {
-    search:"#peopleSearch", dept:"#peopleDept", section:"#peopleSection",
-    group:"#peopleGroup", clear:"#peopleClear"
+  root.querySelector("#pSearch").addEventListener("input", debounce(e=>{ ui.search=e.target.value; renderAttendees(root); }, 150));
+  ["pDept","pSection","pGroup"].forEach(id=>{
+    const map = { pDept:"dept", pSection:"section", pGroup:"group" };
+    root.querySelector("#"+id).addEventListener("change", e=>{ ui[map[id]]=e.target.value; renderAttendees(root); });
   });
-  const sa = root.querySelector("#showArchived");
-  if(sa) sa.addEventListener("change", ()=>{ ui.showArchived = sa.checked; renderPeople(root); });
-
+  root.querySelector("#pClear").addEventListener("click", ()=>{ ui.search=""; ui.dept=""; ui.section=""; ui.group=""; renderAttendees(root); });
   root.querySelectorAll("th[data-sort]").forEach(th=>{
-    th.style.cursor="pointer";
     th.addEventListener("click", ()=>{
       const k = th.dataset.sort;
-      if(ui.sortKey===k) ui.sortDir *= -1;
-      else { ui.sortKey=k; ui.sortDir=1; }
-      renderPeople(root);
+      if(ui.sortKey===k) ui.sortDir *= -1; else { ui.sortKey=k; ui.sortDir=1; }
+      renderAttendees(root);
     });
   });
-
   root.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click", ()=>{
-    const p = state.people.find(x=>x.id===b.dataset.edit);
-    if(p) openPersonModal(p);
+    const p = state.people.find(x=>x.id===b.dataset.edit); if(p) openPersonModal(p);
   }));
   root.querySelectorAll("[data-archive]").forEach(b=>b.addEventListener("click", ()=>{
-    if(!requireAdmin("archive people")) return;
-    const p = state.people.find(x=>x.id===b.dataset.archive);
-    if(!p) return;
-    confirmDialog("Archive person", `Archive "${p.name}"? Historical attendance records will be preserved and the person can be restored later.`, ()=>{
-      p.archived = true; p.active = false;
-      save();
-      toast("Person archived.","success");
-      renderPeople(root);
+    if(!requireAdmin("archive attendees")) return;
+    const p = state.people.find(x=>x.id===b.dataset.archive); if(!p) return;
+    confirmDialog("Archive attendee", `Archive "${p.name}"? Their historical attendance records will be preserved and can be restored later.`, ()=>{
+      p.archived = true; save(); toast("Attendee archived.","success"); renderAttendees(root);
     }, true);
   }));
   root.querySelectorAll("[data-restore]").forEach(b=>b.addEventListener("click", ()=>{
-    if(!requireAdmin("restore people")) return;
-    const p = state.people.find(x=>x.id===b.dataset.restore);
-    if(!p) return;
-    p.archived = false; p.active = true;
-    save();
-    toast("Person restored.","success");
-    renderPeople(root);
+    if(!requireAdmin("restore attendees")) return;
+    const p = state.people.find(x=>x.id===b.dataset.restore); if(!p) return;
+    p.archived = false; save(); toast("Attendee restored.","success"); renderAttendees(root);
   }));
 }
 
-function sortArrow(key){
-  if(ui.sortKey!==key) return "";
-  return ui.sortDir===1 ? "▲" : "▼";
-}
+function sortArrow(key){ return ui.sortKey===key ? (ui.sortDir===1?"▲":"▼") : ""; }
 
 function openPersonModal(person){
+  if(!requireAdmin("manage attendees")) return;
   const editing = !!person;
-  const p = person || { personId:"", name:"", department:"", section:"", group:"", active:true };
+  const p = person || { personId:"", name:"", department:"", section:"", group:"" };
   openModal({
-    title: editing ? "Edit Person" : "Add Person",
+    title: editing ? "Edit Attendee" : "Add Attendee",
     body: `
       <div class="form-row">
-        <div class="field"><label>ID Number *</label>
-          <input id="f_personId" value="${esc(p.personId)}" placeholder="e.g. 2024-007"></div>
-        <div class="field"><label>Full Name *</label>
-          <input id="f_name" value="${esc(p.name)}" placeholder="e.g. Jane Doe"></div>
+        <div class="field"><label>ID Number *</label><input id="f_personId" value="${esc(p.personId)}" placeholder="e.g. 1007"></div>
+        <div class="field"><label>Full Name *</label><input id="f_name" value="${esc(p.name)}" placeholder="e.g. Jane Doe"></div>
       </div>
       <div class="form-row">
-        <div class="field"><label>Department</label>
-          <input id="f_department" value="${esc(p.department||"")}" placeholder="e.g. Science"></div>
-        <div class="field"><label>Section</label>
-          <input id="f_section" value="${esc(p.section||"")}" placeholder="e.g. A"></div>
+        <div class="field"><label>Department</label><input id="f_department" value="${esc(p.department||"")}"></div>
+        <div class="field"><label>Section</label><input id="f_section" value="${esc(p.section||"")}"></div>
       </div>
-      <div class="form-row">
-        <div class="field"><label>Group</label>
-          <input id="f_group" value="${esc(p.group||"")}" placeholder="e.g. Group 1"></div>
-        <div class="field"><label>Status</label>
-          <select id="f_active">
-            <option value="true" ${p.active?"selected":""}>Active</option>
-            <option value="false" ${!p.active?"selected":""}>Inactive</option>
-          </select></div>
-      </div>
+      <div class="field"><label>Group</label><input id="f_group" value="${esc(p.group||"")}"></div>
       <div id="formError" style="color:var(--red);font-size:12.5px;display:none"></div>
     `,
     actions: [
       { label:"Cancel", close:true },
-      { label: editing?"Save Changes":"Add Person", class:"primary", close:false, onClick:()=>{
+      { label: editing?"Save Changes":"Add Attendee", class:"primary", close:false, onClick:()=>{
         const personId = document.getElementById("f_personId").value.trim();
         const name = document.getElementById("f_name").value.trim();
         const err = document.getElementById("formError");
-        const showErr = (m)=>{ err.textContent=m; err.style.display="block"; };
+        const showErr = m=>{ err.textContent=m; err.style.display="block"; };
         if(!personId){ showErr("ID Number is required."); return; }
         if(!name){ showErr("Full Name is required."); return; }
         const dup = state.people.some(x=>x.personId.toLowerCase()===personId.toLowerCase() && (!editing || x.id!==person.id));
-        if(dup){ showErr("This ID Number already exists. IDs must be unique."); return; }
+        if(dup){ showErr("This ID Number already exists."); return; }
         const data = {
           personId, name,
           department: document.getElementById("f_department").value.trim(),
           section: document.getElementById("f_section").value.trim(),
-          group: document.getElementById("f_group").value.trim(),
-          active: document.getElementById("f_active").value === "true"
+          group: document.getElementById("f_group").value.trim()
         };
-        if(editing){
-          Object.assign(person, data);
-          toast("Person updated.","success");
-        } else {
+        if(editing){ Object.assign(person, data); toast("Attendee updated.","success"); }
+        else {
           state.people.push(Object.assign({ id:uid("p"), archived:false, createdAt:Date.now() }, data));
-          toast("Person added.","success");
+          toast("Attendee added.","success");
         }
-        save();
-        closeModal();
-        renderView();
+        save(); closeModal(); renderView();
       }}
     ]
   });
 }
 
 function exportPeopleCSV(){
-  const header = ["ID Number","Full Name","Department","Section","Group","Active","Archived"];
+  const header = ["ID Number","Full Name","Department","Section","Group","Archived"];
   const rows = [header];
-  state.people.forEach(p=>{
-    rows.push([p.personId,p.name,p.department||"",p.section||"",p.group||"",p.active?"Yes":"No",p.archived?"Yes":"No"]);
-  });
-  downloadCSV("people.csv", rows);
-  toast("People list exported.","success");
+  state.people.forEach(p=>rows.push([p.personId,p.name,p.department||"",p.section||"",p.group||"",p.archived?"Yes":"No"]));
+  downloadCSV("attendees.csv", rows);
+  toast("Attendee list exported.","success");
 }
 
 function openImportModal(){
-  if(!requireAdmin("import people")) return;
+  if(!requireAdmin("import attendees")) return;
   openModal({
-    title:"Import People from CSV",
+    title:"Import Attendees from CSV",
     body:`
-      <p style="margin:0;font-size:13px;color:#475569">Upload a CSV file with columns:<br>
+      <p style="margin:0;font-size:13px;color:#475569">Upload a CSV with columns:<br>
       <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px">personId, name, department, section, group</code><br>
-      A header row is optional and will be detected automatically.</p>
+      A header row is optional and detected automatically.</p>
       <div class="field"><label>CSV file</label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
       <div id="importError" style="color:var(--red);font-size:12.5px;display:none"></div>
     `,
@@ -1340,7 +1081,7 @@ function openImportModal(){
       { label:"Import", class:"primary", close:false, onClick:()=>{
         const file = document.getElementById("csvFile").files[0];
         const err = document.getElementById("importError");
-        const showErr=(m)=>{ err.textContent=m; err.style.display="block"; };
+        const showErr = m=>{ err.textContent=m; err.style.display="block"; };
         if(!file){ showErr("Please choose a CSV file."); return; }
         const reader = new FileReader();
         reader.onload = ()=>{
@@ -1349,7 +1090,7 @@ function openImportModal(){
             if(rows.length===0){ showErr("File is empty."); return; }
             let start = 0;
             const first = rows[0].map(c=>c.trim().toLowerCase());
-            if(first[0]==="personid" || first[0]==="id" || first[0]==="id number") start=1;
+            if(["personid","id","id number","idnumber"].includes(first[0])) start=1;
             let added=0, skipped=0;
             const existing = new Set(state.people.map(p=>p.personId.toLowerCase()));
             for(let i=start;i<rows.length;i++){
@@ -1359,18 +1100,14 @@ function openImportModal(){
               state.people.push({
                 id:uid("p"), personId:r[0], name:r[1],
                 department:r[2]||"", section:r[3]||"", group:r[4]||"",
-                active:true, archived:false, createdAt:Date.now()
+                archived:false, createdAt:Date.now()
               });
-              existing.add(r[0].toLowerCase());
-              added++;
+              existing.add(r[0].toLowerCase()); added++;
             }
-            save();
-            closeModal();
-            toast(`Imported ${added} people${skipped?`, skipped ${skipped} (duplicate/invalid)`:""}.`,"success");
+            save(); closeModal();
+            toast(`Imported ${added} attendee(s)${skipped?`, skipped ${skipped}`:""}.`,"success");
             renderView();
-          }catch(ex){
-            showErr("Could not parse CSV: "+ex.message);
-          }
+          }catch(ex){ showErr("Could not parse CSV: "+ex.message); }
         };
         reader.onerror = ()=>showErr("Could not read file.");
         reader.readAsText(file);
@@ -1380,90 +1117,107 @@ function openImportModal(){
 }
 
 /* ============================================================
-   13. EVENTS & SESSIONS
+   SESSIONS VIEW
    ============================================================ */
-function renderEvents(root){
-  const list = state.events;
+function renderSessions(root){
+  const list = state.sessions;
   root.innerHTML = `
     <div class="view-head">
-      <h2>Events &amp; Sessions (${list.length})</h2>
+      <h2>Sessions / Events (${list.length})</h2>
       <div class="spacer"></div>
-      <button class="btn primary" id="addEventBtn" ${canAdmin()?"":"disabled"}>+ New Session</button>
+      <button class="btn primary" id="addSessionBtn" ${canAdmin()?"":"disabled"}>+ New Session</button>
     </div>
     <p style="color:var(--muted);font-size:12.5px;margin-top:-6px">
-      Each event / session has its own independent attendance records. Switch sessions from the Attendance Sheet.
+      Each session has its own attendance records. Select a session from the Attendance view to mark people.
     </p>
-    ${list.length===0 ? `<div class="empty"><div class="big">◈</div><h3>No sessions yet</h3><p>Create a session to start recording attendance.</p></div>` : `
+    ${list.length===0 ? `<div class="empty"><div class="big">📅</div><h3>No sessions</h3><p>Create your first session to start tracking attendance.</p></div>` : `
     <div class="table-wrap">
       <table class="grid">
-        <thead><tr><th>Name</th><th>Type</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
+        <thead><tr><th>Name</th><th>Date</th><th>Start Time</th><th>Location</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
         <tbody>
-          ${list.map(e=>`
+          ${list.map(s=>`
             <tr>
-              <td><strong>${esc(e.name)}</strong></td>
-              <td>${esc(e.type||"—")}</td>
-              <td>${e.archived?`<span class="pill archived">Archived</span>`:`<span class="pill active">Active</span>`}</td>
+              <td><strong>${esc(s.name)}</strong></td>
+              <td>${esc(s.date?dateLabel(s.date):"—")}</td>
+              <td>${esc(s.startTime||"—")}</td>
+              <td>${esc(s.location||"—")}</td>
+              <td>${s.archived?`<span class="pill archived">Archived</span>`:`<span class="pill active">Active</span>`}</td>
               <td style="text-align:right;white-space:nowrap">
-                <button class="btn sm" data-edit-ev="${e.id}" ${canAdmin()?"":"disabled"}>Edit</button>
-                ${e.archived
-                  ? `<button class="btn sm" data-restore-ev="${e.id}" ${canAdmin()?"":"disabled"}>Restore</button>`
-                  : `<button class="btn sm danger" data-archive-ev="${e.id}" ${canAdmin()?"":"disabled"}>Archive</button>`}
+                <button class="btn sm primary" data-goto="${s.id}" ${s.archived?"disabled":""}>Mark Attendance</button>
+                <button class="btn sm" data-edit-sess="${s.id}" ${canAdmin()?"":"disabled"}>Edit</button>
+                ${s.archived
+                  ? `<button class="btn sm" data-restore-sess="${s.id}" ${canAdmin()?"":"disabled"}>Restore</button>`
+                  : `<button class="btn sm danger" data-archive-sess="${s.id}" ${canAdmin()&&s.id!==SESSION_DEFAULT?"":"disabled"}>Archive</button>`}
               </td>
             </tr>`).join("")}
         </tbody>
       </table>
     </div>`}
   `;
-  root.querySelector("#addEventBtn").addEventListener("click", ()=>openEventModal(null));
-  root.querySelectorAll("[data-edit-ev]").forEach(b=>b.addEventListener("click", ()=>{
-    const ev = state.events.find(x=>x.id===b.dataset.editEv);
-    if(ev) openEventModal(ev);
+  root.querySelector("#addSessionBtn").addEventListener("click", ()=>openSessionModal(null));
+  root.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click", ()=>{
+    state.settings.currentSessionId = b.dataset.goto;
+    save(); setView("attendance");
   }));
-  root.querySelectorAll("[data-archive-ev]").forEach(b=>b.addEventListener("click", ()=>{
+  root.querySelectorAll("[data-edit-sess]").forEach(b=>b.addEventListener("click", ()=>{
+    const s = state.sessions.find(x=>x.id===b.dataset.editSess); if(s) openSessionModal(s);
+  }));
+  root.querySelectorAll("[data-archive-sess]").forEach(b=>b.addEventListener("click", ()=>{
     if(!requireAdmin("archive sessions")) return;
-    const ev = state.events.find(x=>x.id===b.dataset.archiveEv);
-    if(!ev) return;
-    if(ev.id===SESSION_DEFAULT){ toast("Cannot archive the default session.","warn"); return; }
-    confirmDialog("Archive session", `Archive "${ev.name}"? Its records are preserved.`, ()=>{
-      ev.archived = true;
-      if(state.settings.sessionId===ev.id) state.settings.sessionId = SESSION_DEFAULT;
-      save(); toast("Session archived.","success"); renderEvents(root);
+    const s = state.sessions.find(x=>x.id===b.dataset.archiveSess); if(!s) return;
+    if(s.id===SESSION_DEFAULT){ toast("Cannot archive the default session.","warn"); return; }
+    confirmDialog("Archive session", `Archive "${s.name}"? Attendance records remain available.`, ()=>{
+      s.archived = true;
+      if(state.settings.currentSessionId===s.id){
+        const next = state.sessions.find(x=>!x.archived);
+        state.settings.currentSessionId = next ? next.id : null;
+      }
+      save(); toast("Session archived.","success"); renderSessions(root);
     }, true);
   }));
-  root.querySelectorAll("[data-restore-ev]").forEach(b=>b.addEventListener("click", ()=>{
+  root.querySelectorAll("[data-restore-sess]").forEach(b=>b.addEventListener("click", ()=>{
     if(!requireAdmin("restore sessions")) return;
-    const ev = state.events.find(x=>x.id===b.dataset.restoreEv);
-    if(!ev) return;
-    ev.archived = false; save(); toast("Session restored.","success"); renderEvents(root);
+    const s = state.sessions.find(x=>x.id===b.dataset.restoreSess); if(!s) return;
+    s.archived = false; save(); toast("Session restored.","success"); renderSessions(root);
   }));
 }
-function openEventModal(ev){
+
+function openSessionModal(session){
   if(!requireAdmin("manage sessions")) return;
-  const editing = !!ev;
-  const e = ev || { name:"", type:"class" };
+  const editing = !!session;
+  const s = session || { name:"", date:todayStr(), startTime:"", location:"" };
   openModal({
     title: editing?"Edit Session":"New Session",
     body:`
-      <div class="field"><label>Name *</label>
-        <input id="ev_name" value="${esc(e.name)}" placeholder="e.g. Morning Meeting"></div>
-      <div class="field"><label>Type</label>
-        <select id="ev_type">
-          <option value="class" ${e.type==="class"?"selected":""}>Class</option>
-          <option value="meeting" ${e.type==="meeting"?"selected":""}>Meeting</option>
-          <option value="event" ${e.type==="event"?"selected":""}>Event</option>
-          <option value="workday" ${e.type==="workday"?"selected":""}>Workday</option>
-        </select></div>
-      <div id="evErr" style="color:var(--red);font-size:12.5px;display:none"></div>
+      <div class="field"><label>Session Name *</label>
+        <input id="s_name" value="${esc(s.name)}" placeholder="e.g. Morning Meeting"></div>
+      <div class="form-row">
+        <div class="field"><label>Date</label><input type="date" id="s_date" value="${esc(s.date||"")}"></div>
+        <div class="field"><label>Start Time</label><input type="time" id="s_time" value="${esc(s.startTime||"")}"></div>
+      </div>
+      <div class="field"><label>Location</label>
+        <input id="s_location" value="${esc(s.location||"")}" placeholder="e.g. Main Hall"></div>
+      <div id="sErr" style="color:var(--red);font-size:12.5px;display:none"></div>
     `,
     actions:[
       { label:"Cancel", close:true },
-      { label: editing?"Save":"Create", class:"primary", close:false, onClick:()=>{
-        const name = document.getElementById("ev_name").value.trim();
-        const err = document.getElementById("evErr");
-        if(!name){ err.textContent="Name is required."; err.style.display="block"; return; }
-        const type = document.getElementById("ev_type").value;
-        if(editing){ ev.name=name; ev.type=type; toast("Session updated.","success"); }
-        else { state.events.push({ id:uid("sess"), name, type, archived:false }); toast("Session created.","success"); }
+      { label: editing?"Save Changes":"Create Session", class:"primary", close:false, onClick:()=>{
+        const name = document.getElementById("s_name").value.trim();
+        const err = document.getElementById("sErr");
+        if(!name){ err.textContent="Session name is required."; err.style.display="block"; return; }
+        const data = {
+          name,
+          date: document.getElementById("s_date").value || "",
+          startTime: document.getElementById("s_time").value || "",
+          location: document.getElementById("s_location").value.trim()
+        };
+        if(editing){ Object.assign(session, data); toast("Session updated.","success"); }
+        else {
+          const ns = Object.assign({ id:uid("sess"), archived:false, createdAt:Date.now() }, data);
+          state.sessions.push(ns);
+          state.settings.currentSessionId = ns.id;
+          toast("Session created.","success");
+        }
         save(); closeModal(); renderView();
       }}
     ]
@@ -1471,181 +1225,221 @@ function openEventModal(ev){
 }
 
 /* ============================================================
-   14. REPORTS
+   REPORTS VIEW
    ============================================================ */
 function renderReports(root){
-  const modes = [["daily","Daily"],["monthly","Monthly Summary"],["individual","Individual History"],["range","Date Range"]];
+  const sessions = state.sessions.filter(s=>!s.archived);
+  const curSessId = ui.reportSessionId || (sessions[0] ? sessions[0].id : "");
+
   root.innerHTML = `
     <div class="view-head">
       <h2>Reports</h2>
       <div class="spacer"></div>
-      <button class="btn" id="reportExportBtn">⭳ Export CSV</button>
-      <button class="btn" id="reportPrintBtn">🖨 Print</button>
+      <button class="btn" id="repExportBtn">⭳ Export CSV</button>
+      <button class="btn" id="repPrintBtn">🖨 Print</button>
     </div>
 
-    <div class="filters">
-      <div class="field"><label>Report type</label>
-        <select id="reportMode">
-          ${modes.map(([v,l])=>`<option value="${v}" ${ui.reportMode===v?"selected":""}>${l}</option>`).join("")}
-        </select></div>
-      <div class="field" id="dateFieldWrap"><label>Date</label>
-        <input type="date" id="reportDate" value="${esc(ui.reportDate)}"></div>
-      <div class="field" id="rangeFieldWrap" style="display:none"><label>From</label>
-        <input type="date" id="reportStart" value="${esc(ui.reportStart)}"></div>
-      <div class="field" id="rangeFieldWrap2" style="display:none"><label>To</label>
-        <input type="date" id="reportEnd" value="${esc(ui.reportEnd)}"></div>
-      <div class="field" id="personFieldWrap" style="display:none"><label>Person</label>
-        <select id="reportPerson">
-          <option value="">— Select —</option>
-          ${activePeople().map(p=>`<option value="${p.id}" ${ui.reportPerson===p.id?"selected":""}>${esc(p.name)} (${esc(p.personId)})</option>`).join("")}
-        </select></div>
-      <div class="field"><label>Department</label>
-        <select id="reportDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.reportDept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
-      <div class="field"><label>Section</label>
-        <select id="reportSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.reportSection===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 10px;font-size:14px">Session Report</h3>
+      <div class="filters" style="margin-bottom:0">
+        <div class="field" style="flex:1 1 260px"><label>Session</label>
+          <select id="repSession">
+            ${sessions.length===0?`<option value="">No sessions</option>`:sessions.map(s=>`<option value="${s.id}" ${s.id===curSessId?"selected":""}>${esc(s.name)} — ${esc(s.date?dateLabel(s.date):"no date")}</option>`).join("")}
+          </select></div>
+      </div>
+      <div id="repSessionOut" style="margin-top:14px"></div>
     </div>
 
-    <div id="reportOutput"></div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:14px">Date Range Report</h3>
+      <div class="filters" style="margin-bottom:0">
+        <div class="field"><label>From</label><input type="date" id="repStart" value="${esc(ui.reportStart||"")}"></div>
+        <div class="field"><label>To</label><input type="date" id="repEnd" value="${esc(ui.reportEnd||"")}"></div>
+      </div>
+      <div id="repRangeOut" style="margin-top:14px"></div>
+    </div>
   `;
 
-  const modeSel = root.querySelector("#reportMode");
-  const toggle = ()=>{
-    const m = modeSel.value;
-    root.querySelector("#dateFieldWrap").style.display = (m==="daily")?"flex":"none";
-    root.querySelector("#rangeFieldWrap").style.display = (m==="range")?"flex":"none";
-    root.querySelector("#rangeFieldWrap2").style.display = (m==="range")?"flex":"none";
-    root.querySelector("#personFieldWrap").style.display = (m==="individual")?"flex":"none";
-  };
-  toggle();
+  const repSess = root.querySelector("#repSession");
+  if(repSess) repSess.addEventListener("change", e=>{ ui.reportSessionId=e.target.value; renderSessionReport(); });
+  root.querySelector("#repStart").addEventListener("change", e=>{ ui.reportStart=e.target.value; renderRangeReport(); });
+  root.querySelector("#repEnd").addEventListener("change", e=>{ ui.reportEnd=e.target.value; renderRangeReport(); });
+  root.querySelector("#repExportBtn").addEventListener("click", exportReportCSV);
+  root.querySelector("#repPrintBtn").addEventListener("click", ()=>window.print());
 
-  modeSel.addEventListener("change", ()=>{ ui.reportMode=modeSel.value; toggle(); buildReport(); });
-  root.querySelector("#reportDate").addEventListener("change", e=>{ ui.reportDate=e.target.value; buildReport(); });
-  root.querySelector("#reportStart").addEventListener("change", e=>{ ui.reportStart=e.target.value; buildReport(); });
-  root.querySelector("#reportEnd").addEventListener("change", e=>{ ui.reportEnd=e.target.value; buildReport(); });
-  root.querySelector("#reportPerson").addEventListener("change", e=>{ ui.reportPerson=e.target.value; buildReport(); });
-  root.querySelector("#reportDept").addEventListener("change", e=>{ ui.reportDept=e.target.value; buildReport(); });
-  root.querySelector("#reportSection").addEventListener("change", e=>{ ui.reportSection=e.target.value; buildReport(); });
-  root.querySelector("#reportExportBtn").addEventListener("click", exportReportCSV);
-  root.querySelector("#reportPrintBtn").addEventListener("click", ()=>window.print());
-
-  buildReport();
+  renderSessionReport();
+  renderRangeReport();
 }
 
-let lastReport = { header:[], rows:[] };
+let lastSessionReport = null;
+let lastRangeReport = null;
 
-function reportPeopleFilter(){
-  let list = activePeople();
-  if(ui.reportDept) list = list.filter(p=>p.department===ui.reportDept);
-  if(ui.reportSection) list = list.filter(p=>p.section===ui.reportSection);
-  return list;
-}
-
-function buildReport(){
-  const out = document.getElementById("reportOutput");
+function renderSessionReport(){
+  const out = document.getElementById("repSessionOut");
   if(!out) return;
-  const sess = currentSession();
+  const sid = document.getElementById("repSession") ? document.getElementById("repSession").value : "";
+  const s = getSession(sid);
+  if(!s){ out.innerHTML = `<div class="empty"><div class="big">📊</div><h3>No session selected</h3><p>Create a session first.</p></div>`; lastSessionReport=null; return; }
+  const people = activePeople();
+  const present = [], notMarked = [];
+  people.forEach(p=>{
+    const rec = getRecord(p.id, sid);
+    if(rec && rec.present) present.push({p, rec});
+    else notMarked.push(p);
+  });
+  const total = people.length;
+  const pct = total ? (present.length/total*100) : 0;
 
-  if(ui.reportMode==="daily"){
-    const date = ui.reportDate;
-    if(!date){ out.innerHTML=emptyReport("Choose a date to build the daily report."); lastReport={header:[],rows:[]}; return; }
-    const list = reportPeopleFilter();
-    const rows = list.map((p,i)=>{
-      const s = getStatus(p.id,date,sess);
-      return [i+1,p.personId,p.name,p.department||"",p.section||"",p.group||"", s?STATUS_LABEL[s]:"Unrecorded", s||"—"];
-    });
-    lastReport = {
-      header:["No.","ID","Name","Department","Section","Group","Status","Code"],
-      rows
-    };
-    out.innerHTML = reportTableHTML("Daily Attendance — "+dateLabel(date), ["No.","ID","Name","Department","Section","Group","Status","Code"], rows);
-  }
+  lastSessionReport = { session:s, present, notMarked, total, pct };
 
-  else if(ui.reportMode==="monthly"){
-    const dates = workingDates();
-    const list = reportPeopleFilter();
-    const rows = list.map((p,i)=>{
-      const st = computeStats(p.id, dates, sess);
-      return [i+1,p.personId,p.name,p.department||"",p.section||"",p.group||"",
-        st.P, st.A, st.L, st.E, st.H, st.pct==null?"":st.pct.toFixed(1)];
-    });
-    lastReport = {
-      header:["No.","ID","Name","Department","Section","Group","Present","Absent","Late","Excused","Half-day","Rate %"],
-      rows
-    };
-    out.innerHTML = reportTableHTML(`Monthly Summary — ${monthLabel(state.settings.year,state.settings.month)}`,
-      ["No.","ID","Name","Department","Section","Group","P","A","L","E","H","Rate %"], rows);
-  }
+  out.innerHTML = `
+    <div class="report-section">
+      <p class="report-title">${esc(s.name)}</p>
+      <p class="report-sub">${esc(s.date?dateLabel(s.date):"No date")}${s.startTime?" · "+esc(s.startTime):""}${s.location?" · "+esc(s.location):""}</p>
+      <div class="stats-bar" style="margin-bottom:12px">
+        <div class="stat-card"><div class="lbl">Eligible</div><div class="val">${total}</div></div>
+        <div class="stat-card green"><div class="lbl">Present</div><div class="val">${present.length}</div></div>
+        <div class="stat-card gray"><div class="lbl">Not Marked</div><div class="val">${notMarked.length}</div></div>
+        <div class="stat-card pct"><div class="lbl">Attendance %</div><div class="val">${pct.toFixed(1)}%</div></div>
+      </div>
 
-  else if(ui.reportMode==="individual"){
-    const pid = ui.reportPerson;
-    if(!pid){ out.innerHTML=emptyReport("Select a person to view their attendance history."); lastReport={header:[],rows:[]}; return; }
-    const p = state.people.find(x=>x.id===pid);
-    if(!p){ out.innerHTML=emptyReport("Person not found."); lastReport={header:[],rows:[]}; return; }
-    const allDates = Object.keys(state.attendance)
-      .filter(k=>k.split("|")[0]===pid && k.split("|")[2]===sess)
-      .map(k=>k.split("|")[1])
-      .sort();
-    const rows = allDates.map((d,i)=>{
-      const s = state.attendance[attKey(pid,d,sess)] || "";
-      return [i+1, d, dateLabel(d), s||"—", s?STATUS_LABEL[s]:"Unrecorded"];
-    });
-    lastReport = { header:["No.","Date","Date Label","Code","Status"], rows };
-    out.innerHTML = reportTableHTML(`Attendance History — ${p.name} (${p.personId})`,
-      ["No.","Date","Date Label","Code","Status"], rows);
-  }
+      <p class="report-title" style="font-size:13px;margin-top:14px">✓ Marked Present (${present.length})</p>
+      ${present.length===0 ? `<p style="color:var(--muted);font-size:13px">No one marked present yet.</p>` : `
+      <div class="table-wrap" style="box-shadow:none;margin-bottom:14px">
+        <table class="grid">
+          <thead><tr><th>ID</th><th>Name</th><th>Time Recorded</th><th>Remarks</th></tr></thead>
+          <tbody>
+            ${present.map(({p,rec})=>`<tr>
+              <td>${esc(p.personId)}</td>
+              <td><strong>${esc(p.name)}</strong></td>
+              <td>${esc(fmtDateTime(rec.timestamp))}</td>
+              <td>${esc(rec.remark||"—")}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`}
 
-  else if(ui.reportMode==="range"){
-    const start = ui.reportStart, end = ui.reportEnd;
-    if(!start || !end){ out.innerHTML=emptyReport("Choose a start and end date."); lastReport={header:[],rows:[]}; return; }
-    if(start>end){ out.innerHTML=emptyReport("Start date must be before end date."); lastReport={header:[],rows:[]}; return; }
-    const allDates = Object.keys(state.attendance)
-      .filter(k=>k.split("|")[2]===sess)
-      .map(k=>k.split("|")[1])
-      .filter(d=>d>=start && d<=end);
-    const dateSet = Array.from(new Set(allDates)).sort();
-    const list = reportPeopleFilter();
-    const rows = list.map((p,i)=>{
-      const st = computeStats(p.id, dateSet, sess);
-      return [i+1,p.personId,p.name,p.department||"",p.section||"",p.group||"",
-        st.P, st.A, st.L, st.E, st.H, st.pct==null?"":st.pct.toFixed(1)];
-    });
-    lastReport = {
-      header:["No.","ID","Name","Department","Section","Group","Present","Absent","Late","Excused","Half-day","Rate %"],
-      rows
-    };
-    out.innerHTML = reportTableHTML(`Range Summary — ${dateLabel(start)} to ${dateLabel(end)} (${dateSet.length} recorded dates)`,
-      ["No.","ID","Name","Department","Section","Group","P","A","L","E","H","Rate %"], rows);
-  }
-}
-
-function emptyReport(msg){
-  return `<div class="empty"><div class="big">📊</div><h3>No report data</h3><p>${esc(msg)}</p></div>`;
-}
-
-function reportTableHTML(title, header, rows){
-  if(rows.length===0) return `<div class="card"><h3 style="margin:0 0 8px;font-size:14px">${esc(title)}</h3>${emptyReport("No matching records were found.")}</div>`;
-  return `<div class="card">
-    <h3 style="margin:0 0 10px;font-size:14px">${esc(title)}</h3>
-    <div class="table-wrap" style="box-shadow:none">
-      <table class="grid">
-        <thead><tr>${header.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead>
-        <tbody>
-          ${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c==null?"":c)}</td>`).join("")}</tr>`).join("")}
-        </tbody>
-      </table>
+      <p class="report-title" style="font-size:13px">◻ Not Marked (${notMarked.length})</p>
+      <p style="color:var(--muted);font-size:12px;margin:0 0 8px">
+        These attendees have not been checked in. Unchecked is not the same as absent.
+      </p>
+      ${notMarked.length===0 ? `<p style="color:var(--muted);font-size:13px">Everyone is marked present.</p>` : `
+      <div class="table-wrap" style="box-shadow:none">
+        <table class="grid">
+          <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Section</th></tr></thead>
+          <tbody>
+            ${notMarked.map(p=>`<tr>
+              <td>${esc(p.personId)}</td>
+              <td><strong>${esc(p.name)}</strong></td>
+              <td>${esc(p.department||"—")}</td>
+              <td>${esc(p.section||"—")}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`}
     </div>
-  </div>`;
+  `;
+}
+
+function renderRangeReport(){
+  const out = document.getElementById("repRangeOut");
+  if(!out) return;
+  const start = ui.reportStart, end = ui.reportEnd;
+  if(!start || !end){
+    out.innerHTML = `<div class="empty"><div class="big">📅</div><h3>Choose a date range</h3><p>Select start and end dates to generate a range report.</p></div>`;
+    lastRangeReport = null;
+    return;
+  }
+  if(start > end){
+    out.innerHTML = `<div class="empty"><div class="big">⚠</div><h3>Invalid range</h3><p>Start date must be before or equal to end date.</p></div>`;
+    lastRangeReport = null;
+    return;
+  }
+  const sessions = state.sessions.filter(s=>!s.archived && s.date && s.date>=start && s.date<=end);
+  if(sessions.length === 0){
+    out.innerHTML = `<div class="empty"><div class="big">📭</div><h3>No sessions in range</h3><p>No sessions were found between ${esc(dateLabel(start))} and ${esc(dateLabel(end))}.</p></div>`;
+    lastRangeReport = null;
+    return;
+  }
+  const people = activePeople();
+  const rows = people.map(p=>{
+    let presentCount = 0;
+    const presentSessions = [];
+    sessions.forEach(s=>{
+      if(isPresent(p.id, s.id)){ presentCount++; presentSessions.push(s.name); }
+    });
+    return { p, presentCount, total: sessions.length, pct: sessions.length?(presentCount/sessions.length*100):0, presentSessions };
+  });
+  const totalPresent = rows.reduce((a,r)=>a+r.presentCount,0);
+  const totalPossible = people.length * sessions.length;
+  const overallPct = totalPossible ? (totalPresent/totalPossible*100) : 0;
+
+  lastRangeReport = { sessions, rows, start, end };
+
+  out.innerHTML = `
+    <div class="report-section">
+      <p class="report-title">${esc(dateLabel(start))} → ${esc(dateLabel(end))}</p>
+      <p class="report-sub">${sessions.length} session(s) in range · ${people.length} active attendees</p>
+      <div class="stats-bar" style="margin-bottom:12px">
+        <div class="stat-card"><div class="lbl">Sessions</div><div class="val">${sessions.length}</div></div>
+        <div class="stat-card"><div class="lbl">Attendees</div><div class="val">${people.length}</div></div>
+        <div class="stat-card green"><div class="lbl">Total Present</div><div class="val">${totalPresent}</div></div>
+        <div class="stat-card pct"><div class="lbl">Overall %</div><div class="val">${overallPct.toFixed(1)}%</div></div>
+      </div>
+      <div class="table-wrap" style="box-shadow:none">
+        <table class="grid">
+          <thead><tr><th>ID</th><th>Name</th><th>Present</th><th>Sessions</th><th>Rate</th></tr></thead>
+          <tbody>
+            ${rows.map(r=>`<tr>
+              <td>${esc(r.p.personId)}</td>
+              <td><strong>${esc(r.p.name)}</strong></td>
+              <td>${r.presentCount}</td>
+              <td>${r.total}</td>
+              <td><span class="pill ${r.pct>=75?"P":"N"}">${r.pct.toFixed(0)}%</span></td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
 }
 
 function exportReportCSV(){
-  if(!lastReport || lastReport.rows.length===0){ toast("Nothing to export — build a report first.","warn"); return; }
-  const rows = [lastReport.header, ...lastReport.rows];
-  downloadCSV(`report_${ui.reportMode}_${todayStr()}.csv`, rows);
-  toast("Report exported.","success");
+  // Prefer the session report; fall back to range report
+  if(lastSessionReport){
+    const {session:s, present, notMarked} = lastSessionReport;
+    const rows = [
+      ["Session", s.name],
+      ["Date", s.date||""],
+      ["Start Time", s.startTime||""],
+      ["Location", s.location||""],
+      ["Eligible Attendees", (present.length+notMarked.length)],
+      ["Present", present.length],
+      ["Not Marked", notMarked.length],
+      ["Attendance %", ((present.length/(present.length+notMarked.length||1))*100).toFixed(1)],
+      [],
+      ["ID","Name","Present","Time Recorded","Remarks"]
+    ];
+    present.forEach(({p,rec})=>rows.push([p.personId,p.name,"Present",fmtDateTime(rec.timestamp),rec.remark||""]));
+    notMarked.forEach(p=>rows.push([p.personId,p.name,"Not Marked","",""]));
+    downloadCSV(`report_session_${s.id}.csv`, rows);
+    toast("Session report exported.","success");
+    return;
+  }
+  if(lastRangeReport){
+    const {sessions, rows, start, end} = lastRangeReport;
+    const header = ["ID","Name","Department","Section","Present","Sessions","Rate %"];
+    const out = [header];
+    rows.forEach(r=>out.push([r.p.personId, r.p.name, r.p.department||"", r.p.section||"", r.presentCount, r.total, r.pct.toFixed(1)]));
+    downloadCSV(`report_range_${start}_${end}.csv`, out);
+    toast("Range report exported.","success");
+    return;
+  }
+  toast("Nothing to export — build a report first.","warn");
 }
 
 /* ============================================================
-   15. ACTIVITY LOG
+   ACTIVITY VIEW
    ============================================================ */
 function renderActivity(root){
   const list = state.activity;
@@ -1656,21 +1450,24 @@ function renderActivity(root){
       <button class="btn" id="clearLogBtn" ${canAdmin()?"":"disabled"}>Clear Log</button>
     </div>
     <p style="color:var(--muted);font-size:12.5px;margin-top:-6px">
-      Every attendance change is recorded with the user, person, date, previous and new status.
+      Every attendance change is recorded — who changed what, from what to what, and when.
     </p>
-    ${list.length===0 ? `<div class="empty"><div class="big">◷</div><h3>No activity yet</h3><p>Attendance changes will appear here.</p></div>` : `
+    ${list.length===0 ? `<div class="empty"><div class="big">🕐</div><h3>No activity yet</h3><p>Attendance changes will appear here.</p></div>` : `
     <div class="table-wrap">
       <table class="grid">
-        <thead><tr><th>When</th><th>User</th><th>Person</th><th>Date</th><th>Previous</th><th>New</th></tr></thead>
+        <thead><tr><th>When</th><th>User</th><th>Attendee</th><th>Session</th><th>Change</th></tr></thead>
         <tbody>
           ${list.map(a=>`
             <tr>
-              <td style="white-space:nowrap">${new Date(a.timestamp).toLocaleString()}</td>
+              <td style="white-space:nowrap">${esc(fmtDateTime(a.timestamp))}</td>
               <td>${esc(a.user)} <span style="color:#94a3b8;font-size:11px">(${esc(a.role||"")})</span></td>
               <td><strong>${esc(a.personName)}</strong>${a.personCode?` <span style="color:#94a3b8">(${esc(a.personCode)})</span>`:""}</td>
-              <td>${esc(a.date)}</td>
-              <td>${a.prev?`<span class="pill ${a.prev}">${a.prev}</span>`:`<span class="pill N">—</span>`}</td>
-              <td>${a.next?`<span class="pill ${a.next}">${a.next}</span>`:`<span class="pill N">—</span>`}</td>
+              <td>${esc(a.sessionName)}${a.sessionDate?` <span style="color:#94a3b8;font-size:11px">· ${esc(a.sessionDate)}</span>`:""}</td>
+              <td>
+                ${a.action==="checkbox"
+                  ? `${a.prev==="Present"?`<span class="pill P">Present</span>`:`<span class="pill N">Unmarked</span>`} → ${a.next==="Present"?`<span class="pill P">Present</span>`:`<span class="pill N">Unmarked</span>`}`
+                  : `<span style="color:var(--muted);font-size:12px">Remark: "${esc(a.prev)}" → "${esc(a.next)}"</span>`}
+              </td>
             </tr>`).join("")}
         </tbody>
       </table>
@@ -1680,16 +1477,13 @@ function renderActivity(root){
   if(btn) btn.addEventListener("click", ()=>{
     if(!requireAdmin("clear the log")) return;
     confirmDialog("Clear activity log", "This permanently removes all activity history. Continue?", ()=>{
-      state.activity = [];
-      save();
-      toast("Activity log cleared.","success");
-      renderActivity(root);
+      state.activity = []; save(); toast("Activity log cleared.","success"); renderActivity(root);
     }, true);
   });
 }
 
 /* ============================================================
-   16. SETTINGS
+   SETTINGS VIEW
    ============================================================ */
 function renderSettings(root){
   root.innerHTML = `
@@ -1708,8 +1502,8 @@ function renderSettings(root){
           </select></div>
       </div>
       <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
-        Note: roles are enforced in the browser for this prototype. In a multi-user deployment, permissions must be
-        validated on the server (e.g. Cloudflare Workers + D1, or Supabase) so clients cannot bypass them.
+        Note: roles are enforced in the browser for this prototype. In a multi-user deployment,
+        permissions must be validated on the server so clients cannot bypass them.
       </p>
       <div style="margin-top:10px"><button class="btn primary" id="saveSettingsBtn">Save</button></div>
     </div>
@@ -1730,8 +1524,8 @@ function renderSettings(root){
     <div class="card">
       <h3 style="margin:0 0 10px;font-size:14px">Statistics</h3>
       <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.9">
-        <li>People: ${state.people.length} (${activePeople().length} active)</li>
-        <li>Sessions: ${state.events.length}</li>
+        <li>Attendees: ${state.people.length} (${activePeople().length} active)</li>
+        <li>Sessions: ${state.sessions.length}</li>
         <li>Attendance records: ${Object.keys(state.attendance).length}</li>
         <li>Activity entries: ${state.activity.length}</li>
       </ul>
@@ -1741,9 +1535,7 @@ function renderSettings(root){
   root.querySelector("#saveSettingsBtn").addEventListener("click", ()=>{
     state.settings.userName = root.querySelector("#setUserName").value.trim() || "User";
     state.settings.role = root.querySelector("#setRole").value;
-    save();
-    updateRoleUI();
-    toast("Settings saved.","success");
+    save(); updateRoleUI(); toast("Settings saved.","success");
   });
 
   root.querySelector("#exportAllBtn").addEventListener("click", ()=>{
@@ -1767,14 +1559,11 @@ function renderSettings(root){
           const data = JSON.parse(String(reader.result));
           if(!data || !Array.isArray(data.people)) throw new Error("Invalid backup file.");
           state.people = data.people;
+          state.sessions = data.sessions || state.sessions;
           state.attendance = data.attendance || {};
-          state.events = data.events || state.events;
           state.activity = data.activity || [];
           state.settings = Object.assign(state.settings, data.settings||{});
-          save();
-          updateRoleUI();
-          toast("Data imported.","success");
-          renderView();
+          save(); updateRoleUI(); toast("Data imported.","success"); renderView();
         }catch(err){ toast("Import failed: "+err.message,"error"); }
       };
       reader.readAsText(file);
@@ -1785,92 +1574,24 @@ function renderSettings(root){
   root.querySelector("#loadSampleBtn").addEventListener("click", ()=>{
     if(!requireAdmin("load sample data")) return;
     confirmDialog("Load sample data", "This replaces all current data with a sample dataset. Continue?", ()=>{
-      seed();
-      toast("Sample data loaded.","success");
-      renderView();
+      seed(); toast("Sample data loaded.","success"); renderView();
     }, true);
   });
 
   root.querySelector("#resetBtn").addEventListener("click", ()=>{
     if(!requireAdmin("reset data")) return;
-    confirmDialog("Reset everything", "This permanently deletes ALL people, attendance and activity data. Continue?", ()=>{
+    confirmDialog("Reset everything", "This permanently deletes ALL attendees, sessions, attendance and activity data. Continue?", ()=>{
       localStorage.removeItem(DB_KEY);
-      state.people=[]; state.attendance={}; state.events=[{id:SESSION_DEFAULT,name:"General Attendance",type:"class",archived:false}];
-      state.activity=[]; state.settings.sessionId=SESSION_DEFAULT; state.settings.nonWorking={}; state.settings.holidays={};
-      save();
-      toast("All data reset.","success");
-      renderView();
+      state.people=[]; state.sessions=[]; state.attendance={}; state.activity=[];
+      state.settings.currentSessionId=null;
+      save(); toast("All data reset.","success"); renderView();
     }, true);
   });
 }
 
 /* ============================================================
-   17. GLOBAL EVENT DELEGATION
+   ROLE UI
    ============================================================ */
-function setupGlobalEvents(){
-  // navigation
-  document.getElementById("nav").addEventListener("click", e=>{
-    const btn = e.target.closest(".nav-btn");
-    if(btn) setView(btn.dataset.view);
-  });
-  document.getElementById("menuBtn").addEventListener("click", ()=>{
-    document.getElementById("sidebar").classList.toggle("open");
-  });
-  document.getElementById("roleSelect").addEventListener("change", e=>{
-    state.settings.role = e.target.value;
-    state.settings.userName = e.target.options[e.target.selectedIndex].text;
-    save();
-    updateRoleUI();
-    renderView();
-  });
-
-  const viewRoot = document.getElementById("viewRoot");
-
-  // attendance select change
-  viewRoot.addEventListener("change", e=>{
-    const sel = e.target.closest(".cell-sel");
-    if(sel){
-      setStatus(sel.dataset.pid, sel.dataset.date, sel.value);
-      sel.className = "cell-sel status-"+(sel.value||"none");
-      updateRowTotals(sel.dataset.pid);
-      renderSummary();
-    }
-  });
-
-  // row checkbox
-  viewRoot.addEventListener("change", e=>{
-    const cb = e.target.closest(".row-sel");
-    if(cb){
-      const pid = cb.dataset.pid;
-      if(cb.checked) ui.selected.add(pid); else ui.selected.delete(pid);
-      updateBulkBar();
-    }
-  });
-
-  // focus -> status area
-  viewRoot.addEventListener("focusin", e=>{
-    const sel = e.target.closest(".cell-sel");
-    if(sel){
-      const p = state.people.find(x=>x.id===sel.dataset.pid);
-      const area = document.getElementById("sheetStatus");
-      if(area && p){
-        area.innerHTML = `<strong>${esc(p.name)}</strong> · ${esc(p.personId)} · <span>${esc(dateLabel(sel.dataset.date))}</span>`;
-      }
-    }
-  });
-
-  // keyboard shortcuts: Esc closes modal
-  document.addEventListener("keydown", e=>{
-    if(e.key==="Escape") closeModal();
-    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" && ui.view==="sheet"){
-      // Only intercept if not typing in an input
-      if(!["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)){
-        e.preventDefault(); undoLast();
-      }
-    }
-  });
-}
-
 function updateRoleUI(){
   const badge = document.getElementById("roleBadge");
   const r = role();
@@ -1880,24 +1601,169 @@ function updateRoleUI(){
 }
 
 /* ============================================================
-   18. INIT
+   GLOBAL EVENTS
+   ============================================================ */
+function setupGlobalEvents(){
+  document.getElementById("nav").addEventListener("click", e=>{
+    const btn = e.target.closest(".nav-btn");
+    if(btn) setView(btn.dataset.view);
+  });
+  document.getElementById("menuBtn").addEventListener("click", ()=>{
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("sidebarOverlay").classList.toggle("open");
+  });
+  document.getElementById("sidebarOverlay").addEventListener("click", ()=>{
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("open");
+  });
+  document.getElementById("roleSelect").addEventListener("change", e=>{
+    state.settings.role = e.target.value;
+    state.settings.userName = e.target.options[e.target.selectedIndex].text;
+    save(); updateRoleUI(); renderView();
+  });
+
+  const viewRoot = document.getElementById("viewRoot");
+
+  // Checkbox toggles + remark changes (delegated)
+  viewRoot.addEventListener("change", e=>{
+    const cb = e.target.closest(".att-checkbox");
+    if(cb){
+      const ok = togglePresent(cb.dataset.pid, cb.dataset.sid, cb.checked);
+      if(!ok){ cb.checked = !cb.checked; return; }
+      const row = cb.closest("[data-att-row]");
+      if(row){
+        row.classList.toggle("present", cb.checked);
+        const timeEl = row.querySelector(".att-time");
+        if(timeEl){
+          if(cb.checked){
+            timeEl.textContent = isMobile() ? ("✓ " + fmtTime(Date.now())) : fmtTime(Date.now());
+            timeEl.classList.add("active");
+          } else {
+            timeEl.textContent = "";
+            timeEl.classList.remove("active");
+          }
+        }
+        // mobile card gradient
+        const nameEl = row.querySelector(".card-name");
+        if(nameEl) nameEl.classList.toggle("present", cb.checked);
+      }
+      updateStats();
+      toast(cb.checked ? "Marked present ✓" : "Unmarked", "success");
+      return;
+    }
+
+    const inp = e.target.closest(".remark-input, td.c-remark input");
+    if(inp){
+      setRemark(inp.dataset.pid, inp.dataset.sid, inp.value.trim());
+    }
+  });
+
+  // Also handle remark input on blur (in case value changed without change event firing)
+  viewRoot.addEventListener("blur", e=>{
+    const inp = e.target.closest(".remark-input, td.c-remark input");
+    if(inp){
+      const rec = getRecord(inp.dataset.pid, inp.dataset.sid);
+      const curVal = rec ? (rec.remark||"") : "";
+      if(inp.value.trim() !== curVal){
+        setRemark(inp.dataset.pid, inp.dataset.sid, inp.value.trim());
+      }
+    }
+  }, true);
+
+  // Escape closes modal
+  document.addEventListener("keydown", e=>{
+    if(e.key==="Escape") closeModal();
+  });
+
+  // Resize: re-render list when crossing the mobile/desktop boundary
+  let wasMobile = isMobile();
+  const onResize = debounce(()=>{
+    const m = isMobile();
+    if(m !== wasMobile){
+      wasMobile = m;
+      if(ui.view === "attendance") renderList();
+    }
+  }, 200);
+  window.addEventListener("resize", onResize);
+
+  // Online/offline indicator
+  window.addEventListener("offline", ()=>toast("You're offline. Changes are saved locally and will persist.","warn"));
+  window.addEventListener("online", ()=>toast("Back online.","success"));
+}
+
+/* ============================================================
+   PWA (manifest + service worker)
+   ============================================================ */
+function setupPWA(){
+  try{
+    const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#2563eb"/><text x="256" y="356" font-size="300" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="bold">✓</text></svg>`;
+    const iconUrl = "data:image/svg+xml," + encodeURIComponent(iconSvg);
+    const manifest = {
+      name: "Attendance Manager",
+      short_name: "Attendance",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#ffffff",
+      theme_color: "#2563eb",
+      orientation: "any",
+      icons: [
+        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const manifestUrl = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifest));
+    const link = document.getElementById("manifestLink");
+    if(link) link.href = manifestUrl;
+  }catch(e){ /* ignore */ }
+
+  if("serviceWorker" in navigator){
+    try{
+      const swCode = `
+        const CACHE = 'attendance-v1';
+        self.addEventListener('install', e => { self.skipWaiting(); });
+        self.addEventListener('activate', e => { e.waitUntil(self.clients.claim()); });
+        self.addEventListener('fetch', e => {
+          if(e.request.method !== 'GET') return;
+          e.respondWith(
+            caches.match(e.request).then(r => r || fetch(e.request).then(resp => {
+              const clone = resp.clone();
+              caches.open(CACHE).then(c => c.put(e.request, clone)).catch(()=>{});
+              return resp;
+            }).catch(() => caches.match('/')))
+          );
+        });
+      `;
+      const blob = new Blob([swCode], {type:"application/javascript"});
+      const url = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(url).catch(()=>{ /* SW registration may fail on file:// */ });
+    }catch(e){ /* ignore */ }
+  }
+}
+
+/* ============================================================
+   INIT
    ============================================================ */
 function init(){
   const loaded = load();
-  if(!loaded || state.people.length===0 && state.events.length===0){
+  if(!loaded || (state.people.length===0 && state.sessions.length===0)){
     seed();
   }
-  // ensure a default session exists
-  if(!state.events || state.events.length===0){
-    state.events = [{ id:SESSION_DEFAULT, name:"General Attendance", type:"class", archived:false }];
+  if(!state.sessions || state.sessions.length===0){
+    state.sessions = [{
+      id:SESSION_DEFAULT, name:"General Attendance", date:todayStr(),
+      startTime:"", location:"", archived:false, createdAt:Date.now()
+    }];
   }
-  if(!state.events.some(e=>e.id===state.settings.sessionId)){
-    state.settings.sessionId = state.events[0].id;
+  // Ensure a valid current session
+  if(!state.settings.currentSessionId || !getSession(state.settings.currentSessionId)){
+    const first = state.sessions.find(s=>!s.archived) || state.sessions[0];
+    state.settings.currentSessionId = first ? first.id : null;
   }
   updateRoleUI();
+  setSaveStatus("saved");
   setupGlobalEvents();
-  setView("dashboard");
-  renderSummary();
+  setupPWA();
+  setView("attendance");
   save();
 }
 
