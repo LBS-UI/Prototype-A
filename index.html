@@ -8,25 +8,87 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Attendance Manager</title>
 <link rel="manifest" id="manifestLink" href="#">
+<script>
+/* Apply theme immediately to prevent flash of wrong theme */
+(function(){
+  try{
+    var raw = localStorage.getItem("ams_checkbox_v1");
+    var t = null;
+    if(raw){ try{ var d=JSON.parse(raw); t = d && d.settings && d.settings.theme; }catch(e){} }
+    if(t !== "dark" && t !== "light"){
+      t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+    }
+    if(t === "dark"){ document.documentElement.setAttribute("data-theme","dark"); }
+  }catch(e){}
+})();
+</script>
 <style>
-/* ============ THEME ============ */
+/* ============ THEME VARIABLES ============ */
 :root{
-  --bg:#f6f8fb; --panel:#ffffff; --border:#e2e8f0; --border-strong:#cbd5e1;
-  --text:#0f172a; --muted:#64748b; --primary:#2563eb; --primary-dark:#1d4ed8;
-  --green:#16a34a; --green-bg:#dcfce7; --green-border:#86efac;
-  --red:#dc2626; --red-bg:#fee2e2;
-  --orange:#ea580c; --orange-bg:#ffedd5;
-  --gray:#64748b; --gray-bg:#f1f5f9;
+  --bg:#f6f8fb;
+  --panel:#ffffff;
+  --surface:#ffffff;
+  --surface-hover:#f8fafc;
+  --border:#e2e8f0;
+  --border-strong:#cbd5e1;
+  --text:#0f172a;
+  --muted:#64748b;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --primary-text:#2563eb;
+  --green:#16a34a;
+  --green-text:#16a34a;
+  --green-bg:#dcfce7;
+  --green-border:#86efac;
+  --red:#dc2626;
+  --red-text:#dc2626;
+  --red-bg:#fee2e2;
+  --orange:#ea580c;
+  --orange-bg:#ffedd5;
+  --gray:#64748b;
+  --gray-bg:#f1f5f9;
   --header:#f1f5f9;
+  --present-bg:#f0fdf4;
+  --sidebar-bg:#0f172a;
   --radius:10px;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);
 }
+html[data-theme="dark"]{
+  --bg:#0f172a;
+  --panel:#1e293b;
+  --surface:#0f172a;
+  --surface-hover:#273449;
+  --border:#334155;
+  --border-strong:#475569;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+  --primary:#2563eb;
+  --primary-dark:#1d4ed8;
+  --primary-text:#60a5fa;
+  --green:#16a34a;
+  --green-text:#4ade80;
+  --green-bg:rgba(74,222,128,.15);
+  --green-border:rgba(74,222,128,.35);
+  --red:#dc2626;
+  --red-text:#f87171;
+  --red-bg:rgba(248,113,113,.15);
+  --orange:#ea580c;
+  --orange-bg:rgba(251,146,60,.15);
+  --gray:#94a3b8;
+  --gray-bg:rgba(100,116,139,.2);
+  --header:#273449;
+  --present-bg:rgba(74,222,128,.10);
+  --sidebar-bg:#020617;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{
   margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;
   -webkit-text-size-adjust:100%;
+  transition:background-color .2s ease,color .2s ease;
 }
 button{font-family:inherit;cursor:pointer;}
 input,select,textarea{font-family:inherit;font-size:14px;}
@@ -35,7 +97,7 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 /* ============ LAYOUT ============ */
 .app{display:flex;height:100vh;height:100dvh;overflow:hidden;}
 .sidebar{
-  width:220px;flex:0 0 220px;background:#0f172a;color:#e2e8f0;
+  width:220px;flex:0 0 220px;background:var(--sidebar-bg);color:#e2e8f0;
   display:flex;flex-direction:column;z-index:60;
 }
 .brand{
@@ -66,19 +128,26 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .topbar{
   height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--border);
   display:flex;align-items:center;gap:10px;padding:0 14px;padding-top:env(safe-area-inset-top,0);
+  transition:background-color .2s ease,border-color .2s ease;
 }
-.menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:17px;line-height:1;}
+.menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:17px;line-height:1;color:var(--text);}
 .topbar h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.topbar-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.theme-toggle{
+  background:transparent;border:1px solid var(--border);border-radius:8px;
+  width:36px;height:36px;display:grid;place-items:center;font-size:15px;padding:0;
+  color:var(--text);transition:.15s;flex:0 0 auto;
+}
+.theme-toggle:hover{background:var(--surface-hover);}
 .save-status{
   font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;
   background:var(--gray-bg);color:var(--muted);transition:.2s;white-space:nowrap;
 }
 .save-status.saving{background:#fef3c7;color:#92400e;}
-.save-status.saved{background:var(--green-bg);color:var(--green);}
-.save-status.failed{background:var(--red-bg);color:var(--red);}
+.save-status.saved{background:var(--green-bg);color:var(--green-text);}
+.save-status.failed{background:var(--red-bg);color:var(--red-text);}
 .role-badge{
-  background:#dbeafe;color:#1d4ed8;padding:4px 10px;border-radius:20px;
+  background:rgba(37,99,235,.12);color:var(--primary-text);padding:4px 10px;border-radius:20px;
   font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;
 }
 .role-badge.viewer{background:var(--gray-bg);color:var(--gray);}
@@ -87,7 +156,7 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .content{flex:1;overflow-y:auto;padding:14px;padding-bottom:60px;}
 
 /* ============ GENERIC UI ============ */
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;transition:background-color .2s ease,border-color .2s ease;}
 .view-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
 .view-head h2{margin:0;font-size:16px;font-weight:600;}
 .spacer{flex:1;}
@@ -96,20 +165,20 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
   padding:9px 14px;font-size:13.5px;font-weight:500;color:var(--text);transition:.12s;
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
 }
-.btn:hover:not(:disabled){background:#f8fafc;border-color:#94a3b8;}
+.btn:hover:not(:disabled){background:var(--surface-hover);border-color:#94a3b8;}
 .btn:active:not(:disabled){transform:scale(.98);}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
 .btn.primary:hover:not(:disabled){background:var(--primary-dark);}
-.btn.danger{background:#fff;border-color:#fca5a5;color:var(--red);}
+.btn.danger{border-color:#fca5a5;color:var(--red-text);}
 .btn.danger:hover:not(:disabled){background:var(--red-bg);}
 .btn.sm{padding:6px 10px;font-size:12.5px;}
 .btn.ghost{background:transparent;border-color:transparent;}
-.btn.ghost:hover:not(:disabled){background:#f1f5f9;}
+.btn.ghost:hover:not(:disabled){background:var(--surface-hover);}
 
 .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
 .field label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
 .field input,.field select,.field textarea{
-  padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text);
+  padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);
   min-width:0;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
@@ -125,22 +194,19 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .stat-card{
   flex:1 1 120px;min-width:110px;background:var(--panel);border:1px solid var(--border);
   border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);
+  transition:background-color .2s ease,border-color .2s ease;
 }
 .stat-card .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
 .stat-card .val{font-size:24px;font-weight:700;margin-top:4px;line-height:1;}
-.stat-card.green .val{color:var(--green);}
+.stat-card.green .val{color:var(--green-text);}
 .stat-card.gray .val{color:var(--gray);}
-.stat-card.primary .val{color:var(--primary);}
-.stat-card.pct .val{color:var(--primary);}
+.stat-card.primary .val{color:var(--primary-text);}
+.stat-card.pct .val{color:var(--primary-text);}
 
 /* ============ SESSION BAR ============ */
-.session-bar{
-  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px;
-}
+.session-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px;}
 .session-bar .field{flex:1 1 240px;min-width:180px;}
-.session-meta{
-  font-size:12px;color:var(--muted);margin:-6px 0 12px;display:flex;flex-wrap:wrap;gap:14px;
-}
+.session-meta{font-size:12px;color:var(--muted);margin:-6px 0 12px;display:flex;flex-wrap:wrap;gap:14px;}
 .session-meta span{display:inline-flex;align-items:center;gap:5px;}
 
 /* ============ CHECKBOX ============ */
@@ -151,7 +217,7 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .chk-wrap input{position:absolute;opacity:0;width:0;height:0;margin:0;}
 .chk-box{
   width:28px;height:28px;border:2px solid var(--border-strong);border-radius:7px;
-  background:#fff;display:grid;place-items:center;transition:.15s;
+  background:var(--surface);display:grid;place-items:center;transition:.15s;
 }
 .chk-wrap input:checked + .chk-box{background:var(--green);border-color:var(--green);}
 .chk-wrap input:checked + .chk-box::after{
@@ -165,26 +231,27 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
   display:flex;gap:10px;align-items:flex-start;background:var(--panel);
   border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;
   margin-bottom:8px;box-shadow:var(--shadow);
+  transition:background-color .2s ease,border-color .2s ease;
 }
-.att-card.present{border-color:var(--green-border);background:linear-gradient(90deg,#f0fdf4,#ffffff 40%);}
+.att-card.present{border-color:var(--green-border);background:linear-gradient(90deg,var(--present-bg),var(--panel) 40%);}
 .card-main{flex:1;min-width:0;}
 .card-name{font-weight:600;font-size:14.5px;line-height:1.25;}
-.card-name.present{color:var(--green);}
+.card-name.present{color:var(--green-text);}
 .card-meta{font-size:12px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;}
 .card-meta .badge{background:var(--gray-bg);padding:1px 7px;border-radius:10px;font-size:11px;}
 .card-sub{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;}
 .att-time{font-size:11.5px;color:var(--gray);font-variant-numeric:tabular-nums;white-space:nowrap;}
-.att-time.active{color:var(--green);font-weight:600;}
+.att-time.active{color:var(--green-text);font-weight:600;}
 .remark-input{
   flex:1 1 120px;min-width:0;border:1px solid var(--border);border-radius:7px;
-  padding:6px 9px;font-size:12.5px;background:#fff;
+  padding:6px 9px;font-size:12.5px;background:var(--surface);color:var(--text);
 }
 .remark-input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);}
 
 /* ============ DESKTOP TABLE ============ */
 .sheet-wrap{
   overflow:auto;max-height:calc(100vh - 340px);min-height:240px;
-  border:1px solid var(--border);border-radius:var(--radius);background:#fff;
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);
   box-shadow:var(--shadow);
 }
 table.sheet{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;width:100%;}
@@ -194,34 +261,35 @@ table.sheet th,table.sheet td{
 }
 table.sheet thead th{
   position:sticky;top:0;z-index:5;background:var(--header);
-  font-weight:600;font-size:11.5px;color:#334155;white-space:nowrap;text-align:left;
+  font-weight:600;font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:left;
 }
-table.sheet tbody tr:hover td{background:#f8fafc;}
-.c-no{width:50px;min-width:50px;left:0;position:sticky;z-index:4;background:#fff;text-align:center;color:var(--muted);font-size:12px;}
-.c-id{width:110px;min-width:110px;left:50px;position:sticky;z-index:4;background:#fff;}
-.c-name{width:180px;min-width:180px;left:160px;position:sticky;z-index:4;background:#fff;font-weight:500;}
+table.sheet tbody tr:hover td{background:var(--surface-hover);}
+.c-no{width:50px;min-width:50px;left:0;position:sticky;z-index:4;background:var(--panel);text-align:center;color:var(--muted);font-size:12px;}
+.c-id{width:110px;min-width:110px;left:50px;position:sticky;z-index:4;background:var(--panel);}
+.c-name{width:180px;min-width:180px;left:160px;position:sticky;z-index:4;background:var(--panel);font-weight:500;}
 table.sheet thead th.c-no,table.sheet thead th.c-id,table.sheet thead th.c-name{z-index:6;background:var(--header);}
-table.sheet tbody tr:hover td.c-no,table.sheet tbody tr:hover td.c-id,table.sheet tbody tr:hover td.c-name{background:#f8fafc;}
+table.sheet tbody tr:hover td.c-no,table.sheet tbody tr:hover td.c-id,table.sheet tbody tr:hover td.c-name{background:var(--surface-hover);}
 .c-chk{width:78px;min-width:78px;text-align:center;}
 .c-time{width:96px;min-width:96px;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;}
 .c-remark{width:200px;min-width:160px;}
-.c-remark input{width:100%;border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:6px;font-size:12.5px;}
+.c-remark input{width:100%;border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:6px;font-size:12.5px;color:var(--text);}
 .c-remark input:hover{border-color:var(--border);}
-.c-remark input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);background:#fff;}
-table.sheet td.present-row{background:linear-gradient(90deg,#f0fdf4,#fff 60%);}
-table.sheet tr.present td.c-no,table.sheet tr.present td.c-id,table.sheet tr.present td.c-name{background:linear-gradient(90deg,#f0fdf4,#fff 60%);}
+.c-remark input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);background:var(--panel);}
+table.sheet tr.present td.c-no,
+table.sheet tr.present td.c-id,
+table.sheet tr.present td.c-name{background:linear-gradient(90deg,var(--present-bg),var(--panel) 60%);}
 
 /* ============ TABLES (generic) ============ */
 table.grid{width:100%;border-collapse:collapse;font-size:13px;}
-table.grid th{text-align:left;padding:10px;background:var(--header);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:#475569;border-bottom:1px solid var(--border);white-space:nowrap;}
+table.grid th{text-align:left;padding:10px;background:var(--header);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
 table.grid td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
-table.grid tbody tr:hover{background:#f8fafc;}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
+table.grid tbody tr:hover{background:var(--surface-hover);}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
 .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
-.pill.P{background:var(--green-bg);color:var(--green);}
+.pill.P{background:var(--green-bg);color:var(--green-text);}
 .pill.N{background:var(--gray-bg);color:var(--gray);}
-.pill.active{background:var(--green-bg);color:var(--green);}
-.pill.archived{background:var(--red-bg);color:var(--red);}
+.pill.active{background:var(--green-bg);color:var(--green-text);}
+.pill.archived{background:var(--red-bg);color:var(--red-text);}
 
 /* ============ EMPTY ============ */
 .empty{text-align:center;padding:40px 20px;color:var(--muted);}
@@ -246,22 +314,62 @@ table.grid tbody tr:hover{background:#f8fafc;}
 #modalRoot.open{display:block;}
 .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:14px;}
 .modal{
-  background:#fff;border-radius:14px;width:100%;max-width:460px;max-height:92vh;overflow:auto;
+  background:var(--panel);border-radius:14px;width:100%;max-width:460px;max-height:92vh;overflow:auto;
   box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease;
   display:flex;flex-direction:column;
 }
 @keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
-.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;color:var(--text);}
 .modal-head button{background:transparent;border:0;font-size:20px;color:var(--muted);line-height:1;padding:4px;}
-.modal-body{padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;}
+.modal-body{padding:18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;color:var(--text);}
 .modal-foot{padding:14px 18px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;flex:0 0 auto;}
 .form-row{display:flex;gap:10px;}
 .form-row .field{flex:1;}
 
 /* ============ REPORT ============ */
 .report-section{margin-bottom:16px;}
-.report-title{font-size:15px;font-weight:600;margin:0 0 4px;}
+.report-title{font-size:15px;font-weight:600;margin:0 0 4px;color:var(--text);}
 .report-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;}
+
+/* ============ INTRO OVERLAY ============ */
+.intro-overlay{
+  position:fixed;inset:0;z-index:2000;
+  display:grid;place-items:center;padding:16px;
+  background:rgba(15,23,42,.7);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  visibility:hidden;opacity:0;
+  transition:opacity .25s ease,visibility 0s linear .25s;
+  overscroll-behavior:contain;
+}
+.intro-overlay.open{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s;}
+.intro-card{
+  background:var(--panel);border-radius:18px;
+  max-width:480px;width:100%;padding:32px 28px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  text-align:center;animation:pop .25s ease;
+  max-height:92vh;overflow-y:auto;
+  color:var(--text);
+}
+.intro-icon{
+  width:76px;height:76px;border-radius:22px;
+  background:linear-gradient(135deg,#2563eb,#1d4ed8);
+  color:#fff;display:grid;place-items:center;
+  font-size:38px;font-weight:800;
+  margin:0 auto 18px;
+  box-shadow:0 8px 24px rgba(37,99,235,.35);
+}
+.intro-card h2{margin:0 0 6px;font-size:24px;font-weight:700;}
+.intro-card .sub{margin:0 0 22px;color:var(--muted);font-size:14px;}
+.intro-features{text-align:left;margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;}
+.intro-features li{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;}
+.intro-features .ico{font-size:20px;flex:0 0 auto;line-height:1.2;}
+.intro-features strong{color:var(--text);display:block;font-size:13px;}
+.intro-features div{color:var(--muted);font-size:12.5px;margin-top:1px;}
+.intro-start{
+  display:flex;width:100%;justify-content:center;
+  padding:13px;font-size:15px;font-weight:600;
+}
 
 /* ============ RESPONSIVE ============ */
 @media (max-width:900px){
@@ -280,18 +388,30 @@ table.grid tbody tr:hover{background:#f8fafc;}
   .filters input[type=search]{min-width:0;width:100%;}
   .session-bar .field{flex:1 1 100%;}
   .form-row{flex-direction:column;}
+  .topbar{gap:6px;padding:0 8px;}
+  .topbar h1{font-size:13px;}
+  .save-status{font-size:10px;padding:3px 6px;}
+  .theme-toggle{width:32px;height:32px;font-size:14px;}
+  .role-badge{font-size:10px;padding:3px 7px;}
+  .intro-card{padding:26px 20px;}
+  .intro-icon{width:64px;height:64px;font-size:32px;border-radius:18px;}
+  .intro-card h2{font-size:20px;}
+  .intro-features{gap:10px;}
+  .intro-features li{font-size:12.5px;}
+  .intro-features strong{font-size:12.5px;}
+  .intro-features div{font-size:12px;}
 }
 
 /* ============ PRINT ============ */
 @media print{
   .sidebar,.topbar,.menu-btn,.filters,.view-head .btn,.session-bar,.save-status,
-  .role-badge,#toasts,.sidebar-overlay,.stats-bar{display:none !important;}
+  .role-badge,#toasts,.sidebar-overlay,.stats-bar,.theme-toggle,.intro-overlay{display:none !important;}
   .app{display:block;height:auto;overflow:visible;}
   .content{overflow:visible;padding:0;}
   .sheet-wrap{overflow:visible;max-height:none;border:0;box-shadow:none;}
   table.sheet{font-size:10.5px;}
   table.sheet thead th{position:static;}
-  body{background:#fff;}
+  body{background:#fff;color:#000;}
   .att-card{break-inside:avoid;}
 }
 </style>
@@ -324,6 +444,9 @@ table.grid tbody tr:hover{background:#f8fafc;}
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
       <h1 id="viewTitle">Attendance</h1>
       <div class="topbar-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
         <span class="save-status" id="saveStatus">Saved</span>
         <span class="role-badge" id="roleBadge">Admin</span>
       </div>
@@ -336,6 +459,23 @@ table.grid tbody tr:hover{background:#f8fafc;}
 
 <div id="toasts"></div>
 <div id="modalRoot"></div>
+
+<!-- ============ INTRO OVERLAY ============ -->
+<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="intro-card">
+    <div class="intro-icon">✓</div>
+    <h2 id="introTitle">Attendance Manager</h2>
+    <p class="sub">Simple, mobile-friendly checkbox attendance tracking</p>
+    <ul class="intro-features">
+      <li><span class="ico">✅</span><div><strong>Tap to mark present</strong>Check the box beside a name — no dropdowns, no save buttons.</div></li>
+      <li><span class="ico">📱</span><div><strong>Works everywhere</strong>Optimized for phones, tablets, and desktop computers.</div></li>
+      <li><span class="ico">📊</span><div><strong>Instant stats</strong>Counts and percentages update as you check boxes.</div></li>
+      <li><span class="ico">📅</span><div><strong>Multiple sessions</strong>Track different events, meetings, or classes separately.</div></li>
+      <li><span class="ico">📈</span><div><strong>Reports &amp; exports</strong>Download CSV files and print clean attendance sheets.</div></li>
+    </ul>
+    <button class="btn primary intro-start" id="introStart">Get Started</button>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -405,12 +545,14 @@ function parseCSV(text){
 let state = {
   people: [],
   sessions: [],
-  attendance: {},   // key: personId|sessionId -> {recordId, present, timestamp, remark, recordedBy}
+  attendance: {},
   activity: [],
   settings: {
     role: "admin",
     userName: "Administrator",
-    currentSessionId: null
+    currentSessionId: null,
+    theme: null,
+    introSeen: false
   }
 };
 let ui = {
@@ -418,6 +560,41 @@ let ui = {
   search: "", dept: "", section: "", group: "", sortKey: "name", sortDir: 1,
   reportSessionId: "", reportStart: "", reportEnd: ""
 };
+
+/* ============================================================
+   THEME
+   ============================================================ */
+function applyTheme(t){
+  if(t !== "dark" && t !== "light") t = "light";
+  document.documentElement.setAttribute("data-theme", t);
+  const icon = document.getElementById("themeIcon");
+  if(icon) icon.textContent = t === "dark" ? "☀️" : "🌙";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", t === "dark" ? "#0f172a" : "#2563eb");
+}
+function currentTheme(){
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+function toggleTheme(){
+  const next = currentTheme() === "dark" ? "light" : "dark";
+  applyTheme(next);
+  state.settings.theme = next;
+  try{ localStorage.setItem(DB_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+function showIntro(){
+  const el = document.getElementById("introOverlay");
+  if(el) el.classList.add("open");
+}
+function hideIntro(){
+  const el = document.getElementById("introOverlay");
+  if(el) el.classList.remove("open");
+  state.settings.introSeen = true;
+  save();
+}
 
 /* ============================================================
    PERSISTENCE
@@ -472,7 +649,6 @@ function seed(){
     { id:uid("p"), personId:"1006", name:"Farid Hassan",   department:"Commerce",section:"C", group:"Group 3", archived:false, createdAt:Date.now() }
   ];
   state.settings.currentSessionId = SESSION_DEFAULT;
-  // Seed a couple of present records for today's session to demonstrate
   const p2 = state.people[1], p4 = state.people[3];
   state.attendance[`${p2.id}|${SESSION_DEFAULT}`] = {
     recordId: uid("att"), present:true, timestamp: Date.now() - 3600000, remark:"", recordedBy:"Administrator"
@@ -512,13 +688,8 @@ function currentSession(){
   }
   return s || null;
 }
-function getRecord(pid,sid){
-  return state.attendance[`${pid}|${sid}`] || null;
-}
-function isPresent(pid,sid){
-  const r = getRecord(pid,sid);
-  return !!(r && r.present);
-}
+function getRecord(pid,sid){ return state.attendance[`${pid}|${sid}`] || null; }
+function isPresent(pid,sid){ const r = getRecord(pid,sid); return !!(r && r.present); }
 function computeStats(sid){
   const people = activePeople();
   let present = 0;
@@ -536,9 +707,7 @@ function distinct(field){
 function filteredPeople(){
   const q = ui.search.trim().toLowerCase();
   let list = activePeople();
-  if(q) list = list.filter(p =>
-    p.name.toLowerCase().includes(q) ||
-    String(p.personId).toLowerCase().includes(q));
+  if(q) list = list.filter(p => p.name.toLowerCase().includes(q) || String(p.personId).toLowerCase().includes(q));
   if(ui.dept) list = list.filter(p=>p.department===ui.dept);
   if(ui.section) list = list.filter(p=>p.section===ui.section);
   if(ui.group) list = list.filter(p=>p.group===ui.group);
@@ -595,7 +764,7 @@ function closeModal(){
 function confirmDialog(title,msg,onYes,danger){
   openModal({
     title,
-    body:`<p style="margin:0;color:#334155;line-height:1.5">${esc(msg)}</p>`,
+    body:`<p style="margin:0;color:var(--text);line-height:1.5">${esc(msg)}</p>`,
     actions:[
       { label:"Cancel", close:true },
       { label:"Confirm", class:danger?"danger":"primary", close:true, onClick:onYes }
@@ -709,7 +878,7 @@ function renderAttendance(root){
         <div class="big">📅</div>
         <h3>No sessions yet</h3>
         <p>Create an attendance session (event, meeting, class) to start marking attendance.</p>
-        <div style="margin-top:16px"><button class="btn primary" id="emptyNewSession">+ Create Session</button></div>
+        <div style="margin-top:16px"><button class="btn primary" id="emptyNewSession" ${canAdmin()?"":"disabled"}>+ Create Session</button></div>
       </div>`;
     root.querySelector("#emptyNewSession").addEventListener("click", ()=>openSessionModal(null));
     return;
@@ -745,9 +914,9 @@ function renderAttendance(root){
         <select id="attGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
       <div class="field"><label>Sort</label>
         <select id="attSort">
-          <option value="name" ${ui.sortKey==="name"?"selected":""}>Name (A→Z)</option>
+          <option value="name" ${ui.sortKey==="name"&&ui.sortDir===1?"selected":""}>Name (A→Z)</option>
           <option value="name-desc" ${ui.sortKey==="name"&&ui.sortDir===-1?"selected":""}>Name (Z→A)</option>
-          <option value="personId" ${ui.sortKey==="personId"?"selected":""}>ID (asc)</option>
+          <option value="personId" ${ui.sortKey==="personId"&&ui.sortDir===1?"selected":""}>ID (asc)</option>
           <option value="personId-desc" ${ui.sortKey==="personId"&&ui.sortDir===-1?"selected":""}>ID (desc)</option>
         </select></div>
       <button class="btn sm" id="attClear">Clear filters</button>
@@ -760,8 +929,7 @@ function renderAttendance(root){
 
   root.querySelector("#sessionSelect").addEventListener("change", e=>{
     state.settings.currentSessionId = e.target.value;
-    save();
-    renderAttendance(root);
+    save(); renderAttendance(root);
   });
   root.querySelector("#newSessionBtn").addEventListener("click", ()=>openSessionModal(null));
   root.querySelector("#attSearch").addEventListener("input", debounce(e=>{ ui.search=e.target.value; renderList(); }, 150));
@@ -866,7 +1034,7 @@ function renderDesktopTable(container, list, session){
               <tr class="${present?"present":""}" data-att-row data-pid="${p.id}">
                 <td class="c-no">${i+1}</td>
                 <td class="c-id">${esc(p.personId)}</td>
-                <td class="c-name">${esc(p.name)}${p.department?` <span style="color:#94a3b8;font-size:11px">· ${esc(p.department)}${p.section?" / "+esc(p.section):""}</span>`:""}</td>
+                <td class="c-name">${esc(p.name)}${p.department?` <span style="color:var(--muted);font-size:11px">· ${esc(p.department)}${p.section?" / "+esc(p.section):""}</span>`:""}</td>
                 <td class="c-chk">
                   <label class="chk-wrap" title="Mark present">
                     <input type="checkbox" class="att-checkbox" data-pid="${p.id}" data-sid="${session.id}" ${present?"checked":""} ${editable?"":"disabled"} aria-label="Mark ${esc(p.name)} present">
@@ -1027,7 +1195,7 @@ function openPersonModal(person){
         <div class="field"><label>Section</label><input id="f_section" value="${esc(p.section||"")}"></div>
       </div>
       <div class="field"><label>Group</label><input id="f_group" value="${esc(p.group||"")}"></div>
-      <div id="formError" style="color:var(--red);font-size:12.5px;display:none"></div>
+      <div id="formError" style="color:var(--red-text);font-size:12.5px;display:none"></div>
     `,
     actions: [
       { label:"Cancel", close:true },
@@ -1070,11 +1238,11 @@ function openImportModal(){
   openModal({
     title:"Import Attendees from CSV",
     body:`
-      <p style="margin:0;font-size:13px;color:#475569">Upload a CSV with columns:<br>
-      <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px">personId, name, department, section, group</code><br>
+      <p style="margin:0;font-size:13px;color:var(--muted)">Upload a CSV with columns:<br>
+      <code style="background:var(--gray-bg);padding:2px 6px;border-radius:4px">personId, name, department, section, group</code><br>
       A header row is optional and detected automatically.</p>
       <div class="field"><label>CSV file</label><input type="file" id="csvFile" accept=".csv,text/csv"></div>
-      <div id="importError" style="color:var(--red);font-size:12.5px;display:none"></div>
+      <div id="importError" style="color:var(--red-text);font-size:12.5px;display:none"></div>
     `,
     actions:[
       { label:"Cancel", close:true },
@@ -1197,7 +1365,7 @@ function openSessionModal(session){
       </div>
       <div class="field"><label>Location</label>
         <input id="s_location" value="${esc(s.location||"")}" placeholder="e.g. Main Hall"></div>
-      <div id="sErr" style="color:var(--red);font-size:12.5px;display:none"></div>
+      <div id="sErr" style="color:var(--red-text);font-size:12.5px;display:none"></div>
     `,
     actions:[
       { label:"Cancel", close:true },
@@ -1364,11 +1532,8 @@ function renderRangeReport(){
   const people = activePeople();
   const rows = people.map(p=>{
     let presentCount = 0;
-    const presentSessions = [];
-    sessions.forEach(s=>{
-      if(isPresent(p.id, s.id)){ presentCount++; presentSessions.push(s.name); }
-    });
-    return { p, presentCount, total: sessions.length, pct: sessions.length?(presentCount/sessions.length*100):0, presentSessions };
+    sessions.forEach(s=>{ if(isPresent(p.id, s.id)) presentCount++; });
+    return { p, presentCount, total: sessions.length, pct: sessions.length?(presentCount/sessions.length*100):0 };
   });
   const totalPresent = rows.reduce((a,r)=>a+r.presentCount,0);
   const totalPossible = people.length * sessions.length;
@@ -1405,7 +1570,6 @@ function renderRangeReport(){
 }
 
 function exportReportCSV(){
-  // Prefer the session report; fall back to range report
   if(lastSessionReport){
     const {session:s, present, notMarked} = lastSessionReport;
     const rows = [
@@ -1427,9 +1591,8 @@ function exportReportCSV(){
     return;
   }
   if(lastRangeReport){
-    const {sessions, rows, start, end} = lastRangeReport;
-    const header = ["ID","Name","Department","Section","Present","Sessions","Rate %"];
-    const out = [header];
+    const {rows, start, end} = lastRangeReport;
+    const out = [["ID","Name","Department","Section","Present","Sessions","Rate %"]];
     rows.forEach(r=>out.push([r.p.personId, r.p.name, r.p.department||"", r.p.section||"", r.presentCount, r.total, r.pct.toFixed(1)]));
     downloadCSV(`report_range_${start}_${end}.csv`, out);
     toast("Range report exported.","success");
@@ -1460,9 +1623,9 @@ function renderActivity(root){
           ${list.map(a=>`
             <tr>
               <td style="white-space:nowrap">${esc(fmtDateTime(a.timestamp))}</td>
-              <td>${esc(a.user)} <span style="color:#94a3b8;font-size:11px">(${esc(a.role||"")})</span></td>
-              <td><strong>${esc(a.personName)}</strong>${a.personCode?` <span style="color:#94a3b8">(${esc(a.personCode)})</span>`:""}</td>
-              <td>${esc(a.sessionName)}${a.sessionDate?` <span style="color:#94a3b8;font-size:11px">· ${esc(a.sessionDate)}</span>`:""}</td>
+              <td>${esc(a.user)} <span style="color:var(--muted);font-size:11px">(${esc(a.role||"")})</span></td>
+              <td><strong>${esc(a.personName)}</strong>${a.personCode?` <span style="color:var(--muted)">(${esc(a.personCode)})</span>`:""}</td>
+              <td>${esc(a.sessionName)}${a.sessionDate?` <span style="color:var(--muted);font-size:11px">· ${esc(a.sessionDate)}</span>`:""}</td>
               <td>
                 ${a.action==="checkbox"
                   ? `${a.prev==="Present"?`<span class="pill P">Present</span>`:`<span class="pill N">Unmarked</span>`} → ${a.next==="Present"?`<span class="pill P">Present</span>`:`<span class="pill N">Unmarked</span>`}`
@@ -1505,7 +1668,22 @@ function renderSettings(root){
         Note: roles are enforced in the browser for this prototype. In a multi-user deployment,
         permissions must be validated on the server so clients cannot bypass them.
       </p>
-      <div style="margin-top:10px"><button class="btn primary" id="saveSettingsBtn">Save</button></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn primary" id="saveSettingsBtn">Save</button>
+        <button class="btn" id="showIntroBtn">Show Intro</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 10px;font-size:14px">Appearance</h3>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="font-size:13px;color:var(--muted)">Current theme:</span>
+        <strong id="curThemeLabel" style="font-size:13px">${currentTheme()==="dark"?"Dark":"Light"}</strong>
+        <button class="btn sm" id="settingsThemeBtn">Toggle theme</button>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
+        You can also toggle dark/light mode from the button in the top bar.
+      </p>
     </div>
 
     <div class="card" style="margin-bottom:14px">
@@ -1523,7 +1701,7 @@ function renderSettings(root){
 
     <div class="card">
       <h3 style="margin:0 0 10px;font-size:14px">Statistics</h3>
-      <ul style="margin:0;padding-left:18px;font-size:13px;color:#334155;line-height:1.9">
+      <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text);line-height:1.9">
         <li>Attendees: ${state.people.length} (${activePeople().length} active)</li>
         <li>Sessions: ${state.sessions.length}</li>
         <li>Attendance records: ${Object.keys(state.attendance).length}</li>
@@ -1536,6 +1714,12 @@ function renderSettings(root){
     state.settings.userName = root.querySelector("#setUserName").value.trim() || "User";
     state.settings.role = root.querySelector("#setRole").value;
     save(); updateRoleUI(); toast("Settings saved.","success");
+  });
+  root.querySelector("#showIntroBtn").addEventListener("click", showIntro);
+  root.querySelector("#settingsThemeBtn").addEventListener("click", ()=>{
+    toggleTheme();
+    const lbl = document.getElementById("curThemeLabel");
+    if(lbl) lbl.textContent = currentTheme()==="dark"?"Dark":"Light";
   });
 
   root.querySelector("#exportAllBtn").addEventListener("click", ()=>{
@@ -1621,10 +1805,11 @@ function setupGlobalEvents(){
     state.settings.userName = e.target.options[e.target.selectedIndex].text;
     save(); updateRoleUI(); renderView();
   });
+  document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+  document.getElementById("introStart").addEventListener("click", hideIntro);
 
   const viewRoot = document.getElementById("viewRoot");
 
-  // Checkbox toggles + remark changes (delegated)
   viewRoot.addEventListener("change", e=>{
     const cb = e.target.closest(".att-checkbox");
     if(cb){
@@ -1643,7 +1828,6 @@ function setupGlobalEvents(){
             timeEl.classList.remove("active");
           }
         }
-        // mobile card gradient
         const nameEl = row.querySelector(".card-name");
         if(nameEl) nameEl.classList.toggle("present", cb.checked);
       }
@@ -1651,14 +1835,12 @@ function setupGlobalEvents(){
       toast(cb.checked ? "Marked present ✓" : "Unmarked", "success");
       return;
     }
-
     const inp = e.target.closest(".remark-input, td.c-remark input");
     if(inp){
       setRemark(inp.dataset.pid, inp.dataset.sid, inp.value.trim());
     }
   });
 
-  // Also handle remark input on blur (in case value changed without change event firing)
   viewRoot.addEventListener("blur", e=>{
     const inp = e.target.closest(".remark-input, td.c-remark input");
     if(inp){
@@ -1670,12 +1852,10 @@ function setupGlobalEvents(){
     }
   }, true);
 
-  // Escape closes modal
   document.addEventListener("keydown", e=>{
     if(e.key==="Escape") closeModal();
   });
 
-  // Resize: re-render list when crossing the mobile/desktop boundary
   let wasMobile = isMobile();
   const onResize = debounce(()=>{
     const m = isMobile();
@@ -1686,7 +1866,6 @@ function setupGlobalEvents(){
   }, 200);
   window.addEventListener("resize", onResize);
 
-  // Online/offline indicator
   window.addEventListener("offline", ()=>toast("You're offline. Changes are saved locally and will persist.","warn"));
   window.addEventListener("online", ()=>toast("Back online.","success"));
 }
@@ -1754,17 +1933,29 @@ function init(){
       startTime:"", location:"", archived:false, createdAt:Date.now()
     }];
   }
-  // Ensure a valid current session
   if(!state.settings.currentSessionId || !getSession(state.settings.currentSessionId)){
     const first = state.sessions.find(s=>!s.archived) || state.sessions[0];
     state.settings.currentSessionId = first ? first.id : null;
   }
+
+  // Apply theme: saved preference, else system preference
+  let theme = state.settings.theme;
+  if(theme !== "dark" && theme !== "light"){
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  applyTheme(theme);
+
   updateRoleUI();
   setSaveStatus("saved");
   setupGlobalEvents();
   setupPWA();
   setView("attendance");
   save();
+
+  // Show intro on first visit
+  if(!state.settings.introSeen){
+    setTimeout(showIntro, 120);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", init);
