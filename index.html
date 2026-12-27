@@ -25,70 +25,34 @@
 <style>
 /* ============ THEME VARIABLES ============ */
 :root{
-  --bg:#f6f8fb;
-  --panel:#ffffff;
-  --surface:#ffffff;
-  --surface-hover:#f8fafc;
-  --border:#e2e8f0;
-  --border-strong:#cbd5e1;
-  --text:#0f172a;
-  --muted:#64748b;
-  --primary:#2563eb;
-  --primary-dark:#1d4ed8;
-  --primary-text:#2563eb;
-  --green:#16a34a;
-  --green-text:#16a34a;
-  --green-bg:#dcfce7;
-  --green-border:#86efac;
-  --red:#dc2626;
-  --red-text:#dc2626;
-  --red-bg:#fee2e2;
-  --orange:#ea580c;
-  --orange-bg:#ffedd5;
-  --gray:#64748b;
-  --gray-bg:#f1f5f9;
-  --header:#f1f5f9;
-  --present-bg:#f0fdf4;
-  --sidebar-bg:#0f172a;
+  --bg:#f6f8fb; --panel:#ffffff; --surface:#ffffff; --surface-hover:#f8fafc;
+  --border:#e2e8f0; --border-strong:#cbd5e1; --text:#0f172a; --muted:#64748b;
+  --primary:#2563eb; --primary-dark:#1d4ed8; --primary-text:#2563eb;
+  --green:#16a34a; --green-text:#16a34a; --green-bg:#dcfce7; --green-border:#86efac;
+  --red:#dc2626; --red-text:#dc2626; --red-bg:#fee2e2;
+  --orange:#ea580c; --orange-bg:#ffedd5;
+  --gray:#64748b; --gray-bg:#f1f5f9;
+  --header:#f1f5f9; --present-bg:#f0fdf4; --sidebar-bg:#0f172a;
   --radius:10px;
   --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);
 }
 html[data-theme="dark"]{
-  --bg:#0f172a;
-  --panel:#1e293b;
-  --surface:#0f172a;
-  --surface-hover:#273449;
-  --border:#334155;
-  --border-strong:#475569;
-  --text:#e2e8f0;
-  --muted:#94a3b8;
-  --primary:#2563eb;
-  --primary-dark:#1d4ed8;
-  --primary-text:#60a5fa;
-  --green:#16a34a;
-  --green-text:#4ade80;
-  --green-bg:rgba(74,222,128,.15);
-  --green-border:rgba(74,222,128,.35);
-  --red:#dc2626;
-  --red-text:#f87171;
-  --red-bg:rgba(248,113,113,.15);
-  --orange:#ea580c;
-  --orange-bg:rgba(251,146,60,.15);
-  --gray:#94a3b8;
-  --gray-bg:rgba(100,116,139,.2);
-  --header:#273449;
-  --present-bg:rgba(74,222,128,.10);
-  --sidebar-bg:#020617;
+  --bg:#0f172a; --panel:#1e293b; --surface:#0f172a; --surface-hover:#273449;
+  --border:#334155; --border-strong:#475569; --text:#e2e8f0; --muted:#94a3b8;
+  --primary:#2563eb; --primary-dark:#1d4ed8; --primary-text:#60a5fa;
+  --green:#16a34a; --green-text:#4ade80; --green-bg:rgba(74,222,128,.15); --green-border:rgba(74,222,128,.35);
+  --red:#dc2626; --red-text:#f87171; --red-bg:rgba(248,113,113,.15);
+  --orange:#ea580c; --orange-bg:rgba(251,146,60,.15);
+  --gray:#94a3b8; --gray-bg:rgba(100,116,139,.2);
+  --header:#273449; --present-bg:rgba(74,222,128,.10); --sidebar-bg:#020617;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 12px rgba(0,0,0,.2);
 }
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{
   margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   background:var(--bg);color:var(--text);font-size:14px;line-height:1.45;
-  -webkit-text-size-adjust:100%;
-  transition:background-color .2s ease,color .2s ease;
+  -webkit-text-size-adjust:100%;transition:background-color .2s ease,color .2s ease;
 }
 button{font-family:inherit;cursor:pointer;}
 input,select,textarea{font-family:inherit;font-size:14px;}
@@ -96,63 +60,32 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 
 /* ============ LAYOUT ============ */
 .app{display:flex;height:100vh;height:100dvh;overflow:hidden;}
-.sidebar{
-  width:220px;flex:0 0 220px;background:var(--sidebar-bg);color:#e2e8f0;
-  display:flex;flex-direction:column;z-index:60;
-}
-.brand{
-  padding:18px 16px;font-weight:700;font-size:15px;letter-spacing:.3px;
-  display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b;
-}
+.sidebar{width:220px;flex:0 0 220px;background:var(--sidebar-bg);color:#e2e8f0;display:flex;flex-direction:column;z-index:60;}
+.brand{padding:18px 16px;font-weight:700;font-size:15px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1e293b;}
 .brand .dot{width:10px;height:10px;border-radius:3px;background:#22c55e;}
 .nav{flex:1;overflow-y:auto;padding:10px 8px;display:flex;flex-direction:column;gap:2px;}
-.nav-btn{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  background:transparent;border:0;color:#cbd5e1;padding:11px 12px;border-radius:8px;
-  font-size:13.5px;font-weight:500;transition:.15s;
-}
+.nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#cbd5e1;padding:11px 12px;border-radius:8px;font-size:13.5px;font-weight:500;transition:.15s;}
 .nav-btn:hover{background:#1e293b;color:#fff;}
 .nav-btn.active{background:var(--primary);color:#fff;}
 .nav-btn .ico{width:18px;text-align:center;font-size:15px;}
 .sidebar-foot{padding:12px 14px;border-top:1px solid #1e293b;font-size:12px;color:#94a3b8;}
-.sidebar-foot select{
-  width:100%;margin-top:6px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;
-  border-radius:6px;padding:8px;font-size:12.5px;
-}
-.sidebar-overlay{
-  display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:55;
-}
+.sidebar-foot select{width:100%;margin-top:6px;background:#1e293b;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:8px;font-size:12.5px;}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:55;}
 .sidebar-overlay.open{display:block;}
-
 .main{flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden;}
-.topbar{
-  height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;gap:10px;padding:0 14px;padding-top:env(safe-area-inset-top,0);
-  transition:background-color .2s ease,border-color .2s ease;
-}
+.topbar{height:56px;flex:0 0 56px;background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:0 14px;padding-top:env(safe-area-inset-top,0);transition:background-color .2s ease,border-color .2s ease;}
 .menu-btn{display:none;background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-size:17px;line-height:1;color:var(--text);}
 .topbar h1{font-size:16px;margin:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
-.theme-toggle{
-  background:transparent;border:1px solid var(--border);border-radius:8px;
-  width:36px;height:36px;display:grid;place-items:center;font-size:15px;padding:0;
-  color:var(--text);transition:.15s;flex:0 0 auto;
-}
+.theme-toggle{background:transparent;border:1px solid var(--border);border-radius:8px;width:36px;height:36px;display:grid;place-items:center;font-size:15px;padding:0;color:var(--text);transition:.15s;flex:0 0 auto;}
 .theme-toggle:hover{background:var(--surface-hover);}
-.save-status{
-  font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;
-  background:var(--gray-bg);color:var(--muted);transition:.2s;white-space:nowrap;
-}
+.save-status{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;background:var(--gray-bg);color:var(--muted);transition:.2s;white-space:nowrap;}
 .save-status.saving{background:#fef3c7;color:#92400e;}
 .save-status.saved{background:var(--green-bg);color:var(--green-text);}
 .save-status.failed{background:var(--red-bg);color:var(--red-text);}
-.role-badge{
-  background:rgba(37,99,235,.12);color:var(--primary-text);padding:4px 10px;border-radius:20px;
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;
-}
+.role-badge{background:rgba(37,99,235,.12);color:var(--primary-text);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap;}
 .role-badge.viewer{background:var(--gray-bg);color:var(--gray);}
 .role-badge.staff{background:var(--orange-bg);color:var(--orange);}
-
 .content{flex:1;overflow-y:auto;padding:14px;padding-bottom:60px;}
 
 /* ============ GENERIC UI ============ */
@@ -160,11 +93,7 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .view-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;}
 .view-head h2{margin:0;font-size:16px;font-weight:600;}
 .spacer{flex:1;}
-.btn{
-  background:var(--panel);border:1px solid var(--border-strong);border-radius:8px;
-  padding:9px 14px;font-size:13.5px;font-weight:500;color:var(--text);transition:.12s;
-  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-}
+.btn{background:var(--panel);border:1px solid var(--border-strong);border-radius:8px;padding:9px 14px;font-size:13.5px;font-weight:500;color:var(--text);transition:.12s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
 .btn:hover:not(:disabled){background:var(--surface-hover);border-color:#94a3b8;}
 .btn:active:not(:disabled){transform:scale(.98);}
 .btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
@@ -174,28 +103,17 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .btn.sm{padding:6px 10px;font-size:12.5px;}
 .btn.ghost{background:transparent;border-color:transparent;}
 .btn.ghost:hover:not(:disabled){background:var(--surface-hover);}
-
 .field{display:flex;flex-direction:column;gap:4px;min-width:0;}
 .field label{font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
-.field input,.field select,.field textarea{
-  padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);
-  min-width:0;
-}
-.field input:focus,.field select:focus,.field textarea:focus{
-  outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);
-}
-
+.field input,.field select,.field textarea{padding:9px 11px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);min-width:0;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:flex-end;}
 .filters .field{flex:0 1 auto;}
 .filters input[type=search]{min-width:180px;}
 
 /* ============ STATS ============ */
 .stats-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
-.stat-card{
-  flex:1 1 120px;min-width:110px;background:var(--panel);border:1px solid var(--border);
-  border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);
-  transition:background-color .2s ease,border-color .2s ease;
-}
+.stat-card{flex:1 1 120px;min-width:110px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;box-shadow:var(--shadow);transition:background-color .2s ease,border-color .2s ease;}
 .stat-card .lbl{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;}
 .stat-card .val{font-size:24px;font-weight:700;margin-top:4px;line-height:1;}
 .stat-card.green .val{color:var(--green-text);}
@@ -210,29 +128,16 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .session-meta span{display:inline-flex;align-items:center;gap:5px;}
 
 /* ============ CHECKBOX ============ */
-.chk-wrap{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:44px;min-height:44px;cursor:pointer;position:relative;flex:0 0 auto;
-}
+.chk-wrap{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer;position:relative;flex:0 0 auto;}
 .chk-wrap input{position:absolute;opacity:0;width:0;height:0;margin:0;}
-.chk-box{
-  width:28px;height:28px;border:2px solid var(--border-strong);border-radius:7px;
-  background:var(--surface);display:grid;place-items:center;transition:.15s;
-}
+.chk-box{width:28px;height:28px;border:2px solid var(--border-strong);border-radius:7px;background:var(--surface);display:grid;place-items:center;transition:.15s;}
 .chk-wrap input:checked + .chk-box{background:var(--green);border-color:var(--green);}
-.chk-wrap input:checked + .chk-box::after{
-  content:"✓";color:#fff;font-weight:800;font-size:18px;line-height:1;
-}
+.chk-wrap input:checked + .chk-box::after{content:"✓";color:#fff;font-weight:800;font-size:18px;line-height:1;}
 .chk-wrap input:focus-visible + .chk-box{outline:2px solid var(--primary);outline-offset:2px;}
 .chk-wrap input:disabled + .chk-box{opacity:.55;}
 
 /* ============ MOBILE CARDS ============ */
-.att-card{
-  display:flex;gap:10px;align-items:flex-start;background:var(--panel);
-  border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;
-  margin-bottom:8px;box-shadow:var(--shadow);
-  transition:background-color .2s ease,border-color .2s ease;
-}
+.att-card{display:flex;gap:10px;align-items:flex-start;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;margin-bottom:8px;box-shadow:var(--shadow);transition:background-color .2s ease,border-color .2s ease;}
 .att-card.present{border-color:var(--green-border);background:linear-gradient(90deg,var(--present-bg),var(--panel) 40%);}
 .card-main{flex:1;min-width:0;}
 .card-name{font-weight:600;font-size:14.5px;line-height:1.25;}
@@ -242,27 +147,14 @@ button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed;}
 .card-sub{display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;}
 .att-time{font-size:11.5px;color:var(--gray);font-variant-numeric:tabular-nums;white-space:nowrap;}
 .att-time.active{color:var(--green-text);font-weight:600;}
-.remark-input{
-  flex:1 1 120px;min-width:0;border:1px solid var(--border);border-radius:7px;
-  padding:6px 9px;font-size:12.5px;background:var(--surface);color:var(--text);
-}
+.remark-input{flex:1 1 120px;min-width:0;border:1px solid var(--border);border-radius:7px;padding:6px 9px;font-size:12.5px;background:var(--surface);color:var(--text);}
 .remark-input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);}
 
 /* ============ DESKTOP TABLE ============ */
-.sheet-wrap{
-  overflow:auto;max-height:calc(100vh - 340px);min-height:240px;
-  border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);
-  box-shadow:var(--shadow);
-}
+.sheet-wrap{overflow:auto;max-height:calc(100vh - 340px);min-height:240px;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);}
 table.sheet{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;width:100%;}
-table.sheet th,table.sheet td{
-  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:6px 8px;vertical-align:middle;height:38px;
-}
-table.sheet thead th{
-  position:sticky;top:0;z-index:5;background:var(--header);
-  font-weight:600;font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:left;
-}
+table.sheet th,table.sheet td{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:6px 8px;vertical-align:middle;height:38px;}
+table.sheet thead th{position:sticky;top:0;z-index:5;background:var(--header);font-weight:600;font-size:11.5px;color:var(--muted);white-space:nowrap;text-align:left;}
 table.sheet tbody tr:hover td{background:var(--surface-hover);}
 .c-no{width:50px;min-width:50px;left:0;position:sticky;z-index:4;background:var(--panel);text-align:center;color:var(--muted);font-size:12px;}
 .c-id{width:110px;min-width:110px;left:50px;position:sticky;z-index:4;background:var(--panel);}
@@ -275,20 +167,11 @@ table.sheet tbody tr:hover td.c-no,table.sheet tbody tr:hover td.c-id,table.shee
 .c-remark input{width:100%;border:1px solid transparent;background:transparent;padding:5px 7px;border-radius:6px;font-size:12.5px;color:var(--text);}
 .c-remark input:hover{border-color:var(--border);}
 .c-remark input:focus{outline:2px solid var(--primary);outline-offset:-1px;border-color:var(--primary);background:var(--panel);}
-table.sheet tr.present td.c-no,
-table.sheet tr.present td.c-id,
-table.sheet tr.present td.c-name{background:linear-gradient(90deg,var(--present-bg),var(--panel) 60%);}
+table.sheet tr.present td.c-no,table.sheet tr.present td.c-id,table.sheet tr.present td.c-name{background:linear-gradient(90deg,var(--present-bg),var(--panel) 60%);}
 
 /* ============ WEEKEND VIEW ============ */
-.week-nav{
-  display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;
-}
-.week-label{
-  flex:1;min-width:180px;text-align:center;padding:8px 14px;
-  background:var(--panel);border:1px solid var(--border);border-radius:10px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  box-shadow:var(--shadow);
-}
+.week-nav{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.week-label{flex:1;min-width:180px;text-align:center;padding:8px 14px;background:var(--panel);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:var(--shadow);}
 .week-label strong{font-size:14.5px;line-height:1.2;}
 .week-sub{font-size:11.5px;color:var(--muted);}
 .c-wkday{width:130px;min-width:130px;text-align:center;}
@@ -297,36 +180,34 @@ table.sheet tr.present td.c-name{background:linear-gradient(90deg,var(--present-
 .day-time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1;min-height:12px;}
 
 /* Weekend mobile cards */
-.weekend-card{
-  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-  padding:12px;margin-bottom:8px;box-shadow:var(--shadow);
-  transition:background-color .2s ease,border-color .2s ease;
-}
+.weekend-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px;box-shadow:var(--shadow);transition:background-color .2s ease,border-color .2s ease;}
 .wk-head{margin-bottom:10px;}
 .wk-days{display:flex;gap:8px;}
-.wk-day{
-  flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;
-  border:1px solid var(--border);border-radius:10px;background:var(--surface);
-  cursor:pointer;min-height:56px;transition:.15s;min-width:0;
-}
-.wk-day.present{
-  border-color:var(--green-border);
-  background:linear-gradient(135deg,var(--present-bg),var(--surface));
-}
+.wk-day{flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer;min-height:56px;transition:.15s;min-width:0;}
+.wk-day.present{border-color:var(--green-border);background:linear-gradient(135deg,var(--present-bg),var(--surface));}
 .wk-day .chk-wrap{min-width:44px;min-height:44px;}
 .wk-day-label{display:flex;flex-direction:column;min-width:0;flex:1;}
 .wk-day-name{font-weight:600;font-size:13px;line-height:1.2;}
 .wk-day-date{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
 
-/* ============ TABLES (generic) ============ */
+/* ============ FULL-YEAR SCHEDULE ============ */
+.schedule-card{margin-top:20px;}
+.schedule-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:10px;}
+.schedule-head h3{margin:0;font-size:15px;font-weight:600;}
+.schedule-info{font-size:12px;color:var(--muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.schedule-info .dotsep{width:3px;height:3px;border-radius:50%;background:var(--muted);display:inline-block;}
+.schedule-wrap{max-height:420px;overflow-y:auto;}
 table.grid{width:100%;border-collapse:collapse;font-size:13px;}
 table.grid th{text-align:left;padding:10px;background:var(--header);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
 table.grid td{padding:10px;border-bottom:1px solid var(--border);vertical-align:middle;}
 table.grid tbody tr:hover{background:var(--surface-hover);}
+table.grid tr.selected-row{background:var(--present-bg) !important;}
+table.grid tr.selected-row td{border-color:var(--green-border);}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;}
 .pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;}
 .pill.P{background:var(--green-bg);color:var(--green-text);}
 .pill.N{background:var(--gray-bg);color:var(--gray);}
+.pill.upcoming{background:rgba(37,99,235,.12);color:var(--primary-text);}
 .pill.active{background:var(--green-bg);color:var(--green-text);}
 .pill.archived{background:var(--red-bg);color:var(--red-text);}
 
@@ -338,11 +219,7 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
 
 /* ============ TOASTS ============ */
 #toasts{position:fixed;bottom:16px;right:16px;left:16px;display:flex;flex-direction:column;gap:8px;z-index:1000;align-items:flex-end;pointer-events:none;}
-.toast{
-  background:#0f172a;color:#fff;padding:11px 16px;border-radius:9px;font-size:13px;
-  box-shadow:0 8px 24px rgba(0,0,0,.22);animation:slideIn .2s ease;max-width:340px;
-  pointer-events:auto;display:flex;align-items:center;gap:8px;
-}
+.toast{background:#0f172a;color:#fff;padding:11px 16px;border-radius:9px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.22);animation:slideIn .2s ease;max-width:340px;pointer-events:auto;display:flex;align-items:center;gap:8px;}
 .toast.success{background:#15803d;}
 .toast.error{background:#b91c1c;}
 .toast.warn{background:#c2410c;}
@@ -352,11 +229,7 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
 #modalRoot{position:fixed;inset:0;z-index:900;display:none;}
 #modalRoot.open{display:block;}
 .modal-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:14px;}
-.modal{
-  background:var(--panel);border-radius:14px;width:100%;max-width:460px;max-height:92vh;overflow:auto;
-  box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease;
-  display:flex;flex-direction:column;
-}
+.modal{background:var(--panel);border-radius:14px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.3);animation:pop .18s ease;display:flex;flex-direction:column;}
 @keyframes pop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
 .modal-head{padding:16px 18px;border-bottom:1px solid var(--border);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;color:var(--text);}
 .modal-head button{background:transparent;border:0;font-size:20px;color:var(--muted);line-height:1;padding:4px;}
@@ -371,96 +244,31 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
 .report-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;}
 
 /* ============ INTRO OVERLAY ============ */
-.intro-overlay{
-  position:fixed;inset:0;z-index:2000;
-  display:grid;place-items:center;padding:16px;
-  background:rgba(15,23,42,.7);
-  backdrop-filter:blur(4px);
-  -webkit-backdrop-filter:blur(4px);
-  visibility:hidden;opacity:0;
-  transition:opacity .25s ease,visibility 0s linear .25s;
-  overscroll-behavior:contain;
-}
+.intro-overlay{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);visibility:hidden;opacity:0;transition:opacity .25s ease,visibility 0s linear .25s;overscroll-behavior:contain;}
 .intro-overlay.open{visibility:visible;opacity:1;transition:opacity .25s ease,visibility 0s;}
-.intro-card{
-  background:var(--panel);border-radius:18px;
-  max-width:480px;width:100%;padding:32px 28px;
-  box-shadow:0 24px 60px rgba(0,0,0,.45);
-  text-align:center;
-  max-height:92vh;overflow-y:auto;
-  color:var(--text);
-}
+.intro-card{background:var(--panel);border-radius:18px;max-width:480px;width:100%;padding:32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:center;max-height:92vh;overflow-y:auto;color:var(--text);}
 .intro-overlay.open .intro-card{animation:pop .25s ease;}
-.intro-icon{
-  width:76px;height:76px;border-radius:22px;
-  background:linear-gradient(135deg,#2563eb,#1d4ed8);
-  color:#fff;display:grid;place-items:center;
-  font-size:38px;font-weight:800;
-  margin:0 auto 18px;
-  box-shadow:0 8px 24px rgba(37,99,235,.35);
-}
+.intro-icon{width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800;margin:0 auto 18px;box-shadow:0 8px 24px rgba(37,99,235,.35);}
 .intro-card h2{margin:0 0 6px;font-size:24px;font-weight:700;}
 .intro-card .sub{margin:0 0 22px;color:var(--muted);font-size:14px;}
 .intro-features{text-align:left;margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;}
-.intro-features li{
-  display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;
-  opacity:0;transform:translateX(-14px);
-  will-change:opacity,transform;
-}
+.intro-features li{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;opacity:0;transform:translateX(-14px);will-change:opacity,transform;}
 .intro-features li div{min-width:0;}
 .intro-features strong{color:var(--text);display:block;font-size:13px;}
 .intro-features li > div{color:var(--muted);font-size:12.5px;margin-top:1px;}
-
-/* Animated checklist boxes */
-.intro-check{
-  width:24px;height:24px;border-radius:7px;
-  border:2px solid var(--border-strong);
-  background:var(--surface);
-  display:grid;place-items:center;
-  color:var(--green);
-  flex:0 0 auto;
-  margin-top:1px;
-}
+.intro-check{width:24px;height:24px;border-radius:7px;border:2px solid var(--border-strong);background:var(--surface);display:grid;place-items:center;color:var(--green);flex:0 0 auto;margin-top:1px;}
 .intro-check svg{display:block;}
-.intro-check svg path{
-  stroke-dasharray:30;
-  stroke-dashoffset:30;
-}
-
-/* Triggered when intro is opened */
-.intro-overlay.open .intro-features li{
-  animation:introItemIn .35s ease forwards;
-  animation-delay:calc(var(--i, 0) * .16s + .12s);
-}
-@keyframes introItemIn{
-  to{opacity:1;transform:translateX(0);}
-}
-.intro-overlay.open .intro-check{
-  animation:introCheckFill .25s ease forwards;
-  animation-delay:calc(var(--i, 0) * .16s + .45s);
-}
-@keyframes introCheckFill{
-  to{border-color:var(--green);background:var(--green-bg);}
-}
-.intro-overlay.open .intro-check svg path{
-  animation:introCheckDraw .32s ease forwards;
-  animation-delay:calc(var(--i, 0) * .16s + .5s);
-}
-@keyframes introCheckDraw{
-  to{stroke-dashoffset:0;}
-}
-
-.intro-start{
-  display:flex;width:100%;justify-content:center;
-  padding:13px;font-size:15px;font-weight:600;
-}
-
-/* Respect reduced motion */
+.intro-check svg path{stroke-dasharray:30;stroke-dashoffset:30;}
+.intro-overlay.open .intro-features li{animation:introItemIn .35s ease forwards;animation-delay:calc(var(--i, 0) * .16s + .12s);}
+@keyframes introItemIn{to{opacity:1;transform:translateX(0);}}
+.intro-overlay.open .intro-check{animation:introCheckFill .25s ease forwards;animation-delay:calc(var(--i, 0) * .16s + .45s);}
+@keyframes introCheckFill{to{border-color:var(--green);background:var(--green-bg);}}
+.intro-overlay.open .intro-check svg path{animation:introCheckDraw .32s ease forwards;animation-delay:calc(var(--i, 0) * .16s + .5s);}
+@keyframes introCheckDraw{to{stroke-dashoffset:0;}}
+.intro-start{display:flex;width:100%;justify-content:center;padding:13px;font-size:15px;font-weight:600;}
 @media (prefers-reduced-motion: reduce){
   .intro-features li{opacity:1;transform:none;}
-  .intro-overlay.open .intro-features li,
-  .intro-overlay.open .intro-check,
-  .intro-overlay.open .intro-check svg path{animation:none;}
+  .intro-overlay.open .intro-features li,.intro-overlay.open .intro-check,.intro-overlay.open .intro-check svg path{animation:none;}
   .intro-check{border-color:var(--green);background:var(--green-bg);}
   .intro-check svg path{stroke-dashoffset:0;}
 }
@@ -501,13 +309,12 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
   .wk-day .chk-box{width:24px;height:24px;}
   .wk-day-name{font-size:12px;}
   .wk-day-date{font-size:10.5px;}
+  .schedule-head{flex-direction:column;align-items:stretch;}
 }
 
 /* ============ PRINT ============ */
 @media print{
-  .sidebar,.topbar,.menu-btn,.filters,.view-head .btn,.session-bar,.save-status,
-  .role-badge,#toasts,.sidebar-overlay,.stats-bar,.theme-toggle,.intro-overlay,
-  .week-nav{display:none !important;}
+  .sidebar,.topbar,.menu-btn,.filters,.view-head .btn,.session-bar,.save-status,.role-badge,#toasts,.sidebar-overlay,.stats-bar,.theme-toggle,.intro-overlay,.week-nav,.schedule-head .btn,.schedule-head .field,.schedule-info{display:none !important;}
   .app{display:block;height:auto;overflow:visible;}
   .content{overflow:visible;padding:0;}
   .sheet-wrap{overflow:visible;max-height:none;border:0;box-shadow:none;}
@@ -515,6 +322,7 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
   table.sheet thead th{position:static;}
   body{background:#fff;color:#000;}
   .att-card,.weekend-card{break-inside:avoid;}
+  .schedule-wrap{max-height:none;overflow:visible;}
 }
 </style>
 </head>
@@ -580,7 +388,7 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
         <span class="intro-check" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </span>
-        <div><strong>Weekend attendance</strong>Track Saturday &amp; Sunday check-ins per week — two days per weekend.</div>
+        <div><strong>Full-year weekend schedule</strong>All Sat &amp; Sun weekends generated per year — auto-renews yearly.</div>
       </li>
       <li style="--i:2">
         <span class="intro-check" aria-hidden="true">
@@ -713,12 +521,14 @@ let state = {
   sessions: [],
   attendance: {},
   weekendAttendance: {},
+  weekendSchedule: {},   // year -> { year, weekends:[...], generatedAt }
   activity: [],
   settings: {
     role: "admin",
     userName: "Administrator",
     currentSessionId: null,
     weekendKey: null,
+    weekendYear: null,
     theme: null,
     introSeen: false
   }
@@ -728,6 +538,98 @@ let ui = {
   search: "", dept: "", section: "", group: "", sortKey: "name", sortDir: 1,
   reportSessionId: "", reportStart: "", reportEnd: ""
 };
+
+/* ============================================================
+   WEEKEND SCHEDULE ENGINE
+   ============================================================ */
+function generateWeekendsForYear(year){
+  const weekends = [];
+  let d = new Date(year, 0, 1);
+  // find first Saturday
+  while(d.getDay() !== 6) d.setDate(d.getDate()+1);
+  let idx = 1;
+  while(d.getFullYear() === year){
+    const sat = fmtDate(d);
+    const sunDate = new Date(d);
+    sunDate.setDate(sunDate.getDate()+1);
+    const sun = fmtDate(sunDate);
+    weekends.push({ key: sat, sat, sun, index: idx, year });
+    idx++;
+    d.setDate(d.getDate()+7);
+  }
+  return weekends;
+}
+
+function ensureYearSchedule(year){
+  const y = String(year);
+  if(!state.weekendSchedule[y]){
+    state.weekendSchedule[y] = {
+      year: Number(year),
+      weekends: generateWeekendsForYear(Number(year)),
+      generatedAt: Date.now()
+    };
+  }
+  return state.weekendSchedule[y];
+}
+
+function getYearWeekends(year){
+  return ensureYearSchedule(year).weekends;
+}
+
+function getSelectedWeekendYear(){
+  if(state.settings.weekendYear) return Number(state.settings.weekendYear);
+  const wk = currentWeekend();
+  return Number(wk.sat.slice(0,4));
+}
+
+function selectFirstWeekendOfYear(year){
+  const weekends = getYearWeekends(year);
+  if(!weekends.length) return;
+  const today = todayStr();
+  let chosen = null;
+  for(const w of weekends){
+    if(today >= w.sat && today <= w.sun){ chosen = w; break; }
+  }
+  if(!chosen){
+    for(const w of weekends){
+      if(w.sat >= today){ chosen = w; break; }
+    }
+  }
+  if(!chosen) chosen = weekends[weekends.length-1];
+  state.settings.weekendKey = chosen.key;
+  state.settings.weekendYear = year;
+}
+
+function weekendStatus(w){
+  const today = todayStr();
+  if(today > w.sun) return "past";
+  if(today >= w.sat && today <= w.sun) return "current";
+  return "upcoming";
+}
+
+function weekendStatsForYear(year){
+  const weekends = getYearWeekends(year);
+  const people = activePeople();
+  let satPresent = 0, sunPresent = 0;
+  weekends.forEach(w=>{
+    people.forEach(p=>{
+      if(isWeekendPresent(p.id, w.sat)) satPresent++;
+      if(isWeekendPresent(p.id, w.sun)) sunPresent++;
+    });
+  });
+  const totalCells = weekends.length * 2 * people.length;
+  const pct = totalCells ? ((satPresent + sunPresent)/totalCells*100) : 0;
+  return { weekends: weekends.length, people: people.length, satPresent, sunPresent, total: totalCells, pct };
+}
+
+function getYearOptions(){
+  const cy = new Date().getFullYear();
+  const start = Math.min(cy, 2027) - 1;
+  const end = Math.max(cy, 2027) + 5;
+  const years = [];
+  for(let y = start; y <= end; y++) years.push(y);
+  return years;
+}
 
 /* ============================================================
    THEME
@@ -796,6 +698,7 @@ function load(){
     state.sessions = Array.isArray(data.sessions)?data.sessions:[];
     state.attendance = data.attendance && typeof data.attendance==="object"?data.attendance:{};
     state.weekendAttendance = data.weekendAttendance && typeof data.weekendAttendance==="object"?data.weekendAttendance:{};
+    state.weekendSchedule = data.weekendSchedule && typeof data.weekendSchedule==="object"?data.weekendSchedule:{};
     state.activity = Array.isArray(data.activity)?data.activity:[];
     state.settings = Object.assign(state.settings, data.settings||{});
     return true;
@@ -817,8 +720,11 @@ function seed(){
     { id:uid("p"), personId:"1005", name:"Elena Petrova",  department:"Commerce",section:"A", group:"Group 3", archived:false, createdAt:Date.now() },
     { id:uid("p"), personId:"1006", name:"Farid Hassan",   department:"Commerce",section:"C", group:"Group 3", archived:false, createdAt:Date.now() }
   ];
+  state.weekendSchedule = {};
+  state.weekendAttendance = {};
   state.settings.currentSessionId = SESSION_DEFAULT;
   state.settings.weekendKey = getWeekendForDate(today).key;
+  state.settings.weekendYear = new Date().getFullYear();
   const p2 = state.people[1], p4 = state.people[3];
   state.attendance[`${p2.id}|${SESSION_DEFAULT}`] = {
     recordId: uid("att"), present:true, timestamp: Date.now() - 3600000, remark:"", recordedBy:"Administrator"
@@ -1274,7 +1180,20 @@ function exportAttendanceCSV(){
    WEEKEND VIEW
    ============================================================ */
 function renderWeekend(root){
-  const wk = currentWeekend();
+  let wk = currentWeekend();
+  let year = getSelectedWeekendYear();
+  // Sync year with selected weekend if out of step
+  if(Number(wk.sat.slice(0,4)) !== year){
+    selectFirstWeekendOfYear(year);
+    wk = currentWeekend();
+  }
+  const yearStats = weekendStatsForYear(year);
+  const weekends = getYearWeekends(year);
+  const yearOptions = getYearOptions();
+  const yearData = state.weekendSchedule[String(year)];
+  const genDate = new Date(yearData ? yearData.generatedAt : Date.now()).toLocaleDateString();
+  const nextYearGenerated = !!state.weekendSchedule[String(year+1)];
+
   const satDisp = new Date(wk.sat+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
   const sunDisp = new Date(wk.sun+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
 
@@ -1306,18 +1225,98 @@ function renderWeekend(root){
     </div>
 
     <div id="wkList"></div>
+
+    <div class="card schedule-card">
+      <div class="schedule-head">
+        <h3>Full-Year Weekend Schedule — ${year}</h3>
+        <div class="spacer"></div>
+        <div class="field" style="min-width:110px">
+          <label>Year</label>
+          <select id="wkYear">
+            ${yearOptions.map(y=>`<option value="${y}" ${y===year?"selected":""}>${y}</option>`).join("")}
+          </select>
+        </div>
+        <button class="btn sm" id="wkRenew" ${canAdmin()?"":"disabled"}>Generate ${year+1} Schedule</button>
+      </div>
+      <p class="schedule-info">
+        <span>${yearStats.weekends} weekends</span>
+        <span class="dotsep"></span>
+        <span>Generated ${esc(genDate)}</span>
+        <span class="dotsep"></span>
+        <span style="color:${nextYearGenerated?"var(--green-text)":"var(--muted)"}">${nextYearGenerated?"Next year ready ✓":"Next year not generated yet"}</span>
+        <span class="dotsep"></span>
+        <span>Auto-renews yearly</span>
+      </p>
+      <div class="stats-bar" style="margin-bottom:12px">
+        <div class="stat-card"><div class="lbl">Weekends</div><div class="val">${yearStats.weekends}</div></div>
+        <div class="stat-card green"><div class="lbl">Sat Present</div><div class="val">${yearStats.satPresent}</div></div>
+        <div class="stat-card green"><div class="lbl">Sun Present</div><div class="val">${yearStats.sunPresent}</div></div>
+        <div class="stat-card pct"><div class="lbl">Year Rate</div><div class="val">${yearStats.pct.toFixed(1)}%</div></div>
+      </div>
+      <div class="table-wrap schedule-wrap" style="box-shadow:none">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Weekend</th>
+              <th>Sat</th>
+              <th>Sun</th>
+              <th>Sat Present</th>
+              <th>Sun Present</th>
+              <th>Rate</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${weekends.map(w=>{
+              const st = weekendStatus(w);
+              const ppl = activePeople();
+              let satP=0, sunP=0;
+              ppl.forEach(p=>{
+                if(isWeekendPresent(p.id, w.sat)) satP++;
+                if(isWeekendPresent(p.id, w.sun)) sunP++;
+              });
+              const totalCells = ppl.length * 2;
+              const pct = totalCells ? ((satP+sunP)/totalCells*100).toFixed(0) : 0;
+              const isSelected = w.key === wk.key;
+              const satLabel = new Date(w.sat+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+              const sunLabel = new Date(w.sun+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+              const pillCls = st==="current" ? "P" : (st==="upcoming" ? "upcoming" : "N");
+              return `
+                <tr class="${isSelected?"selected-row":""}">
+                  <td><strong>W${w.index}</strong></td>
+                  <td><strong>${esc(satLabel)} – ${esc(sunLabel)}</strong></td>
+                  <td>${esc(satLabel)}</td>
+                  <td>${esc(sunLabel)}</td>
+                  <td>${satP}/${ppl.length}</td>
+                  <td>${sunP}/${ppl.length}</td>
+                  <td style="font-weight:700">${pct}%</td>
+                  <td><span class="pill ${pillCls}">${st}</span></td>
+                  <td><button class="btn sm ${isSelected?"primary":""}" data-select-week="${w.key}">${isSelected?"Selected":"Mark"}</button></td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
   `;
 
   root.querySelector("#wkPrev").addEventListener("click", ()=>{
     state.settings.weekendKey = addDaysStr(state.settings.weekendKey, -7);
+    state.settings.weekendYear = Number(state.settings.weekendKey.slice(0,4));
     save(); renderWeekend(root);
   });
   root.querySelector("#wkNext").addEventListener("click", ()=>{
     state.settings.weekendKey = addDaysStr(state.settings.weekendKey, 7);
+    state.settings.weekendYear = Number(state.settings.weekendKey.slice(0,4));
     save(); renderWeekend(root);
   });
   root.querySelector("#wkToday").addEventListener("click", ()=>{
-    state.settings.weekendKey = getWeekendForDate(todayStr()).key;
+    const w = getWeekendForDate(todayStr());
+    state.settings.weekendKey = w.key;
+    state.settings.weekendYear = Number(w.key.slice(0,4));
     save(); renderWeekend(root);
   });
   root.querySelector("#wkSearch").addEventListener("input", debounce(e=>{ ui.search=e.target.value; renderWeekendList(); }, 150));
@@ -1331,6 +1330,41 @@ function renderWeekend(root){
   });
   root.querySelector("#wkExport").addEventListener("click", exportWeekendCSV);
   root.querySelector("#wkPrint").addEventListener("click", ()=>window.print());
+
+  // Year selector
+  root.querySelector("#wkYear").addEventListener("change", e=>{
+    const newYear = Number(e.target.value);
+    state.settings.weekendYear = newYear;
+    ensureYearSchedule(newYear);
+    const curWk = currentWeekend();
+    if(Number(curWk.sat.slice(0,4)) !== newYear){
+      selectFirstWeekendOfYear(newYear);
+    }
+    save();
+    renderWeekend(root);
+  });
+
+  // Renew next year
+  root.querySelector("#wkRenew").addEventListener("click", ()=>{
+    if(!requireAdmin("renew schedule")) return;
+    const target = year + 1;
+    ensureYearSchedule(target);
+    state.settings.weekendYear = target;
+    selectFirstWeekendOfYear(target);
+    save();
+    toast(`Schedule for ${target} generated.`, "success");
+    renderWeekend(root);
+  });
+
+  // Schedule row "Mark" buttons
+  root.querySelectorAll("[data-select-week]").forEach(b=>b.addEventListener("click", ()=>{
+    state.settings.weekendKey = b.dataset.selectWeek;
+    state.settings.weekendYear = Number(b.dataset.selectWeek.slice(0,4));
+    save();
+    renderWeekend(root);
+    const content = document.querySelector(".content");
+    if(content) content.scrollTop = 0;
+  }));
 
   updateWeekendStats();
   renderWeekendList();
@@ -2123,6 +2157,18 @@ function renderSettings(root){
     </div>
 
     <div class="card" style="margin-bottom:14px">
+      <h3 style="margin:0 0 10px;font-size:14px">Weekend Schedule</h3>
+      <div style="font-size:13px;color:var(--text);line-height:1.7">
+        <div>Generated years: <strong>${Object.keys(state.weekendSchedule).sort().join(", ") || "—"}</strong></div>
+        <div>Auto-renew: <strong>Enabled</strong> — current year and next year are generated on launch.</div>
+        <div>Manual: <button class="btn sm" id="renewAllBtn" ${canAdmin()?"":"disabled"}>Generate Next Year</button></div>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin:10px 0 0">
+        Each year's weekends are generated automatically. When the new year begins, the next year's schedule is created.
+      </p>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
       <h3 style="margin:0 0 10px;font-size:14px">Data Management</h3>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
         <button class="btn" id="exportAllBtn">⭳ Export All Data (JSON)</button>
@@ -2142,6 +2188,7 @@ function renderSettings(root){
         <li>Sessions: ${state.sessions.length}</li>
         <li>Session attendance records: ${Object.keys(state.attendance).length}</li>
         <li>Weekend attendance records: ${Object.keys(state.weekendAttendance).length}</li>
+        <li>Weekend schedules generated: ${Object.keys(state.weekendSchedule).length} year(s)</li>
         <li>Activity entries: ${state.activity.length}</li>
       </ul>
     </div>
@@ -2157,6 +2204,15 @@ function renderSettings(root){
     toggleTheme();
     const lbl = document.getElementById("curThemeLabel");
     if(lbl) lbl.textContent = currentTheme()==="dark"?"Dark":"Light";
+  });
+  root.querySelector("#renewAllBtn").addEventListener("click", ()=>{
+    if(!requireAdmin("renew schedule")) return;
+    const cy = new Date().getFullYear();
+    const target = cy + 1;
+    ensureYearSchedule(target);
+    save();
+    toast(`Schedule for ${target} generated.`, "success");
+    renderSettings(root);
   });
 
   root.querySelector("#exportAllBtn").addEventListener("click", ()=>{
@@ -2183,6 +2239,7 @@ function renderSettings(root){
           state.sessions = data.sessions || state.sessions;
           state.attendance = data.attendance || {};
           state.weekendAttendance = data.weekendAttendance || {};
+          state.weekendSchedule = data.weekendSchedule || {};
           state.activity = data.activity || [];
           state.settings = Object.assign(state.settings, data.settings||{});
           save(); updateRoleUI(); toast("Data imported.","success"); renderView();
@@ -2205,8 +2262,10 @@ function renderSettings(root){
     confirmDialog("Reset everything", "This permanently deletes ALL attendees, sessions, attendance and activity data. Continue?", ()=>{
       localStorage.removeItem(DB_KEY);
       state.people=[]; state.sessions=[]; state.attendance={}; state.weekendAttendance={}; state.activity=[];
+      state.weekendSchedule={};
       state.settings.currentSessionId=null;
       state.settings.weekendKey=null;
+      state.settings.weekendYear=null;
       save(); toast("All data reset.","success"); renderView();
     }, true);
   });
@@ -2286,7 +2345,6 @@ function setupGlobalEvents(){
 
       const row = wkcb.closest("[data-wk-row]");
       if(row){
-        // Mobile day tile
         const dayWrap = wkcb.closest(".wk-day");
         if(dayWrap){
           dayWrap.classList.toggle("present", wkcb.checked);
@@ -2297,7 +2355,6 @@ function setupGlobalEvents(){
             dateEl.textContent = base + (wkcb.checked && rec ? " · "+fmtTime(rec.timestamp) : "");
           }
         } else {
-          // Desktop day cell
           const cell = wkcb.closest("td");
           if(cell){
             const timeEl = cell.querySelector(".day-time");
@@ -2311,7 +2368,6 @@ function setupGlobalEvents(){
             }
           }
         }
-        // Desktop weekend %
         const pctCell = row.querySelector("td.c-wkpct");
         if(pctCell){
           const w = currentWeekend();
@@ -2442,6 +2498,13 @@ function init(){
   if(!state.settings.weekendKey){
     state.settings.weekendKey = getWeekendForDate(todayStr()).key;
   }
+  if(!state.settings.weekendYear){
+    state.settings.weekendYear = Number(currentWeekend().sat.slice(0,4));
+  }
+
+  // Auto-renew weekend schedules: current year, next year, and 2027
+  const cy = new Date().getFullYear();
+  [cy, cy + 1, 2027].forEach(y => ensureYearSchedule(y));
 
   // Apply theme: saved preference, else system preference
   let theme = state.settings.theme;
@@ -2457,7 +2520,6 @@ function init(){
   setView("attendance");
   save();
 
-  // Show intro on first visit
   if(!state.settings.introSeen){
     setTimeout(showIntro, 120);
   }
