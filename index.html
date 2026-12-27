@@ -279,6 +279,45 @@ table.sheet tr.present td.c-no,
 table.sheet tr.present td.c-id,
 table.sheet tr.present td.c-name{background:linear-gradient(90deg,var(--present-bg),var(--panel) 60%);}
 
+/* ============ WEEKEND VIEW ============ */
+.week-nav{
+  display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;
+}
+.week-label{
+  flex:1;min-width:180px;text-align:center;padding:8px 14px;
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  box-shadow:var(--shadow);
+}
+.week-label strong{font-size:14.5px;line-height:1.2;}
+.week-sub{font-size:11.5px;color:var(--muted);}
+.c-wkday{width:130px;min-width:130px;text-align:center;}
+.c-wkpct{width:80px;min-width:80px;text-align:center;font-weight:700;font-size:12px;}
+.day-cell{display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 0;}
+.day-time{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1;min-height:12px;}
+
+/* Weekend mobile cards */
+.weekend-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px;margin-bottom:8px;box-shadow:var(--shadow);
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.wk-head{margin-bottom:10px;}
+.wk-days{display:flex;gap:8px;}
+.wk-day{
+  flex:1;display:flex;align-items:center;gap:8px;padding:8px 10px;
+  border:1px solid var(--border);border-radius:10px;background:var(--surface);
+  cursor:pointer;min-height:56px;transition:.15s;min-width:0;
+}
+.wk-day.present{
+  border-color:var(--green-border);
+  background:linear-gradient(135deg,var(--present-bg),var(--surface));
+}
+.wk-day .chk-wrap{min-width:44px;min-height:44px;}
+.wk-day-label{display:flex;flex-direction:column;min-width:0;flex:1;}
+.wk-day-name{font-weight:600;font-size:13px;line-height:1.2;}
+.wk-day-date{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+
 /* ============ TABLES (generic) ============ */
 table.grid{width:100%;border-collapse:collapse;font-size:13px;}
 table.grid th{text-align:left;padding:10px;background:var(--header);font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap;}
@@ -347,10 +386,11 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
   background:var(--panel);border-radius:18px;
   max-width:480px;width:100%;padding:32px 28px;
   box-shadow:0 24px 60px rgba(0,0,0,.45);
-  text-align:center;animation:pop .25s ease;
+  text-align:center;
   max-height:92vh;overflow-y:auto;
   color:var(--text);
 }
+.intro-overlay.open .intro-card{animation:pop .25s ease;}
 .intro-icon{
   width:76px;height:76px;border-radius:22px;
   background:linear-gradient(135deg,#2563eb,#1d4ed8);
@@ -362,13 +402,67 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
 .intro-card h2{margin:0 0 6px;font-size:24px;font-weight:700;}
 .intro-card .sub{margin:0 0 22px;color:var(--muted);font-size:14px;}
 .intro-features{text-align:left;margin:0 0 26px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;}
-.intro-features li{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;}
-.intro-features .ico{font-size:20px;flex:0 0 auto;line-height:1.2;}
+.intro-features li{
+  display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.45;
+  opacity:0;transform:translateX(-14px);
+  will-change:opacity,transform;
+}
+.intro-features li div{min-width:0;}
 .intro-features strong{color:var(--text);display:block;font-size:13px;}
-.intro-features div{color:var(--muted);font-size:12.5px;margin-top:1px;}
+.intro-features li > div{color:var(--muted);font-size:12.5px;margin-top:1px;}
+
+/* Animated checklist boxes */
+.intro-check{
+  width:24px;height:24px;border-radius:7px;
+  border:2px solid var(--border-strong);
+  background:var(--surface);
+  display:grid;place-items:center;
+  color:var(--green);
+  flex:0 0 auto;
+  margin-top:1px;
+}
+.intro-check svg{display:block;}
+.intro-check svg path{
+  stroke-dasharray:30;
+  stroke-dashoffset:30;
+}
+
+/* Triggered when intro is opened */
+.intro-overlay.open .intro-features li{
+  animation:introItemIn .35s ease forwards;
+  animation-delay:calc(var(--i, 0) * .16s + .12s);
+}
+@keyframes introItemIn{
+  to{opacity:1;transform:translateX(0);}
+}
+.intro-overlay.open .intro-check{
+  animation:introCheckFill .25s ease forwards;
+  animation-delay:calc(var(--i, 0) * .16s + .45s);
+}
+@keyframes introCheckFill{
+  to{border-color:var(--green);background:var(--green-bg);}
+}
+.intro-overlay.open .intro-check svg path{
+  animation:introCheckDraw .32s ease forwards;
+  animation-delay:calc(var(--i, 0) * .16s + .5s);
+}
+@keyframes introCheckDraw{
+  to{stroke-dashoffset:0;}
+}
+
 .intro-start{
   display:flex;width:100%;justify-content:center;
   padding:13px;font-size:15px;font-weight:600;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce){
+  .intro-features li{opacity:1;transform:none;}
+  .intro-overlay.open .intro-features li,
+  .intro-overlay.open .intro-check,
+  .intro-overlay.open .intro-check svg path{animation:none;}
+  .intro-check{border-color:var(--green);background:var(--green-bg);}
+  .intro-check svg path{stroke-dashoffset:0;}
 }
 
 /* ============ RESPONSIVE ============ */
@@ -399,20 +493,28 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
   .intro-features{gap:10px;}
   .intro-features li{font-size:12.5px;}
   .intro-features strong{font-size:12.5px;}
-  .intro-features div{font-size:12px;}
+  .intro-features li > div{font-size:12px;}
+  .week-nav{gap:6px;}
+  .week-label{flex:1 1 100%;order:-1;}
+  .wk-day{padding:6px 8px;}
+  .wk-day .chk-wrap{min-width:40px;min-height:40px;}
+  .wk-day .chk-box{width:24px;height:24px;}
+  .wk-day-name{font-size:12px;}
+  .wk-day-date{font-size:10.5px;}
 }
 
 /* ============ PRINT ============ */
 @media print{
   .sidebar,.topbar,.menu-btn,.filters,.view-head .btn,.session-bar,.save-status,
-  .role-badge,#toasts,.sidebar-overlay,.stats-bar,.theme-toggle,.intro-overlay{display:none !important;}
+  .role-badge,#toasts,.sidebar-overlay,.stats-bar,.theme-toggle,.intro-overlay,
+  .week-nav{display:none !important;}
   .app{display:block;height:auto;overflow:visible;}
   .content{overflow:visible;padding:0;}
   .sheet-wrap{overflow:visible;max-height:none;border:0;box-shadow:none;}
   table.sheet{font-size:10.5px;}
   table.sheet thead th{position:static;}
   body{background:#fff;color:#000;}
-  .att-card{break-inside:avoid;}
+  .att-card,.weekend-card{break-inside:avoid;}
 }
 </style>
 </head>
@@ -423,6 +525,7 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
     <div class="brand"><span class="dot"></span> Attendance</div>
     <nav class="nav" id="nav">
       <button class="nav-btn active" data-view="attendance"><span class="ico">✓</span> Attendance</button>
+      <button class="nav-btn" data-view="weekend"><span class="ico">🗓</span> Weekend</button>
       <button class="nav-btn" data-view="attendees"><span class="ico">👥</span> Attendees</button>
       <button class="nav-btn" data-view="sessions"><span class="ico">📅</span> Sessions</button>
       <button class="nav-btn" data-view="reports"><span class="ico">📊</span> Reports</button>
@@ -467,11 +570,36 @@ table.grid tbody tr:hover{background:var(--surface-hover);}
     <h2 id="introTitle">Attendance Manager</h2>
     <p class="sub">Simple, mobile-friendly checkbox attendance tracking</p>
     <ul class="intro-features">
-      <li><span class="ico">✅</span><div><strong>Tap to mark present</strong>Check the box beside a name — no dropdowns, no save buttons.</div></li>
-      <li><span class="ico">📱</span><div><strong>Works everywhere</strong>Optimized for phones, tablets, and desktop computers.</div></li>
-      <li><span class="ico">📊</span><div><strong>Instant stats</strong>Counts and percentages update as you check boxes.</div></li>
-      <li><span class="ico">📅</span><div><strong>Multiple sessions</strong>Track different events, meetings, or classes separately.</div></li>
-      <li><span class="ico">📈</span><div><strong>Reports &amp; exports</strong>Download CSV files and print clean attendance sheets.</div></li>
+      <li style="--i:0">
+        <span class="intro-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>Tap to mark present</strong>Check the box beside a name — no dropdowns, no save buttons.</div>
+      </li>
+      <li style="--i:1">
+        <span class="intro-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>Weekend attendance</strong>Track Saturday &amp; Sunday check-ins per week — two days per weekend.</div>
+      </li>
+      <li style="--i:2">
+        <span class="intro-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>Works everywhere</strong>Optimized for phones, tablets, and desktop computers.</div>
+      </li>
+      <li style="--i:3">
+        <span class="intro-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>Instant stats</strong>Counts and percentages update as you check boxes.</div>
+      </li>
+      <li style="--i:4">
+        <span class="intro-check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5 L10 17.5 L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div><strong>Reports &amp; exports</strong>Download CSV files and print clean attendance sheets.</div>
+      </li>
     </ul>
     <button class="btn primary intro-start" id="introStart">Get Started</button>
   </div>
@@ -539,6 +667,44 @@ function parseCSV(text){
   return rows.filter(r=>r.some(c=>c.trim()!==""));
 }
 
+/* ---------- Weekend date helpers ---------- */
+function fmtDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function addDaysStr(dateStr, n){
+  const d = new Date(dateStr + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return fmtDate(d);
+}
+function getWeekendForDate(dateStr){
+  const d = new Date(dateStr + "T00:00:00");
+  const dow = d.getDay();
+  const sat = new Date(d);
+  if(dow === 6){ /* already Saturday */ }
+  else if(dow === 0){ sat.setDate(sat.getDate() - 1); }
+  else { sat.setDate(sat.getDate() + (6 - dow)); }
+  const sun = new Date(sat); sun.setDate(sun.getDate() + 1);
+  return { sat: fmtDate(sat), sun: fmtDate(sun), key: fmtDate(sat) };
+}
+function currentWeekend(){
+  if(!state.settings.weekendKey){
+    state.settings.weekendKey = getWeekendForDate(todayStr()).key;
+  }
+  const sat = state.settings.weekendKey;
+  return { key: sat, sat, sun: addDaysStr(sat, 1) };
+}
+function formatWeekendRange(satStr, sunStr){
+  const sat = new Date(satStr + "T00:00:00");
+  const sun = new Date(sunStr + "T00:00:00");
+  const sM = sat.toLocaleDateString("en-US",{month:"short"});
+  const eM = sun.toLocaleDateString("en-US",{month:"short"});
+  const sD = sat.getDate(), eD = sun.getDate();
+  const sY = sat.getFullYear(), eY = sun.getFullYear();
+  if(sY === eY){
+    if(sM === eM) return `${sM} ${sD}–${eD}, ${sY}`;
+    return `${sM} ${sD} – ${eM} ${eD}, ${sY}`;
+  }
+  return `${sM} ${sD}, ${sY} – ${eM} ${eD}, ${eY}`;
+}
+
 /* ============================================================
    STATE
    ============================================================ */
@@ -546,11 +712,13 @@ let state = {
   people: [],
   sessions: [],
   attendance: {},
+  weekendAttendance: {},
   activity: [],
   settings: {
     role: "admin",
     userName: "Administrator",
     currentSessionId: null,
+    weekendKey: null,
     theme: null,
     introSeen: false
   }
@@ -627,6 +795,7 @@ function load(){
     state.people = Array.isArray(data.people)?data.people:[];
     state.sessions = Array.isArray(data.sessions)?data.sessions:[];
     state.attendance = data.attendance && typeof data.attendance==="object"?data.attendance:{};
+    state.weekendAttendance = data.weekendAttendance && typeof data.weekendAttendance==="object"?data.weekendAttendance:{};
     state.activity = Array.isArray(data.activity)?data.activity:[];
     state.settings = Object.assign(state.settings, data.settings||{});
     return true;
@@ -649,6 +818,7 @@ function seed(){
     { id:uid("p"), personId:"1006", name:"Farid Hassan",   department:"Commerce",section:"C", group:"Group 3", archived:false, createdAt:Date.now() }
   ];
   state.settings.currentSessionId = SESSION_DEFAULT;
+  state.settings.weekendKey = getWeekendForDate(today).key;
   const p2 = state.people[1], p4 = state.people[3];
   state.attendance[`${p2.id}|${SESSION_DEFAULT}`] = {
     recordId: uid("att"), present:true, timestamp: Date.now() - 3600000, remark:"", recordedBy:"Administrator"
@@ -698,6 +868,11 @@ function computeStats(sid){
   const notMarked = total - present;
   const pct = total ? (present/total*100) : 0;
   return { total, present, notMarked, pct };
+}
+function getWeekendRecord(pid, date){ return state.weekendAttendance[`${pid}|${date}`] || null; }
+function isWeekendPresent(pid, date){
+  const r = getWeekendRecord(pid, date);
+  return !!(r && r.present);
 }
 function distinct(field){
   const set=new Set();
@@ -797,6 +972,30 @@ function togglePresent(pid, sid, checked){
   });
   return true;
 }
+function toggleWeekendPresent(pid, date, checked){
+  if(!requireEdit("mark attendance")) return false;
+  const key = `${pid}|${date}`;
+  const prevRec = state.weekendAttendance[key] || null;
+  const prevPresent = !!(prevRec && prevRec.present);
+  state.weekendAttendance[key] = {
+    recordId: prevRec ? prevRec.recordId : uid("watt"),
+    present: !!checked,
+    timestamp: checked ? Date.now() : null,
+    remark: prevRec ? (prevRec.remark || "") : "",
+    recordedBy: state.settings.userName || "User"
+  };
+  if(!save()) return false;
+  logActivity({
+    personId: pid,
+    sessionId: null,
+    sessionName: "Weekend — " + dateLabel(date),
+    sessionDate: date,
+    action: "checkbox",
+    prev: prevPresent ? "Present" : "Unmarked",
+    next: checked ? "Present" : "Unmarked"
+  });
+  return true;
+}
 function setRemark(pid, sid, remark){
   if(!requireEdit("edit remarks")) return false;
   const key = `${pid}|${sid}`;
@@ -820,7 +1019,7 @@ function setRemark(pid, sid, remark){
 }
 function logActivity(entry){
   const p = state.people.find(x=>x.id===entry.personId);
-  const s = state.sessions.find(x=>x.id===entry.sessionId);
+  const s = entry.sessionId ? state.sessions.find(x=>x.id===entry.sessionId) : null;
   state.activity.unshift({
     id: uid("a"),
     timestamp: Date.now(),
@@ -829,9 +1028,9 @@ function logActivity(entry){
     personId: entry.personId,
     personName: p ? p.name : "(unknown)",
     personCode: p ? p.personId : "",
-    sessionId: entry.sessionId,
-    sessionName: s ? s.name : "(unknown)",
-    sessionDate: s ? s.date : "",
+    sessionId: entry.sessionId || null,
+    sessionName: entry.sessionName || (s ? s.name : "(unknown)"),
+    sessionDate: entry.sessionDate || (s ? s.date : ""),
     action: entry.action,
     prev: entry.prev,
     next: entry.next
@@ -843,8 +1042,8 @@ function logActivity(entry){
    VIEW ROUTING
    ============================================================ */
 const VIEW_TITLES = {
-  attendance:"Attendance", attendees:"Attendees", sessions:"Sessions",
-  reports:"Reports", activity:"Activity Log", settings:"Settings"
+  attendance:"Attendance", weekend:"Weekend Attendance", attendees:"Attendees",
+  sessions:"Sessions", reports:"Reports", activity:"Activity Log", settings:"Settings"
 };
 function setView(view){
   ui.view = view;
@@ -858,6 +1057,7 @@ function renderView(){
   const root = document.getElementById("viewRoot");
   switch(ui.view){
     case "attendance": renderAttendance(root); break;
+    case "weekend": renderWeekend(root); break;
     case "attendees": renderAttendees(root); break;
     case "sessions": renderSessions(root); break;
     case "reports": renderReports(root); break;
@@ -1068,6 +1268,242 @@ function exportAttendanceCSV(){
   });
   downloadCSV(`attendance_${cur.id}_${cur.date||"nodate"}.csv`, rows);
   toast("Attendance exported.","success");
+}
+
+/* ============================================================
+   WEEKEND VIEW
+   ============================================================ */
+function renderWeekend(root){
+  const wk = currentWeekend();
+  const satDisp = new Date(wk.sat+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  const sunDisp = new Date(wk.sun+"T00:00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+
+  root.innerHTML = `
+    <div class="week-nav">
+      <button class="btn sm" id="wkPrev" aria-label="Previous weekend">‹ Prev</button>
+      <div class="week-label">
+        <strong>${esc(formatWeekendRange(wk.sat, wk.sun))}</strong>
+        <span class="week-sub">${esc(satDisp)} &amp; ${esc(sunDisp)}</span>
+      </div>
+      <button class="btn sm" id="wkNext" aria-label="Next weekend">Next ›</button>
+      <button class="btn sm" id="wkToday">This Weekend</button>
+    </div>
+
+    <div class="stats-bar" id="wkStats"></div>
+
+    <div class="filters">
+      <div class="field"><label>Search name / ID</label>
+        <input type="search" id="wkSearch" placeholder="Search…" value="${esc(ui.search)}"></div>
+      <div class="field"><label>Department</label>
+        <select id="wkDept"><option value="">All</option>${distinct("department").map(d=>`<option ${ui.dept===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <div class="field"><label>Section</label>
+        <select id="wkSection"><option value="">All</option>${distinct("section").map(d=>`<option ${ui.section===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <div class="field"><label>Group</label>
+        <select id="wkGroup"><option value="">All</option>${distinct("group").map(d=>`<option ${ui.group===d?"selected":""}>${esc(d)}</option>`).join("")}</select></div>
+      <button class="btn sm" id="wkClear">Clear filters</button>
+      <button class="btn sm" id="wkExport">⭳ CSV</button>
+      <button class="btn sm" id="wkPrint">🖨 Print</button>
+    </div>
+
+    <div id="wkList"></div>
+  `;
+
+  root.querySelector("#wkPrev").addEventListener("click", ()=>{
+    state.settings.weekendKey = addDaysStr(state.settings.weekendKey, -7);
+    save(); renderWeekend(root);
+  });
+  root.querySelector("#wkNext").addEventListener("click", ()=>{
+    state.settings.weekendKey = addDaysStr(state.settings.weekendKey, 7);
+    save(); renderWeekend(root);
+  });
+  root.querySelector("#wkToday").addEventListener("click", ()=>{
+    state.settings.weekendKey = getWeekendForDate(todayStr()).key;
+    save(); renderWeekend(root);
+  });
+  root.querySelector("#wkSearch").addEventListener("input", debounce(e=>{ ui.search=e.target.value; renderWeekendList(); }, 150));
+  ["wkDept","wkSection","wkGroup"].forEach(id=>{
+    const map = { wkDept:"dept", wkSection:"section", wkGroup:"group" };
+    root.querySelector("#"+id).addEventListener("change", e=>{ ui[map[id]]=e.target.value; renderWeekendList(); });
+  });
+  root.querySelector("#wkClear").addEventListener("click", ()=>{
+    ui.search=""; ui.dept=""; ui.section=""; ui.group="";
+    renderWeekend(root);
+  });
+  root.querySelector("#wkExport").addEventListener("click", exportWeekendCSV);
+  root.querySelector("#wkPrint").addEventListener("click", ()=>window.print());
+
+  updateWeekendStats();
+  renderWeekendList();
+}
+
+function updateWeekendStats(){
+  const bar = document.getElementById("wkStats");
+  if(!bar) return;
+  const wk = currentWeekend();
+  const people = activePeople();
+  let satP = 0, sunP = 0;
+  for(const p of people){
+    if(isWeekendPresent(p.id, wk.sat)) satP++;
+    if(isWeekendPresent(p.id, wk.sun)) sunP++;
+  }
+  const totalCells = people.length * 2;
+  const totalPresent = satP + sunP;
+  const pct = totalCells ? (totalPresent/totalCells*100) : 0;
+  bar.innerHTML = `
+    <div class="stat-card"><div class="lbl">Registered</div><div class="val">${people.length}</div></div>
+    <div class="stat-card green"><div class="lbl">Sat Present</div><div class="val">${satP}</div></div>
+    <div class="stat-card green"><div class="lbl">Sun Present</div><div class="val">${sunP}</div></div>
+    <div class="stat-card pct"><div class="lbl">Weekend %</div><div class="val">${pct.toFixed(1)}%</div></div>
+  `;
+}
+
+function renderWeekendList(){
+  const container = document.getElementById("wkList");
+  if(!container) return;
+  const wk = currentWeekend();
+  const list = filteredPeople();
+  if(list.length === 0){
+    container.innerHTML = `<div class="empty"><div class="big">🔍</div><h3>No attendees match</h3><p>Try clearing your filters or add attendees in Attendees.</p></div>`;
+    return;
+  }
+  if(isMobile()) renderWeekendMobile(container, list, wk);
+  else renderWeekendDesktop(container, list, wk);
+}
+
+function renderWeekendDesktop(container, list, wk){
+  const editable = canEdit();
+  const satDate = new Date(wk.sat+"T00:00:00");
+  const sunDate = new Date(wk.sun+"T00:00:00");
+  const satHead = satDate.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  const sunHead = sunDate.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+  container.innerHTML = `
+    <div class="sheet-wrap">
+      <table class="sheet">
+        <thead>
+          <tr>
+            <th class="c-no">No.</th>
+            <th class="c-id">ID Number</th>
+            <th class="c-name">Full Name</th>
+            <th class="c-wkday">${esc(satHead)}</th>
+            <th class="c-wkday">${esc(sunHead)}</th>
+            <th class="c-wkpct">Weekend %</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map((p,i)=>{
+            const satRec = getWeekendRecord(p.id, wk.sat);
+            const sunRec = getWeekendRecord(p.id, wk.sun);
+            const satP = !!(satRec && satRec.present);
+            const sunP = !!(sunRec && sunRec.present);
+            const total = (satP?1:0)+(sunP?1:0);
+            const pct = (total/2*100).toFixed(0);
+            return `
+              <tr data-wk-row data-pid="${p.id}">
+                <td class="c-no">${i+1}</td>
+                <td class="c-id">${esc(p.personId)}</td>
+                <td class="c-name">${esc(p.name)}${p.department?` <span style="color:var(--muted);font-size:11px">· ${esc(p.department)}</span>`:""}</td>
+                <td class="c-wkday">
+                  <div class="day-cell">
+                    <label class="chk-wrap" title="Mark Saturday present">
+                      <input type="checkbox" class="wk-checkbox" data-pid="${p.id}" data-date="${wk.sat}" ${satP?"checked":""} ${editable?"":"disabled"} aria-label="${esc(p.name)} Saturday">
+                      <span class="chk-box"></span>
+                    </label>
+                    <span class="day-time">${satP?fmtTime(satRec.timestamp):"—"}</span>
+                  </div>
+                </td>
+                <td class="c-wkday">
+                  <div class="day-cell">
+                    <label class="chk-wrap" title="Mark Sunday present">
+                      <input type="checkbox" class="wk-checkbox" data-pid="${p.id}" data-date="${wk.sun}" ${sunP?"checked":""} ${editable?"":"disabled"} aria-label="${esc(p.name)} Sunday">
+                      <span class="chk-box"></span>
+                    </label>
+                    <span class="day-time">${sunP?fmtTime(sunRec.timestamp):"—"}</span>
+                  </div>
+                </td>
+                <td class="c-wkpct" style="color:${pct>=100?"var(--green-text)":pct>=50?"var(--primary-text)":"var(--muted)"}">${pct}%</td>
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderWeekendMobile(container, list, wk){
+  const editable = canEdit();
+  const satDate = new Date(wk.sat+"T00:00:00");
+  const sunDate = new Date(wk.sun+"T00:00:00");
+  const satName = satDate.toLocaleDateString("en-US",{weekday:"short"});
+  const sunName = sunDate.toLocaleDateString("en-US",{weekday:"short"});
+  const satDisp = satDate.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const sunDisp = sunDate.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  container.innerHTML = list.map(p=>{
+    const satRec = getWeekendRecord(p.id, wk.sat);
+    const sunRec = getWeekendRecord(p.id, wk.sun);
+    const satP = !!(satRec && satRec.present);
+    const sunP = !!(sunRec && sunRec.present);
+    return `
+      <div class="weekend-card" data-wk-row data-pid="${p.id}">
+        <div class="wk-head">
+          <div style="min-width:0">
+            <div class="card-name">${esc(p.name)}</div>
+            <div class="card-meta">
+              <span class="badge">${esc(p.personId)}</span>
+              ${p.department?`<span class="badge">${esc(p.department)}</span>`:""}
+              ${p.section?`<span class="badge">${esc(p.section)}</span>`:""}
+            </div>
+          </div>
+        </div>
+        <div class="wk-days">
+          <label class="wk-day ${satP?"present":""}">
+            <span class="chk-wrap">
+              <input type="checkbox" class="wk-checkbox" data-pid="${p.id}" data-date="${wk.sat}" ${satP?"checked":""} ${editable?"":"disabled"} aria-label="${esc(p.name)} ${satName}">
+              <span class="chk-box"></span>
+            </span>
+            <span class="wk-day-label">
+              <span class="wk-day-name">${esc(satName)}</span>
+              <span class="wk-day-date">${esc(satDisp)}${satP?" · "+fmtTime(satRec.timestamp):""}</span>
+            </span>
+          </label>
+          <label class="wk-day ${sunP?"present":""}">
+            <span class="chk-wrap">
+              <input type="checkbox" class="wk-checkbox" data-pid="${p.id}" data-date="${wk.sun}" ${sunP?"checked":""} ${editable?"":"disabled"} aria-label="${esc(p.name)} ${sunName}">
+              <span class="chk-box"></span>
+            </span>
+            <span class="wk-day-label">
+              <span class="wk-day-name">${esc(sunName)}</span>
+              <span class="wk-day-date">${esc(sunDisp)}${sunP?" · "+fmtTime(sunRec.timestamp):""}</span>
+            </span>
+          </label>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function exportWeekendCSV(){
+  const wk = currentWeekend();
+  const list = filteredPeople();
+  const rows = [
+    ["Weekend", formatWeekendRange(wk.sat, wk.sun)],
+    ["Saturday", dateLabel(wk.sat)],
+    ["Sunday", dateLabel(wk.sun)],
+    [],
+    ["No.","ID Number","Full Name","Department","Section","Group","Sat Present","Sat Time","Sun Present","Sun Time","Weekend %"]
+  ];
+  list.forEach((p,i)=>{
+    const satRec = getWeekendRecord(p.id, wk.sat);
+    const sunRec = getWeekendRecord(p.id, wk.sun);
+    const satP = !!(satRec && satRec.present);
+    const sunP = !!(sunRec && sunRec.present);
+    const total = (satP?1:0)+(sunP?1:0);
+    rows.push([
+      i+1, p.personId, p.name, p.department||"", p.section||"", p.group||"",
+      satP?"Yes":"No", satP?fmtDateTime(satRec.timestamp):"",
+      sunP?"Yes":"No", sunP?fmtDateTime(sunRec.timestamp):"",
+      (total/2*100).toFixed(0)+"%"
+    ]);
+  });
+  downloadCSV(`weekend_${wk.sat}_${wk.sun}.csv`, rows);
+  toast("Weekend attendance exported.","success");
 }
 
 /* ============================================================
@@ -1704,7 +2140,8 @@ function renderSettings(root){
       <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text);line-height:1.9">
         <li>Attendees: ${state.people.length} (${activePeople().length} active)</li>
         <li>Sessions: ${state.sessions.length}</li>
-        <li>Attendance records: ${Object.keys(state.attendance).length}</li>
+        <li>Session attendance records: ${Object.keys(state.attendance).length}</li>
+        <li>Weekend attendance records: ${Object.keys(state.weekendAttendance).length}</li>
         <li>Activity entries: ${state.activity.length}</li>
       </ul>
     </div>
@@ -1745,6 +2182,7 @@ function renderSettings(root){
           state.people = data.people;
           state.sessions = data.sessions || state.sessions;
           state.attendance = data.attendance || {};
+          state.weekendAttendance = data.weekendAttendance || {};
           state.activity = data.activity || [];
           state.settings = Object.assign(state.settings, data.settings||{});
           save(); updateRoleUI(); toast("Data imported.","success"); renderView();
@@ -1766,8 +2204,9 @@ function renderSettings(root){
     if(!requireAdmin("reset data")) return;
     confirmDialog("Reset everything", "This permanently deletes ALL attendees, sessions, attendance and activity data. Continue?", ()=>{
       localStorage.removeItem(DB_KEY);
-      state.people=[]; state.sessions=[]; state.attendance={}; state.activity=[];
+      state.people=[]; state.sessions=[]; state.attendance={}; state.weekendAttendance={}; state.activity=[];
       state.settings.currentSessionId=null;
+      state.settings.weekendKey=null;
       save(); toast("All data reset.","success"); renderView();
     }, true);
   });
@@ -1811,6 +2250,7 @@ function setupGlobalEvents(){
   const viewRoot = document.getElementById("viewRoot");
 
   viewRoot.addEventListener("change", e=>{
+    // 1) Session attendance checkbox
     const cb = e.target.closest(".att-checkbox");
     if(cb){
       const ok = togglePresent(cb.dataset.pid, cb.dataset.sid, cb.checked);
@@ -1835,6 +2275,60 @@ function setupGlobalEvents(){
       toast(cb.checked ? "Marked present ✓" : "Unmarked", "success");
       return;
     }
+
+    // 2) Weekend attendance checkbox
+    const wkcb = e.target.closest(".wk-checkbox");
+    if(wkcb){
+      const pid = wkcb.dataset.pid;
+      const date = wkcb.dataset.date;
+      const ok = toggleWeekendPresent(pid, date, wkcb.checked);
+      if(!ok){ wkcb.checked = !wkcb.checked; return; }
+
+      const row = wkcb.closest("[data-wk-row]");
+      if(row){
+        // Mobile day tile
+        const dayWrap = wkcb.closest(".wk-day");
+        if(dayWrap){
+          dayWrap.classList.toggle("present", wkcb.checked);
+          const dateEl = dayWrap.querySelector(".wk-day-date");
+          if(dateEl){
+            const base = new Date(date+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+            const rec = getWeekendRecord(pid, date);
+            dateEl.textContent = base + (wkcb.checked && rec ? " · "+fmtTime(rec.timestamp) : "");
+          }
+        } else {
+          // Desktop day cell
+          const cell = wkcb.closest("td");
+          if(cell){
+            const timeEl = cell.querySelector(".day-time");
+            if(timeEl){
+              if(wkcb.checked){
+                const rec = getWeekendRecord(pid, date);
+                timeEl.textContent = rec ? fmtTime(rec.timestamp) : fmtTime(Date.now());
+              } else {
+                timeEl.textContent = "—";
+              }
+            }
+          }
+        }
+        // Desktop weekend %
+        const pctCell = row.querySelector("td.c-wkpct");
+        if(pctCell){
+          const w = currentWeekend();
+          const satP = isWeekendPresent(pid, w.sat);
+          const sunP = isWeekendPresent(pid, w.sun);
+          const total = (satP?1:0)+(sunP?1:0);
+          const pct = (total/2*100).toFixed(0);
+          pctCell.textContent = pct + "%";
+          pctCell.style.color = total===2 ? "var(--green-text)" : total===1 ? "var(--primary-text)" : "var(--muted)";
+        }
+      }
+      updateWeekendStats();
+      toast(wkcb.checked ? "Marked present ✓" : "Unmarked", "success");
+      return;
+    }
+
+    // 3) Remark input
     const inp = e.target.closest(".remark-input, td.c-remark input");
     if(inp){
       setRemark(inp.dataset.pid, inp.dataset.sid, inp.value.trim());
@@ -1853,7 +2347,14 @@ function setupGlobalEvents(){
   }, true);
 
   document.addEventListener("keydown", e=>{
-    if(e.key==="Escape") closeModal();
+    if(e.key==="Escape"){
+      const intro = document.getElementById("introOverlay");
+      if(intro && intro.classList.contains("open")){
+        hideIntro();
+      } else {
+        closeModal();
+      }
+    }
   });
 
   let wasMobile = isMobile();
@@ -1862,6 +2363,7 @@ function setupGlobalEvents(){
     if(m !== wasMobile){
       wasMobile = m;
       if(ui.view === "attendance") renderList();
+      else if(ui.view === "weekend") renderWeekendList();
     }
   }, 200);
   window.addEventListener("resize", onResize);
@@ -1936,6 +2438,9 @@ function init(){
   if(!state.settings.currentSessionId || !getSession(state.settings.currentSessionId)){
     const first = state.sessions.find(s=>!s.archived) || state.sessions[0];
     state.settings.currentSessionId = first ? first.id : null;
+  }
+  if(!state.settings.weekendKey){
+    state.settings.weekendKey = getWeekendForDate(todayStr()).key;
   }
 
   // Apply theme: saved preference, else system preference
